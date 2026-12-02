@@ -62,7 +62,7 @@ import { gsap } from 'gsap'
 const props = withDefaults(defineProps<{
   address?: string
 }>(), {
-  address: '熊本 · 八原'
+  address: '苏州'
 })
 
 // --- DOM 引用 ---
@@ -81,16 +81,18 @@ const weatherDesc = ref('加载中...')
 const formattedDate = ref('')
 const weatherType = ref('sun')
 
-// 地区列表与索引配置（默认《夏目友人帐》取景地熊本 · 八原 / 人吉，可点击切换）
+// 地区列表与索引配置（点击切换城市天气）
 const addresslist = [
-  { name: '熊本 · 八原', lat: 32.8031, lon: 130.7079 },
-  { name: '人吉', lat: 32.2100, lon: 130.7625 },
-  { name: '上海', lat: 31.2304, lon: 121.4737 },
+  { name: '苏州', lat: 31.3041, lon: 120.5954 },
+  { name: '广州', lat: 23.1167, lon: 113.2500 },
+  { name: '上海', lat: 31.2222, lon: 121.4581 },
+  { name: '广安', lat: 30.4553, lon: 106.6331 },
+  { name: '成都', lat: 30.6667, lon: 104.0667 },
 ]
 
 const initialIdx = addresslist.findIndex(item => item.name === props.address)
 const addressindex = ref(initialIdx !== -1 ? initialIdx : 0)
-const currentAddress = ref(addresslist[addressindex.value]?.name ?? '熊本 · 八原')
+const currentAddress = ref(addresslist[addressindex.value]?.name ?? '苏州')
 
 // --- 尺寸信息 ---
 let cardWidth = 320
@@ -213,7 +215,7 @@ function readCache(maxAge?: number): CachedWeather | null {
 }
 
 function applyWeather(desc: string, tempValue: string, type: string, dateText?: string): void {
-  currentAddress.value = addresslist[addressindex.value]?.name ?? '武汉'
+  currentAddress.value = addresslist[addressindex.value]?.name ?? '苏州'
   updateWithTextTransition(desc, tempValue)
   formattedDate.value = dateText || new Date().toLocaleDateString('en-US', {
     weekday: 'long', day: 'numeric', month: 'long'
@@ -416,7 +418,7 @@ function changeaddress() {
   }
 
   addressindex.value = (addressindex.value + 1) % addresslist.length
-  currentAddress.value = addresslist[addressindex.value]?.name ?? '武汉'
+  currentAddress.value = addresslist[addressindex.value]?.name ?? '苏州'
 
   clearRetryTimer()
   temp.value = '--'

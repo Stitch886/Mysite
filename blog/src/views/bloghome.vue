@@ -50,7 +50,7 @@
                     <ImageSlider :images="albumImages"
                       :class="[showAnimation && 'animate__animated animate__zoomIn']" />
                   </div>
-                  <WeatherCard address="熊本 · 八原" class="weather-card-comp"
+                  <WeatherCard address="苏州" class="weather-card-comp"
                     :class="[showAnimation && 'animate__animated animate__fadeInRight animate__delay-1s']"
                     style="--animate-delay: .15s;" />
                 </div>
