@@ -182,7 +182,7 @@ async function removeSong(id: string) {
 
   async function removeDir(dirId: string): Promise<void> {
     if (dirId === 'preset_dir_1') {
-      alert('「我的歌单」是系统默认歌单，不可删除哦~')
+      alert('「夏目静谧曲单」是系统默认歌单，不可删除哦~')
       return
     }
 
@@ -199,7 +199,7 @@ async function removeSong(id: string) {
 async function loadDate(): Promise<void> {
     const loadedDirs = await loadDirs()
     dirs.value = [
-      { id: 'preset_dir_1', name: '我的歌单', cover: '/placeholders/player-cover.svg' },
+      { id: 'preset_dir_1', name: '夏目静谧曲单', cover: '/natsume/player-cover.svg' },
       ...loadedDirs.filter(d => d.id !== 'default' && d.id !== 'preset_dir_1')
     ]
 

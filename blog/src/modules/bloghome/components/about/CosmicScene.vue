@@ -140,7 +140,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import CosmicSignalTerminal from './CosmicSignalTerminal.vue'
 
-const characterImg = '/placeholders/character.svg'
+const characterImg = '/natsume/cosmic-spirit.svg'
 const cosmicAudio = ''
 
 const canvasRef = ref(null)

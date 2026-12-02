@@ -45,8 +45,8 @@ import { useArticleStore } from '@/stores/articleStore'
 import BrandLogoSvg from '@/modules/bloghome/components/BrandLogoSvg.vue'
 
 // 仅保留首屏立刻会见到的 1~2 张核心背景/头像
-import MYimage from '@/assets/placeholders/avatar.svg'
-import bgImage from '@/assets/placeholders/hero-bg.svg'
+import MYimage from '@/assets/natsume/avatar.svg'
+import bgImage from '@/assets/natsume/hero-bg.jpg'
 
 const router = useRouter()
 const emit = defineEmits<{ (e: 'finish'): void }>()
@@ -116,7 +116,7 @@ const runInitialSplash = () => {
 
   // (4) 闲时加载相册等次要大图
   setTimeout(() => {
-    const secondaryImages = ['/placeholders/cover-default.svg']
+    const secondaryImages = ['/natsume/cover-yuujinchou.jpg', '/natsume/album-summer.jpg']
     secondaryImages.forEach(src => {
       const img = new Image()
       img.src = src

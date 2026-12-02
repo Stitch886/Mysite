@@ -3,35 +3,32 @@
     <div class="page-header">
       <div class="header-left">
         <h1 class="case-title">
-          <!-- 第一行：我的个人 -->
+          <!-- 第一行：友人 -->
           <!-- 动态绑定：仅在第一次载入时加入 animate__ 相关的类名 -->
           <span :class="['char-wrapper', playAnimation ? 'animate__animated animate__fadeInUp' : '']" style="animation-delay: 0s">
-            <span class="r r1">我</span>
+            <span class="r r1">友</span>
           </span>
           <span :class="['char-wrapper', playAnimation ? 'animate__animated animate__fadeInUp' : '']" style="animation-delay: 0.12s">
-            <span class="r r2">的</span>
+            <span class="r r2">人</span>
           </span>
           <span :class="['char-wrapper', playAnimation ? 'animate__animated animate__fadeInUp' : '']" style="animation-delay: 0.24s">
-            <span class="r r3">个</span>
-          </span>
-          <span :class="['char-wrapper', playAnimation ? 'animate__animated animate__fadeInUp' : '']" style="animation-delay: 0.36s">
-            <span class="r r4">人</span>
+            <span class="r r3">帐</span>
           </span>
 
           <!-- 换行断点 -->
           <span class="line-break"></span>
 
           <!-- 第二行：随笔 -->
-          <span :class="['char-wrapper', playAnimation ? 'animate__animated animate__fadeInUp' : '']" style="animation-delay: 0.48s">
-            <span class="r r6">随</span>
+          <span :class="['char-wrapper', playAnimation ? 'animate__animated animate__fadeInUp' : '']" style="animation-delay: 0.36s">
+            <span class="r r5">随</span>
           </span>
-          <span :class="['char-wrapper', playAnimation ? 'animate__animated animate__fadeInUp' : '']" style="animation-delay: 0.60s">
-            <span class="r r7">笔</span>
+          <span :class="['char-wrapper', playAnimation ? 'animate__animated animate__fadeInUp' : '']" style="animation-delay: 0.48s">
+            <span class="r r6">笔</span>
           </span>
 
           <!-- 副标题 -->
-          <span :class="['r-sub', playAnimation ? 'animate__animated animate__fadeIn' : '']" style="animation-delay: 0.9s"
-            >一切其实都是最好的安排</span>
+          <span :class="['r-sub', playAnimation ? 'animate__animated animate__fadeIn' : '']" style="animation-delay: 0.8s"
+            >只要有想见的人，就不再是孤身一人</span>
         </h1>
         <div :class="['hero-meta', playAnimation ? 'animate__animated animate__fadeIn' : '']" style="animation-delay:1.2s">
           <div class="meta-divider"></div>
@@ -54,7 +51,7 @@
       <div class="header-right">
         <div :class="['mask', playAnimation ? 'animate__animated animate__fadeInLeft' : '']" style="animation-delay: 1.2s">
           <div class="magenta_overlay"></div>
-          <img class="test" src="/placeholders/cover-default.svg" alt="" />
+          <img class="test" src="/natsume/cover-yuujinchou.jpg" alt="友人帐手账封面" />
         </div>
       </div>
     </div>
@@ -257,7 +254,7 @@ body {
   width: 100%;
   max-width: 620px;
   aspect-ratio: 1;
-  mask-image: url('/placeholders/ink-mask.svg');
+  mask-image: url('/natsume/ink-mask.svg');
   mask-size: cover;
   mask-repeat: no-repeat;
   overflow: hidden;
@@ -281,9 +278,10 @@ body {
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: #3d2710;
-  opacity: 0.75;
+  background: linear-gradient(135deg, rgba(250, 247, 242, 0.14), rgba(61, 39, 16, 0.22));
+  opacity: 0.9;
   z-index: 2;
+  pointer-events: none;
 }
 .hero-meta{
     margin-top:40px;

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="autumnSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6DFB7"/>
+      <stop offset="55%" stop-color="#F1BC84"/>
+      <stop offset="100%" stop-color="#D98B5F"/>
+    </linearGradient>
+    <radialGradient id="sunsetSun" cx="68%" cy="32%" r="32%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#F9C97C" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F9C97C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#autumnSky)"/>
+  <rect width="800" height="600" fill="url(#sunsetSun)"/>
+
+  <!-- 远景杉林剪影 -->
+  <path d="M0 370 Q190 290 410 340 T800 310 L800 600 L0 600 Z" fill="#8C5943" opacity="0.65"/>
+  <path d="M0 430 Q260 375 530 410 T800 390 L800 600 L0 600 Z" fill="#5D3B2C"/>
+
+  <!-- 林间小径 -->
+  <path d="M270 600 Q395 495 450 410 L515 415 Q490 500 595 600 Z" fill="#B68B66"/>
+
+  <!-- 青苔石地藏与红围兜 -->
+  <g transform="translate(205,365)">
+    <rect x="-12" y="108" width="96" height="24" rx="4" fill="#6F7463"/>
+    <path d="M10 108 L18 46 Q36 32 54 46 L62 108 Z" fill="#8A8E7E"/>
+    <circle cx="36" cy="28" r="24" fill="#959989"/>
+    <path d="M16 48 Q36 66 56 48 L54 72 Q36 82 18 72 Z" fill="#C43A2E"/>
+    <path d="M26 27 Q31 30 35 27 M39 27 Q43 30 47 27" fill="none" stroke="#4F5347" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 红叶枫树树冠 -->
+  <path d="M685 600 Q665 360 615 210 Q555 120 430 95" fill="none" stroke="#422B20" stroke-width="20" stroke-linecap="round"/>
+  <g opacity="0.9">
+    <circle cx="560" cy="115" r="92" fill="#C84630"/><circle cx="655" cy="145" r="88" fill="#B23523"/>
+    <circle cx="470" cy="140" r="76" fill="#DE6835"/><circle cx="730" cy="200" r="85" fill="#9D2A1C"/>
+    <circle cx="115" cy="120" r="82" fill="#D5572F"/><circle cx="45" cy="175" r="72" fill="#B83B28"/>
+  </g>
+
+  <!-- 飘落红叶 -->
+  <g fill="#C84630" opacity="0.88">
+    <path d="M350 220 l7 -10 l6 9 l11 -2 l-7 10 l5 9 l-11 -3 l-7 8 l-1 -11 l-9 -4 z"/>
+    <path d="M440 315 l6 -8 l5 8 l9 -2 l-6 8 l4 8 l-9 -2 l-6 6 l-1 -9 l-8 -3 z" fill="#DE6835"/>
+    <path d="M285 280 l6 -8 l5 8 l9 -2 l-6 8 l4 8 l-9 -2 l-6 6 l-1 -9 l-8 -3 z"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="winterSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22304A"/>
+      <stop offset="55%" stop-color="#485E80"/>
+      <stop offset="100%" stop-color="#879BB8"/>
+    </linearGradient>
+    <radialGradient id="shojiGlow" cx="50%" cy="55%" r="48%">
+      <stop offset="0%" stop-color="#FFE29B" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#F2B15C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F2B15C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#winterSky)"/>
+  <!-- 冬日暮雪远山 -->
+  <path d="M0 390 Q180 310 380 360 T800 330 L800 600 L0 600 Z" fill="#C4D3E3"/>
+  <path d="M0 445 Q280 410 560 445 T800 425 L800 600 L0 600 Z" fill="#EBF2F8"/>
+
+  <!-- 藤原宅冬暮暖灯木屋 -->
+  <g transform="translate(220,255)">
+    <polygon points="-25,95 190,10 405,95" fill="#2F3542"/>
+    <path d="M-25,95 L190,10 L405,95 L385,104 L190,26 L-5,104 Z" fill="#F4F8FC"/>
+    <rect x="24" y="95" width="332" height="125" fill="#463529"/>
+    <!-- 障子纸暖光拉门 -->
+    <circle cx="190" cy="160" r="145" fill="url(#shojiGlow)"/>
+    <rect x="78" y="114" width="106" height="96" fill="#FCE2A0" stroke="#36261B" stroke-width="5"/>
+    <rect x="188" y="114" width="106" height="96" fill="#FAD687" stroke="#36261B" stroke-width="5"/>
+    <g stroke="#5B412E" stroke-width="2" opacity="0.65">
+      <line x1="113" y1="114" x2="113" y2="210"/><line x1="148" y1="114" x2="148" y2="210"/>
+      <line x1="78" y1="146" x2="294" y2="146"/><line x1="78" y1="178" x2="294" y2="178"/>
+      <line x1="223" y1="114" x2="223" y2="210"/><line x1="258" y1="114" x2="258" y2="210"/>
+    </g>
+    <!-- 积雪庭院小雪兔 -->
+    <ellipse cx="332" cy="216" rx="18" ry="14" fill="#FFFFFF" stroke="#B7C6D6" stroke-width="2"/>
+    <ellipse cx="326" cy="200" rx="4" ry="10" fill="#7D9E7A" transform="rotate(-18 326 200)"/>
+    <ellipse cx="338" cy="200" rx="4" ry="10" fill="#7D9E7A" transform="rotate(18 338 200)"/>
+    <circle cx="326" cy="214" r="2" fill="#C43A2E"/>
+    <circle cx="338" cy="214" r="2" fill="#C43A2E"/>
+  </g>
+
+  <!-- 飘雪 -->
+  <g fill="#FFFFFF" opacity="0.88">
+    <circle cx="110" cy="115" r="3.2"/><circle cx="240" cy="82" r="2.4"/><circle cx="385" cy="140" r="3.5"/>
+    <circle cx="525" cy="95" r="2.8"/><circle cx="670" cy="155" r="3.4"/><circle cx="170" cy="255" r="2.5"/>
+    <circle cx="635" cy="295" r="3"/><circle cx="485" cy="495" r="3.2"/><circle cx="280" cy="510" r="2.6"/>
+  </g>
+</svg>

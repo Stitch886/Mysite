@@ -62,7 +62,7 @@ import { gsap } from 'gsap'
 const props = withDefaults(defineProps<{
   address?: string
 }>(), {
-  address: '武汉'
+  address: '熊本 · 八原'
 })
 
 // --- DOM 引用 ---
@@ -81,16 +81,16 @@ const weatherDesc = ref('加载中...')
 const formattedDate = ref('')
 const weatherType = ref('sun')
 
-// 地区列表与索引配置
+// 地区列表与索引配置（默认《夏目友人帐》取景地熊本 · 八原 / 人吉，可点击切换）
 const addresslist = [
-  { name: '武汉', lat: 30.508522, lon: 114.332928 },
-  { name: '千灯', lat: 32.32, lon: 120.87 },
-  { name: '樟树', lat: 27.4907, lon: 115.42 },
+  { name: '熊本 · 八原', lat: 32.8031, lon: 130.7079 },
+  { name: '人吉', lat: 32.2100, lon: 130.7625 },
+  { name: '上海', lat: 31.2304, lon: 121.4737 },
 ]
 
 const initialIdx = addresslist.findIndex(item => item.name === props.address)
 const addressindex = ref(initialIdx !== -1 ? initialIdx : 0)
-const currentAddress = ref(addresslist[addressindex.value]?.name ?? '武汉')
+const currentAddress = ref(addresslist[addressindex.value]?.name ?? '熊本 · 八原')
 
 // --- 尺寸信息 ---
 let cardWidth = 320

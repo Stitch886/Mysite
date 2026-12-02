@@ -33,18 +33,47 @@ import AlbumShelf from './AlbumShelf.vue'
 import BookScene from './BookScene.vue'
 import PhotoLightbox from './PhotoLightbox.vue'
 
-// 相册示例数据（可替换为个人摄影与生活影像）
+// 《夏目友人帐》八原四季与风物画册（id 对应 AlbumShelf 书脊插画主题）
 const albumsData = [
   {
-    id: 'starter',
-    title: '光影示例',
-    cover: '/placeholders/album-1.svg',
+    id: 'views',
+    title: '八原四季',
+    cover: '/natsume/album-summer.jpg',
     photos: [
-      { title: '示例影像 · 01', url: '/placeholders/album-1.svg' },
-      { title: '示例影像 · 02', url: '/placeholders/album-2.svg' },
-      { title: '示例影像 · 03', url: '/placeholders/album-3.svg' },
+      { title: '春 · 樱风拂溪桥', url: '/natsume/album-spring.svg' },
+      { title: '夏 · 晴空与铁道', url: '/natsume/album-summer.jpg' },
+      { title: '秋 · 红叶石地藏', url: '/natsume/album-autumn.svg' },
+      { title: '冬 · 藤原宅初雪', url: '/natsume/album-winter.svg' },
     ]
-  }
+  },
+  {
+    id: 'holiday',
+    title: '纸墨茶香',
+    cover: '/natsume/cover-yuujinchou.jpg',
+    photos: [
+      { title: '缘侧 · 线装友人帐', url: '/natsume/cover-yuujinchou.jpg' },
+      { title: '晴日 · 绿竹与远山', url: '/natsume/cover-bamboo.jpg' },
+    ]
+  },
+  {
+    id: 'persons',
+    title: '守望与伴',
+    cover: '/natsume/player-cover.svg',
+    photos: [
+      { title: '夏夜 · 窗畔望新月', url: '/natsume/player-cover.svg' },
+      { title: '幽谷 · 林间灵狐影', url: '/natsume/cosmic-spirit.svg' },
+    ]
+  },
+  {
+    id: 'custom',
+    title: '微光参道',
+    cover: '/natsume/album-spring.svg',
+    photos: [
+      { title: '樱舞 · 溪岸石灯', url: '/natsume/album-spring.svg' },
+      { title: '秋暮 · 林间红叶阶', url: '/natsume/album-autumn.svg' },
+      { title: '冬夜 · 暖灯照瑞雪', url: '/natsume/album-winter.svg' },
+    ]
+  },
 ]
 
 const isFirstScreen = ref(false)

@@ -5,7 +5,7 @@
       <!-- 骨架层 -->
       <div :class="['skeleton-avatar', { 'skeleton-hidden': avatarLoaded }]"></div>
       <!-- 真实头像 -->
-      <img class="avatar" :class="{ 'avatar-visible': avatarLoaded }" src="@/assets/placeholders/avatar.svg" loading="lazy" alt="头像"
+      <img class="avatar" :class="{ 'avatar-visible': avatarLoaded }" src="@/assets/natsume/avatar.svg" loading="lazy" alt="头像"
         @load="avatarLoaded = true" @error="avatarLoaded = true" />
     </div>
     <!-- 昵称 -->
@@ -13,7 +13,7 @@
     <!-- 分割线 -->
     <div class="divider"></div>
     <!-- 签名 -->
-    <div class="bio">写代码，也记录生活。</div>
+    <div class="bio">此心温柔，自有微光。</div>
     <!-- 社交图标 -->
     <ul class="wrapper">
       <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon github">
@@ -55,9 +55,9 @@ const avatarLoaded = ref(false)
   padding: 16px 16px;
   border-radius: 16px;
   background: linear-gradient(135deg,
-      rgba(200, 240, 220, 0.65),
-      rgba(200, 220, 255, 0.6),
-      rgba(255, 210, 200, 0.55));
+      rgba(250, 246, 238, 0.85),
+      rgba(223, 236, 216, 0.72),
+      rgba(246, 226, 200, 0.68));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
@@ -74,7 +74,7 @@ const avatarLoaded = ref(false)
   border-radius: 12px;
   overflow: hidden;
   padding: 0;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #e7d9c2, #b8cfb2);
   flex-shrink: 0;
   margin-bottom: 4px;
 }
@@ -137,7 +137,7 @@ const avatarLoaded = ref(false)
 .divider {
   width: 40px;
   height: 2px;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background: linear-gradient(90deg, #a82824, #d59511);
   border-radius: 1px;
   margin: 4px 0;
 }

@@ -17,7 +17,7 @@
 
       <!-- 中心空间站核心头像 -->
       <div class="avatar-wrapper gsap-pop float-slow">
-        <img src="@/assets/placeholders/avatar.svg" alt="头像" />
+        <img src="@/assets/natsume/avatar.svg" alt="猫咪老师与友人帐头像" />
       </div>
 
       <!-- 正上方 (CSS3) -->

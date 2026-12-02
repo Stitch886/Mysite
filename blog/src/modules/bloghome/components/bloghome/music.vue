@@ -6,8 +6,8 @@
         <div v-else class="album-placeholder">🎵</div>
       </div>
       <div class="track-details" ref="titleContainer">
-        <div class="track-title" ref="titleText">{{ currentSongName || 'No Signal' }}</div>
-        <div class="artist-name">{{ currentArtist || 'System Idle' }}</div>
+        <div class="track-title" ref="titleText">{{ currentSongName || '夏夜风铃' }}</div>
+        <div class="artist-name">{{ currentArtist || '静待一曲' }}</div>
       </div>
       <!-- 纯 CSS 音量条动画（不变） -->
       <div class="volume-bars">
@@ -83,8 +83,8 @@ const titleFontSize = ref('1.3rem')
 
 // 当前歌曲信息
 const currentSong = computed(() => audioStore.currentSong)
-const currentSongName = computed(() => currentSong.value?.name || 'No Signal')
-const currentArtist = computed(() => currentSong.value?.artist || 'System Idle')
+const currentSongName = computed(() => currentSong.value?.name || '夏夜风铃')
+const currentArtist = computed(() => currentSong.value?.artist || '静待一曲')
 const currentCover = computed(() => audioStore.currentCoverUrl)
 
 // 播放状态

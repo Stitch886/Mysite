@@ -12,8 +12,8 @@
 
     <!-- 技术栈内容区 -->
     <div class="text animate__animated animate__fadeIn" style="animation-delay: 0.3s">
-      <h1>我的技术栈</h1>
-      <span class="sub-text">TECH STACK & SKILLS</span>
+      <h1>器物与所爱</h1>
+      <span class="sub-text">THE BOOK OF SKILLS & STORIES</span>
     </div>
 
     <div class="content-wrapper">
@@ -27,11 +27,11 @@
 
     <div class="footer-simple">
       <button class="leave-btn" @click="handleMessageClick">
-        留言 ↗
+        寄一封信 ↗
       </button>
 
       <span class="icp-text">
-        © {{ new Date().getFullYear() }} MySite
+        © {{ new Date().getFullYear() }} MySite · 愿温柔长存
       </span>
     </div>
   </div>

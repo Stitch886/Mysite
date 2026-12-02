@@ -87,7 +87,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useAudioStore } from '@/stores/audioStore'
-import defaultCoverImg from '@/assets/placeholders/player-cover.svg'
+import defaultCoverImg from '@/assets/natsume/player-cover.svg'
 import LyricView from './LyricView.vue'
 
 const audioStore = useAudioStore()

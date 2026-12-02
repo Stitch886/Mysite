@@ -4,9 +4,9 @@
 
     <!-- 三行逐行动画 -->
     <h1>
-      <span>做点</span>
-      <span>真正</span>
-      <span>想做的</span>
+      <span>此心</span>
+      <span>温柔</span>
+      <span>自有微光</span>
     </h1>
 
     <!-- 光速飞船 -->
@@ -91,7 +91,9 @@ function createSnowItem(canvas: HTMLCanvasElement, opts?: Partial<SnowOptions>) 
   const draw = () => {
     ctx.beginPath()
     ctx.arc(params.x, params.y, params.radius, 0, 2 * Math.PI)
-    ctx.fillStyle = `rgba(255, 255, 255, ${params.opacity})`
+    ctx.shadowColor = 'rgba(255, 226, 130, 0.7)'
+    ctx.shadowBlur = 6
+    ctx.fillStyle = `rgba(255, 241, 188, ${params.opacity})`
     ctx.fill()
     ctx.closePath()
   }
@@ -223,8 +225,8 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="scss">
-$secondary-color: #ffe221;
-$tertiary-color: #ffffff;
+$secondary-color: #f6d57a;
+$tertiary-color: #faf7f2;
 
 .container {
   width: 100%;

@@ -50,7 +50,7 @@
                     <ImageSlider :images="albumImages"
                       :class="[showAnimation && 'animate__animated animate__zoomIn']" />
                   </div>
-                  <WeatherCard address="武汉" class="weather-card-comp"
+                  <WeatherCard address="熊本 · 八原" class="weather-card-comp"
                     :class="[showAnimation && 'animate__animated animate__fadeInRight animate__delay-1s']"
                     style="--animate-delay: .15s;" />
                 </div>
@@ -174,16 +174,20 @@ const onSlideChange = (swiper: any) => {
 
 const albumImages = [
   {
-    url: '/placeholders/album-1.svg',
-    description: '晴空与远山'
+    url: '/natsume/album-spring.svg',
+    description: '八原之春 · 樱风拂溪桥'
   },
   {
-    url: '/placeholders/album-2.svg',
-    description: '林间静谧'
+    url: '/natsume/album-summer.jpg',
+    description: '盛夏铁道 · 晴空与积雨云'
   },
   {
-    url: '/placeholders/album-3.svg',
-    description: '深夜写作时刻'
+    url: '/natsume/album-autumn.svg',
+    description: '秋日参道 · 红叶与石地藏'
+  },
+  {
+    url: '/natsume/album-winter.svg',
+    description: '冬暮暖灯 · 藤原宅初雪'
   },
 ]
 </script>
@@ -286,7 +290,7 @@ const albumImages = [
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-  background-image: url('@/assets/placeholders/hero-bg.svg');
+  background-image: url('@/assets/natsume/hero-bg.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -556,7 +560,7 @@ const albumImages = [
 /* 上下堆叠 */
 @media (max-width: 900px) {
   .app-flex::before {
-    background-image: url('@/assets/placeholders/hero-mobile.svg');
+    background-image: url('@/assets/natsume/hero-mobile.jpg');
   }
 
   .main-body {

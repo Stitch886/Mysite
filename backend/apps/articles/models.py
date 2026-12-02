@@ -55,7 +55,7 @@ class Article(models.Model):
     def resolved_cover(self) -> str:
         if self.cover_image:
             return self.cover_image.url
-        return self.cover_url or "/placeholders/cover-default.svg"
+        return self.cover_url or "/natsume/cover-yuujinchou.jpg"
 
 
 class ArticleImage(models.Model):

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="paperWash" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="68%" stop-color="#F6EFE2"/>
+      <stop offset="100%" stop-color="#EADBC5"/>
+    </radialGradient>
+    <radialGradient id="sunWash" cx="72%" cy="22%" r="40%">
+      <stop offset="0%" stop-color="#F7D59C" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F7D59C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sageWash" cx="20%" cy="80%" r="42%">
+      <stop offset="0%" stop-color="#9EB89B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#9EB89B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bookCover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7EE"/>
+      <stop offset="100%" stop-color="#E7DAC4"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5B442A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- 宣纸底色与淡彩渲染 -->
+  <rect width="512" height="512" fill="url(#paperWash)"/>
+  <rect width="512" height="512" fill="url(#sunWash)"/>
+  <rect width="512" height="512" fill="url(#sageWash)"/>
+
+  <!-- 远景竹叶淡墨剪影 -->
+  <g fill="#738A70" opacity="0.22">
+    <path d="M40 90 Q95 75 135 40 Q105 88 40 90Z"/>
+    <path d="M55 118 Q115 112 162 84 Q122 126 55 118Z"/>
+    <path d="M36 140 Q88 148 128 134 Q86 156 36 140Z"/>
+    <path d="M465 360 Q410 385 375 430 Q422 396 465 360Z"/>
+    <path d="M475 398 Q428 428 404 470 Q442 440 475 398Z"/>
+  </g>
+
+  <!-- 线装友人帐（手账本） -->
+  <g filter="url(#softShadow)">
+    <path d="M72 342 L256 292 L442 348 L256 416 Z" fill="#D5C2A5"/>
+    <path d="M72 332 L256 282 L442 338 L256 406 Z" fill="url(#bookCover)" stroke="#4A3B2C" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- 书页厚度 -->
+    <path d="M72 332 L72 344 L256 418 L256 406 Z" fill="#EFE4D2" stroke="#4A3B2C" stroke-width="2"/>
+    <path d="M442 338 L442 350 L256 418 L256 406 Z" fill="#E3D4BC" stroke="#4A3B2C" stroke-width="2"/>
+    <!-- 朱红线装四孔装订线 -->
+    <g stroke="#B8332A" stroke-width="3.2" stroke-linecap="round" fill="none">
+      <path d="M104 323 L114 352"/>
+      <path d="M138 314 L148 343"/>
+      <path d="M172 305 L182 334"/>
+      <path d="M206 296 L216 325"/>
+      <path d="M92 327 L232 289"/>
+    </g>
+    <!-- 右下朱砂方印 -->
+    <rect x="336" y="330" width="32" height="32" rx="4" transform="rotate(-12 352 346)" fill="#B8332A" opacity="0.88"/>
+    <path d="M344 338 h16 M352 335 v18 M343 347 h18" stroke="#FAF4E8" stroke-width="2.2" stroke-linecap="round" transform="rotate(-12 352 346)"/>
+  </g>
+
+  <!-- 招财三花胖猫（猫咪老师灵感） -->
+  <g filter="url(#softShadow)">
+    <!-- 尾巴 -->
+    <path d="M352 276 C398 265 418 228 395 212 C376 200 356 226 364 246 C369 258 352 266 340 268" fill="#FFFDF9" stroke="#362C24" stroke-width="4" stroke-linecap="round"/>
+    <path d="M393 213 C408 220 407 240 390 248 C382 238 380 222 393 213Z" fill="#D98A36"/>
+
+    <!-- 圆滚滚身体 -->
+    <ellipse cx="262" cy="272" rx="108" ry="74" fill="#FFFDF9" stroke="#362C24" stroke-width="4.2"/>
+    <!-- 橘色与墨色三花斑块 -->
+    <path d="M276 204 C318 205 352 228 362 256 C332 264 300 250 282 232 Z" fill="#E1923B"/>
+    <path d="M322 224 C346 232 358 248 360 264 C340 268 326 254 322 224 Z" fill="#3B3532"/>
+    <path d="M168 245 C186 226 212 220 226 238 C210 256 184 260 168 245 Z" fill="#E1923B"/>
+
+    <!-- 小肉爪 -->
+    <ellipse cx="190" cy="316" rx="22" ry="13" fill="#FFFDF9" stroke="#362C24" stroke-width="3.6"/>
+    <ellipse cx="242" cy="328" rx="22" ry="13" fill="#FFFDF9" stroke="#362C24" stroke-width="3.6"/>
+
+    <!-- 红色项圈与金色铃铛 -->
+    <path d="M174 242 C202 266 258 268 294 244" fill="none" stroke="#C5362C" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="224" cy="264" r="12" fill="#F2BF49" stroke="#362C24" stroke-width="3.2"/>
+    <circle cx="224" cy="266" r="3" fill="#362C24"/>
+    <path d="M224 268 L224 274" stroke="#362C24" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- 猫头 -->
+    <ellipse cx="218" cy="196" rx="78" ry="64" fill="#FFFDF9" stroke="#362C24" stroke-width="4.2"/>
+    <!-- 左耳（橘色）与右耳（墨灰） -->
+    <path d="M156 156 L142 102 L192 136 Z" fill="#FFFDF9" stroke="#362C24" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M158 148 L149 113 L184 137 Z" fill="#E1923B"/>
+    <path d="M280 156 L296 102 L246 136 Z" fill="#FFFDF9" stroke="#362C24" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M278 148 L288 113 L253 137 Z" fill="#3B3532"/>
+
+    <!-- 额头对称花纹与朱砂眼影 -->
+    <path d="M172 152 Q194 138 206 160 Q186 168 172 152Z" fill="#E1923B"/>
+    <path d="M266 150 Q242 138 232 162 Q252 168 266 150Z" fill="#3B3532"/>
+    <path d="M176 196 Q190 186 204 196" fill="none" stroke="#362C24" stroke-width="4" stroke-linecap="round"/>
+    <path d="M232 196 Q246 186 260 196" fill="none" stroke="#362C24" stroke-width="4" stroke-linecap="round"/>
+    <!-- 眼角红纹 -->
+    <path d="M167 194 L176 190 M269 194 L260 190" stroke="#C5362C" stroke-width="3" stroke-linecap="round"/>
+    <!-- 腮红 -->
+    <ellipse cx="174" cy="210" rx="12" ry="7" fill="#F29E94" opacity="0.55"/>
+    <ellipse cx="262" cy="210" rx="12" ry="7" fill="#F29E94" opacity="0.55"/>
+    <!-- 鼻子与微笑嘴 -->
+    <polygon points="214,205 222,205 218,210" fill="#E07D73"/>
+    <path d="M208 214 Q213 220 218 213 Q223 220 228 214" fill="none" stroke="#362C24" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- 胡须 -->
+    <g stroke="#362C24" stroke-width="2.4" stroke-linecap="round" opacity="0.75">
+      <path d="M158 198 L128 193 M158 208 L126 210 M160 218 L134 225"/>
+      <path d="M278 198 L308 193 M278 208 L310 210 M276 218 L302 225"/>
+    </g>
+  </g>
+
+  <!-- 飘落樱花瓣与微光萤火 -->
+  <g fill="#F4B6C2" opacity="0.85">
+    <path d="M98 175 C108 163 122 170 116 183 C110 191 96 184 98 175 Z"/>
+    <path d="M396 142 C408 134 416 148 404 156 C394 160 390 148 396 142 Z"/>
+    <path d="M126 422 C138 414 146 426 136 436 C126 440 120 430 126 422 Z"/>
+  </g>
+  <g fill="#F5D376">
+    <circle cx="386" cy="96" r="4" opacity="0.75"/>
+    <circle cx="114" cy="248" r="3" opacity="0.65"/>
+    <circle cx="424" cy="275" r="3.5" opacity="0.7"/>
+  </g>
+</svg>

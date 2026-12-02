@@ -6,45 +6,66 @@ from apps.articles.models import Article, ArticleView, Tag
 
 SAMPLE_ARTICLES = [
     {
-        "title": "你好，我的新博客",
-        "category": "前端",
-        "excerpt": "基于 Vue 3 动效前台与 Django 5.2 + OAuth 单人后台构建的新站点第一篇文章。",
+        "title": "写在友人帐第一页：只要有想见的人，就不再是孤身一人",
+        "category": "随笔",
+        "excerpt": "在八原的微风与宣纸墨香之间，搭好这座属于自己的小站，记录代码、光影与值得珍藏的日常。",
+        "cover_url": "/natsume/cover-yuujinchou.jpg",
         "read_time": "3 minutes",
         "is_featured": True,
         "published_at": date(2026, 12, 1),
-        "tags": ["Vue3", "Django5", "博客重构"],
+        "tags": ["夏目友人帐", "随笔", "建站手记"],
         "content": (
-            "## 欢迎来到我的站点\n\n"
-            "这是迁移到 **Django 5.2 + PostgreSQL** 后端后的第一篇示例文章。\n\n"
-            "- 前台保留了宣纸纹理加载屏、Swiper 纵向切屏、天气粒子卡与全局音乐播放器\n"
-            "- 后台通过 Google OIDC 与 LINUX DO OAuth 2.0 双通道登录，并严格限制仅站主本人可进入\n"
-            "- 文章支持直接在 Django Admin 中使用 Markdown、代码高亮与 KaTeX 公式发布\n\n"
+            "## 缘侧午后，翻开新的一页\n\n"
+            "> 「只要有想见的人，就不再是孤身一人。」\n\n"
+            "总觉得宣纸底色、朱砂印章和《夏目友人帐》里八原的微风有种天然的默契——温柔、克制，又带着一点让人安心的旧时光气息。\n\n"
+            "于是把这座采用 **Vue 3 + Django 5.2** 构建的小站，也照着喜欢的模样重新装修了一遍：\n\n"
+            "- **第一屏**：暮色杉林参道、石灯笼与飘落的暖金萤火\n"
+            "- **画廊书架**：春樱、夏云、秋枫与冬雪四册立体翻页图册\n"
+            "- **星空留言板**：守望森林的灵狐信标与深夜寄信微窗\n\n"
             "```python\n"
-            "def hello_blog():\n"
-            "    return 'Smooth UI + Solid Django Backend'\n"
-            "```\n\n"
-            "行内公式示例：$E = mc^2$\n"
+            "def book_of_friends():\n"
+            "    return '愿此心温柔，自有微光'\n"
+            "```\n"
         ),
     },
     {
-        "title": "站内架构笔记：为什么选择单人 OAuth + Django Admin",
-        "category": "后端",
-        "excerpt": "记录将 Node.js Serverless 重构为 Django 5.2，并接入 Google 与 LINUX DO 双登录的设计取舍。",
+        "title": "八原四季与技术手记：Vue 3 + Django 5.2 单人站点架构笔记",
+        "category": "技术",
+        "excerpt": "记录宣纸风前后端一体化、Google / LINUX DO 单管理员免密登录，以及后台管理界面的统一装修。",
+        "cover_url": "/natsume/album-summer.jpg",
         "read_time": "5 minutes",
         "is_featured": False,
         "published_at": date(2026, 12, 2),
-        "tags": ["OAuth2", "allauth", "架构"],
+        "tags": ["Vue3", "Django5", "OAuth2"],
         "content": (
-            "## 架构亮点\n\n"
-            "1. **拒绝冗余账户系统**：关闭公开注册，所有第三方登录回调必须命中预先绑定的站主记录。\n"
-            "2. **2C2G 轻量友好**：静态前端与媒体资源由 Nginx 直接下发，Django 专注动态 API 与内容发布。\n"
+            "## 如同一本只归站主保管的友人帐\n\n"
+            "1. **严格单管理员鉴权**：彻底关闭公开注册，仅允许通过服务端 `OWNER_GOOGLE_EMAIL` 引导或已绑定站主账号的 Google OIDC / LINUX DO 登录。\n"
+            "2. **统一视觉温度**：无论是前台阅读页，还是 Django Admin 与 Allauth 登录页，都统一为 `#FAF7F2` 宣纸底色与 `#A82824` 印章红。\n"
+            "3. **轻盈流畅交互**：保留 `KeepAlive` 状态缓存、Markdown 代码高亮与 KaTeX 公式排版（如 $E = mc^2$）。\n"
+        ),
+    },
+    {
+        "title": "晴日绿竹间：关于记录生活与写作的几个习惯",
+        "category": "日常",
+        "excerpt": "留下一盏清茶、一本手账和一段随时可以翻阅的记忆。",
+        "cover_url": "/natsume/cover-bamboo.jpg",
+        "read_time": "4 minutes",
+        "is_featured": False,
+        "published_at": date(2026, 12, 2),
+        "tags": ["日常", "阅读", "八原"],
+        "content": (
+            "## 慢慢写，慢慢收进相册与文章\n\n"
+            "很多时刻当时觉得寻常，过了一段时间再翻看，却会发现正是这些细碎的片段构成了一年又一年。\n\n"
+            "- 遇到喜欢的旋律，收进播放器歌单\n"
+            "- 拍到好看的天空与街道，装订进立体书架\n"
+            "- 写下折腾技术或读完一本书后的想法，发布到随笔页\n"
         ),
     },
 ]
 
 
 class Command(BaseCommand):
-    help = "初始化少量原创示例文章（幂等，若已有文章则跳过）"
+    help = "初始化《夏目友人帐》主题示例文章（幂等，若已有文章则跳过）"
 
     def handle(self, *args, **options):
         if Article.objects.exists():
@@ -56,6 +77,7 @@ class Command(BaseCommand):
                 title=item["title"],
                 category=item["category"],
                 excerpt=item["excerpt"],
+                cover_url=item.get("cover_url", ""),
                 read_time=item["read_time"],
                 is_featured=item["is_featured"],
                 published_at=item["published_at"],
@@ -67,4 +89,4 @@ class Command(BaseCommand):
                 article.tags.add(tag)
             ArticleView.objects.get_or_create(article=article, defaults={"views": 1})
 
-        self.stdout.write(self.style.SUCCESS("已成功写入 2 篇示例文章。"))
+        self.stdout.write(self.style.SUCCESS(f"已成功写入 {len(SAMPLE_ARTICLES)} 篇示例文章。"))

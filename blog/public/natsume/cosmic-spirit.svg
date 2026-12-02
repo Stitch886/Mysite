@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
+  <defs>
+    <radialGradient id="spiritAura" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#DDF6E4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#9BD6B8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#9BD6B8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="furGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="70%" stop-color="#EAECE6"/>
+      <stop offset="100%" stop-color="#C8D6CF"/>
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4BE"/>
+      <stop offset="50%" stop-color="#9BE5BA" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#9BE5BA" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- 星海妖灵柔光光晕（透明背景适配 3D 星空舞台） -->
+  <circle cx="210" cy="220" r="175" fill="url(#spiritAura)"/>
+
+  <!-- 飘逸灵尾与流光 -->
+  <path d="M238 332 C312 325 364 252 336 184 C320 144 278 164 294 202 C308 236 276 284 226 302 Z" fill="url(#furGrad)" opacity="0.92"/>
+  <path d="M168 332 C112 318 90 264 114 220 C128 248 140 282 172 308 Z" fill="#D2ECE0" opacity="0.5"/>
+
+  <!-- 斑/森林灵狐端坐轮廓 -->
+  <g>
+    <!-- 身躯 -->
+    <path d="M154 342 C154 270 172 222 210 222 C248 222 266 270 266 342 Z" fill="url(#furGrad)"/>
+    <!-- 胸口绒毛与淡青色灵纹 -->
+    <path d="M188 232 Q210 266 232 232 Q220 250 210 245 Q200 250 188 232 Z" fill="#F8FAFC"/>
+    <path d="M174 282 Q210 296 246 282" fill="none" stroke="#85C7A6" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <!-- 红色织绳颈饰与铃 -->
+    <path d="M178 224 Q210 238 242 224" fill="none" stroke="#C8463C" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="210" cy="236" r="7" fill="#F6CA62"/>
+
+    <!-- 双耳 -->
+    <path d="M164 166 L142 96 L192 142 Z" fill="url(#furGrad)"/>
+    <path d="M166 156 L151 110 L185 142 Z" fill="#A9D5BD" opacity="0.65"/>
+    <path d="M256 166 L278 96 L228 142 Z" fill="url(#furGrad)"/>
+    <path d="M254 156 L269 110 L235 142 Z" fill="#A9D5BD" opacity="0.65"/>
+
+    <!-- 头部 -->
+    <ellipse cx="210" cy="182" rx="54" ry="46" fill="url(#furGrad)"/>
+    <!-- 额间红纹印记（妖力符纹） -->
+    <path d="M196 156 Q210 146 224 156 Q210 164 196 156 Z" fill="#C8463C" opacity="0.82"/>
+    <path d="M172 178 Q186 170 198 178 M222 178 Q234 170 248 178" fill="none" stroke="#36423F" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M166 178 L175 173 M254 178 L245 173" stroke="#C8463C" stroke-width="2.6" stroke-linecap="round"/>
+    <polygon points="206,192 214,192 210,197" fill="#465450"/>
+    <path d="M202 202 Q210 207 218 202" fill="none" stroke="#465450" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 环绕的鬼火灵珠与萤火光斑 -->
+  <circle cx="116" cy="176" r="24" fill="url(#orbGlow)" filter="url(#glowBlur)"/>
+  <circle cx="116" cy="176" r="7" fill="#FFF7D4"/>
+  <circle cx="312" cy="140" r="20" fill="url(#orbGlow)" filter="url(#glowBlur)"/>
+  <circle cx="312" cy="140" r="5.5" fill="#D9FFE8"/>
+  <circle cx="298" cy="278" r="14" fill="url(#orbGlow)" filter="url(#glowBlur)"/>
+  <circle cx="298" cy="278" r="4" fill="#FFF7D4"/>
+</svg>

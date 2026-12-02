@@ -3,7 +3,7 @@
     <div class="projects-header">
       <div>
         <div class="section-label">Selected Work</div>
-        <div class="projects-title">作品集<br /><span>& MySite</span></div>
+        <div class="projects-title">造物集<br /><span>& 友人帐</span></div>
       </div>
       <div class="projects-count">{{ projects.length }} Projects</div>
     </div>
@@ -71,19 +71,35 @@ import 'animate.css'
 const rawProjects = ref([
   {
     id: 1,
-    title: 'MySite 个人站点',
-    description: '基于 Vue 3 + Vite + Django 5.2 构建的个人博客与后台系统，采用单管理员 OAuth2 鉴权',
-    poster: '/placeholders/cover-default.svg',
-    link: '',
-    tags: ['Vue 3', 'Django 5.2', 'OAuth2']
+    title: '绿竹小筑 · Markdown 阅读器',
+    description: '支持代码高亮、KaTeX 公式排版与长文滚动记忆的沉浸式阅读空间',
+    poster: '/natsume/cover-bamboo.jpg',
+    link: '/articles',
+    tags: ['Markdown-it', 'KaTeX', 'Pinia']
   },
   {
     id: 2,
-    title: '示例项目二',
-    description: '在这里展示你的开源项目、实验作品或技术工具，支持在源码或后台配置中自由增删',
-    poster: '/placeholders/cover-alt.svg',
-    link: '',
-    tags: ['TypeScript', 'Python']
+    title: '夏夜萤火 · 留言信标台',
+    description: '流光森林星空舞台与交互式留言信标，支持站主 OAuth 审核流转',
+    poster: '/natsume/player-cover.svg',
+    link: '/about',
+    tags: ['Canvas', 'Django', 'Signals']
+  },
+  {
+    id: 3,
+    title: '八原四季 · 3D 书架画廊',
+    description: '立体书脊与宣纸纹理翻页画册，记录春樱、夏云、秋枫与冬雪',
+    poster: '/natsume/album-summer.jpg',
+    link: '/photos',
+    tags: ['Vue 3', '3D Book', 'GSAP']
+  },
+  {
+    id: 4,
+    title: '友人帐 · MySite 主站',
+    description: '基于 Vue 3 + Vite + Django 5.2 构建的个人站点，融合宣纸墨迹与单管理员 OAuth2 鉴权',
+    poster: '/natsume/cover-yuujinchou.jpg',
+    link: 'https://github.com/Stitch886/Mysite',
+    tags: ['Vue 3', 'Django 5.2', 'OAuth2']
   },
 ])
 
