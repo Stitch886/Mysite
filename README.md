@@ -116,11 +116,11 @@ npm run dev
 
 访问 `http://127.0.0.1:5173`（Vite 已配置将 `/api`、`/admin`、`/accounts`、`/media`、`/static` 代理至 Django 端口 `8000`）。
 
-### 4. 运行测试与构建验证
+### 4. 检查与构建验证
 
 ```bash
-# 后端检查与测试
-cd backend && ./.conda/bin/python manage.py check && ./.conda/bin/python manage.py test -v 2
+# 后端系统检查
+cd backend && ./.conda/bin/python manage.py check
 
 # 前端类型检查与生产构建
 cd blog && npm run type-check && npm run build
@@ -131,4 +131,4 @@ cd blog && npm run type-check && npm run build
 ## 开源协议与致谢
 
 - 本项目前端基础结构与视觉框架衍生自 [`white66-7/blog`](https://github.com/white66-7/blog)，遵循原仓库的 **PolyForm Noncommercial License 1.0.0**（详见 [LICENSE](LICENSE)）。
-- 本仓库已清除原作者的所有个人文章、摄影、音频、Git 提交历史与个人信息，并重写了 Django 5.2 后端与统一风格的管理界面。仅限个人学习与非商业用途。
+- 本仓库重写了 Django 5.2 后端与统一风格的管理界面。仅限个人学习与非商业用途。

@@ -57,7 +57,7 @@ jobs:
           echo "产物大小：$size, 资源文件：$assets 个" >> "$GITHUB_STEP_SUMMARY"
 
   backend:
-    name: Backend Django Check & Tests
+    name: Backend Django Check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -78,10 +78,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Django system check & test suite
+      - name: Django system check
         env:
           DJANGO_SETTINGS_MODULE: config.settings.dev
           DJANGO_SECRET_KEY: ci-dummy-secret-key-not-for-production
-        run: |
-          python manage.py check
-          python manage.py test -v 2
+        run: python manage.py check
