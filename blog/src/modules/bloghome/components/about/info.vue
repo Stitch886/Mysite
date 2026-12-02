@@ -15,9 +15,12 @@
         <path class="line-path" d="M 400 225 Q 350 308 400 414" />
       </svg>
 
-      <!-- 中心空间站核心头像 -->
+      <!-- 中心奔跑的三花猫 -->
       <div class="avatar-wrapper gsap-pop float-slow">
-        <img src="@/assets/natsume/avatar.svg" alt="猫咪老师与友人帐头像" />
+        <div class="about-cat-runner" aria-label="奔跑的三花猫">
+          <span class="paw-dust"></span>
+          <div class="running-cat"></div>
+        </div>
       </div>
 
       <!-- 正上方 (CSS3) -->
@@ -261,7 +264,7 @@ onUnmounted(() => {
   position: absolute;
 }
 
-/* 中心核心头像 */
+/* 中心奔跑的三花猫 */
 .avatar-wrapper {
   position: absolute;
   top: 0;
@@ -273,17 +276,121 @@ onUnmounted(() => {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  box-shadow: 0 0 35px rgba(255, 255, 255, 0.2), 0 0 15px rgba(0, 0, 0, 0.8);
-  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.16), 0 0 15px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(255, 224, 168, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.35);
   overflow: hidden;
-  background: #18191d;
+  background: radial-gradient(circle at 50% 44%, #252832 0%, #15171d 72%, #101114 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.avatar-wrapper img {
+.about-cat-runner {
+  position: relative;
+  width: 114px;
+  height: 72px;
+  pointer-events: none;
+  --cat-stride: 560ms;
+  flex-shrink: 0;
+}
+
+.about-cat-runner::before,
+.about-cat-runner::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 45%;
+  width: 8px;
+  height: 2.5px;
+  background: #f2c58d;
+  box-shadow: -5px 2px 0 -0.5px #e8aa71;
+  transform-origin: right center;
+  opacity: 0;
+  animation: about-cat-trail var(--cat-stride) linear infinite;
+}
+
+.about-cat-runner::after {
+  left: 16px;
+  top: 40%;
+  width: 5px;
+  height: 2px;
+  background: #ffe3a8;
+  box-shadow: -6px -2px 0 #e9b981;
+  animation-delay: calc(var(--cat-stride) * -0.5);
+}
+
+.about-cat-runner .paw-dust::before,
+.about-cat-runner .paw-dust::after {
+  content: '';
+  position: absolute;
+  left: 33px;
+  bottom: 2px;
+  width: 2.5px;
+  height: 2.5px;
+  background: #e9c99c;
+  opacity: 0;
+  animation: about-paw-scuff var(--cat-stride) linear infinite;
+}
+
+.about-cat-runner .paw-dust::after {
+  left: 90px;
+  width: 2px;
+  height: 2px;
+  animation-delay: calc(var(--cat-stride) * -0.5);
+}
+
+.about-cat-runner .running-cat {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
+  background: url('@/assets/calico-run.png') no-repeat left center / 800% 100%;
+  image-rendering: pixelated;
+  position: relative;
+  z-index: 1;
+  animation: about-cat-stride var(--cat-stride) steps(8, end) infinite;
+}
+
+@keyframes about-paw-scuff {
+  0%, 50%, 100% { opacity: 0; }
+  0% {
+    transform: translate(0, 0);
+    box-shadow: -2px 0 #bba384, 2px 0 #efd8b5;
+  }
+  8% { opacity: 0.8; }
+  28% {
+    opacity: 0.55;
+    transform: translate(-10px, -4px);
+    box-shadow: -4px 2px #bba384, 3px -2px #efd8b5;
+  }
+  50%, 100% {
+    transform: translate(-18px, -2px);
+    box-shadow: -6px 1px #bba384, 5px -2px #efd8b5;
+  }
+}
+
+@keyframes about-cat-trail {
+  0%   { opacity: 0; transform: translate(0, 0) scaleX(0.6); }
+  20%  { opacity: 0.75; transform: translate(-5px, 1px) scaleX(1); }
+  65%  { opacity: 0.42; transform: translate(-18px, -2px) scaleX(0.75); }
+  100% { opacity: 0; transform: translate(-28px, -4px) scaleX(0.25); }
+}
+
+@keyframes about-cat-stride {
+  from { background-position-x: 0; }
+  to { background-position-x: calc(100% * 8 / 7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-cat-runner::before,
+  .about-cat-runner::after,
+  .about-cat-runner .paw-dust::before,
+  .about-cat-runner .paw-dust::after {
+    content: none;
+    animation: none;
+  }
+  .about-cat-runner .running-cat {
+    animation: none;
+    background-position-x: 100%;
+  }
 }
 
 /* SVG 发光连线 */
@@ -387,6 +494,11 @@ onUnmounted(() => {
   .avatar-wrapper {
     width: 80px;
     height: 80px;
+  }
+
+  .about-cat-runner {
+    transform: scale(0.56);
+    transform-origin: center;
   }
 
   .icon-node {

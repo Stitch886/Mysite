@@ -19,7 +19,7 @@
     <div class="content-wrapper">
       <TechStackCard />
       <div class="skill-sections">
-        <SkillGroup v-for="(group, index) in skillGroups" :key="group.title" :group="group" :index="index" />
+        <SkillGroup v-for="(group, index) in skillGroups" :key="group.id ?? group.title" :group="group" :index="index" />
       </div>
     </div>
 
@@ -38,39 +38,26 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import Navbar from '@/modules/bloghome/components/load.vue'
 import TechStackCard from '@/modules/bloghome/components/about/info.vue'
 import SkillGroup from '@/modules/bloghome/components/about/skills.vue'
 import CosmicScene from '@/modules/bloghome/components/about/CosmicScene.vue'
 import SpaceCursor from '@/modules/bloghome/components/about/SpaceCursor.vue'
 import CosmicSendModal from '@/modules/bloghome/components/about/CosmicSendModal.vue'
-
+import { useSkillStore } from '@/stores/skillStore'
 
 const handleMessageClick = () => {
-  isSendModalOpen.value = true 
+  isSendModalOpen.value = true
 }
 
 const isSendModalOpen = ref(false)
+const skillStore = useSkillStore()
+const skillGroups = computed(() => skillStore.skillGroups)
 
-const skillGroups = [
-  {
-    title: '前端',
-    items: ['Vue 3', 'TypeScript', 'Vite', 'CSS']
-  },
-  {
-    title: '后端',
-    items: ['Python', 'Django', 'Gunicorn', 'REST API']
-  },
-  {
-    title: '数据库',
-    items: ['PostgreSQL', 'SQLite', 'Cache']
-  },
-  {
-    title: '工具',
-    items: ['Git', 'VS Code', 'Linux', 'Docker']
-  }
-]
+onMounted(() => {
+  skillStore.loadSkills(true)
+})
 </script>
 
 <style scoped>

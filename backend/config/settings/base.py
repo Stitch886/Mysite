@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "apps.accounts.providers.linuxdo",
     "apps.articles",
     "apps.albums",
+    "apps.skills",
     "apps.signals",
     "apps.integrations",
 ]
