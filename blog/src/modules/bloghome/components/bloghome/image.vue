@@ -74,6 +74,31 @@ const preloadImages = (images: { url: string }[]) => {
   })
 }
 
+// ---------- 轮播逻辑 ----------
+function stopAutoPlay() {
+  if (timer) {
+    clearInterval(timer)
+    timer = null
+  }
+}
+
+function nextSlide() {
+  if (!props.images.length) return
+  currentIndex.value = (currentIndex.value + 1) % props.images.length
+}
+
+function prevSlide() {
+  if (!props.images.length) return
+  currentIndex.value =
+    (currentIndex.value - 1 + props.images.length) % props.images.length
+}
+
+function startAutoPlay() {
+  stopAutoPlay()
+  if (props.images.length <= 1) return
+  timer = setInterval(nextSlide, 4000)
+}
+
 watch(() => props.images, (newImages) => {
   if (!newImages.length) {
     currentIndex.value = 0
@@ -87,31 +112,6 @@ watch(() => props.images, (newImages) => {
   preloadImages(newImages)
   startAutoPlay()
 }, { immediate: true })
-
-// ---------- 轮播逻辑 ----------
-const nextSlide = () => {
-  if (!props.images.length) return
-  currentIndex.value = (currentIndex.value + 1) % props.images.length
-}
-
-const prevSlide = () => {
-  if (!props.images.length) return
-  currentIndex.value =
-    (currentIndex.value - 1 + props.images.length) % props.images.length
-}
-
-const startAutoPlay = () => {
-  if (props.images.length <= 1) return
-  stopAutoPlay()
-  timer = setInterval(nextSlide, 4000)
-}
-
-const stopAutoPlay = () => {
-  if (timer) {
-    clearInterval(timer)
-    timer = null
-  }
-}
 
 const onMouseEnter = () => stopAutoPlay()
 const onMouseLeave = () => startAutoPlay()
