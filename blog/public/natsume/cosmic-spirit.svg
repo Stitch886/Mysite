@@ -1,64 +1,158 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 310" width="320" height="310" fill="none">
   <defs>
-    <radialGradient id="spiritAura" cx="50%" cy="52%" r="48%">
-      <stop offset="0%" stop-color="#DDF6E4" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#9BD6B8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#9BD6B8" stop-opacity="0"/>
+    <!-- 月白微光光晕（贴合深空石台氛围） -->
+    <radialGradient id="lunarHalo" cx="50%" cy="54%" r="46%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#94a3b8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="furGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFDF8"/>
-      <stop offset="70%" stop-color="#EAECE6"/>
-      <stop offset="100%" stop-color="#C8D6CF"/>
+
+    <!-- 毛色立体明暗渐变 -->
+    <linearGradient id="bodyFur" x1="110" y1="90" x2="215" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbfaf7"/>
+      <stop offset="58%" stop-color="#ebe9e4"/>
+      <stop offset="100%" stop-color="#c9ccd3"/>
     </linearGradient>
-    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF4BE"/>
-      <stop offset="50%" stop-color="#9BE5BA" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#9BE5BA" stop-opacity="0"/>
+
+    <linearGradient id="headFur" x1="125" y1="62" x2="195" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#eeece7"/>
+      <stop offset="100%" stop-color="#d2d5dc"/>
+    </linearGradient>
+
+    <linearGradient id="chestShade" x1="160" y1="165" x2="160" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#dcdde2" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <linearGradient id="tailShade" x1="185" y1="220" x2="258" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d4d7de"/>
+      <stop offset="55%" stop-color="#eceae4"/>
+      <stop offset="100%" stop-color="#bfc4cd"/>
+    </linearGradient>
+
+    <linearGradient id="collarGrad" x1="130" y1="158" x2="190" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a82824"/>
+      <stop offset="50%" stop-color="#cf3e35"/>
+      <stop offset="100%" stop-color="#8b1e1b"/>
+    </linearGradient>
+
+    <radialGradient id="bellGold" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#fef0b8"/>
+      <stop offset="55%" stop-color="#e4b54f"/>
+      <stop offset="100%" stop-color="#9f7222"/>
     </radialGradient>
-    <filter id="glowBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="6"/>
-    </filter>
+
+    <radialGradient id="amberEye" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#d9923b"/>
+      <stop offset="100%" stop-color="#7c4716"/>
+    </radialGradient>
+
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#090a0d" stop-opacity="0.58"/>
+      <stop offset="65%" stop-color="#090a0d" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#090a0d" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="headClip">
+      <path d="M160 88 C138 88 122 102 120 124 C118 144 134 166 160 167 C186 166 202 144 200 124 C198 102 182 88 160 88 Z"/>
+    </clipPath>
+
+    <clipPath id="bodyClip">
+      <path d="M132 164 C118 192 108 232 110 264 C112 280 124 290 144 291 L178 291 C198 290 212 278 212 258 C212 224 202 188 188 164 Z"/>
+    </clipPath>
   </defs>
 
-  <!-- 星海妖灵柔光光晕（透明背景适配 3D 星空舞台） -->
-  <circle cx="210" cy="220" r="175" fill="url(#spiritAura)"/>
+  <!-- 柔和星月背景光晕 -->
+  <circle cx="160" cy="172" r="126" fill="url(#lunarHalo)"/>
 
-  <!-- 飘逸灵尾与流光 -->
-  <path d="M238 332 C312 325 364 252 336 184 C320 144 278 164 294 202 C308 236 276 284 226 302 Z" fill="url(#furGrad)" opacity="0.92"/>
-  <path d="M168 332 C112 318 90 264 114 220 C128 248 140 282 172 308 Z" fill="#D2ECE0" opacity="0.5"/>
+  <!-- 底座接触软阴影 -->
+  <ellipse cx="162" cy="292" rx="68" ry="11" fill="url(#groundShadow)"/>
 
-  <!-- 斑/森林灵狐端坐轮廓 -->
-  <g>
-    <!-- 身躯 -->
-    <path d="M154 342 C154 270 172 222 210 222 C248 222 266 270 266 342 Z" fill="url(#furGrad)"/>
-    <!-- 胸口绒毛与淡青色灵纹 -->
-    <path d="M188 232 Q210 266 232 232 Q220 250 210 245 Q200 250 188 232 Z" fill="#F8FAFC"/>
-    <path d="M174 282 Q210 296 246 282" fill="none" stroke="#85C7A6" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-    <!-- 红色织绳颈饰与铃 -->
-    <path d="M178 224 Q210 238 242 224" fill="none" stroke="#C8463C" stroke-width="6.5" stroke-linecap="round"/>
-    <circle cx="210" cy="236" r="7" fill="#F6CA62"/>
+  <!-- 盘绕在身侧的优雅长尾（带三花尾尖） -->
+  <path d="M196 266 C234 268 258 242 254 208 C251 184 236 174 226 182 C218 189 224 202 232 212 C238 220 232 246 196 250 Z" fill="url(#tailShade)"/>
+  <path d="M254 208 C251 184 236 174 226 182 C221 186 222 194 226 201 C234 198 244 202 251 214 C253 212 254 210 254 208 Z" fill="#5b6270" opacity="0.88"/>
+  <path d="M248 224 C253 219 254 212 253 206 C246 208 240 214 238 222 Z" fill="#c9874e" opacity="0.82"/>
 
-    <!-- 双耳 -->
-    <path d="M164 166 L142 96 L192 142 Z" fill="url(#furGrad)"/>
-    <path d="M166 156 L151 110 L185 142 Z" fill="#A9D5BD" opacity="0.65"/>
-    <path d="M256 166 L278 96 L228 142 Z" fill="url(#furGrad)"/>
-    <path d="M254 156 L269 110 L235 142 Z" fill="#A9D5BD" opacity="0.65"/>
-
-    <!-- 头部 -->
-    <ellipse cx="210" cy="182" rx="54" ry="46" fill="url(#furGrad)"/>
-    <!-- 额间红纹印记（妖力符纹） -->
-    <path d="M196 156 Q210 146 224 156 Q210 164 196 156 Z" fill="#C8463C" opacity="0.82"/>
-    <path d="M172 178 Q186 170 198 178 M222 178 Q234 170 248 178" fill="none" stroke="#36423F" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M166 178 L175 173 M254 178 L245 173" stroke="#C8463C" stroke-width="2.6" stroke-linecap="round"/>
-    <polygon points="206,192 214,192 210,197" fill="#465450"/>
-    <path d="M202 202 Q210 207 218 202" fill="none" stroke="#465450" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- 端坐身躯主体 -->
+  <g clip-path="url(#bodyClip)">
+    <path d="M132 164 C118 192 108 232 110 264 C112 280 124 290 144 291 L178 291 C198 290 212 278 212 258 C212 224 202 188 188 164 Z" fill="url(#bodyFur)"/>
+    <!-- 肩背三花斑纹（沉稳青灰 + 暖赭） -->
+    <path d="M174 164 C194 178 214 208 214 242 C198 238 186 220 184 198 C182 182 178 172 174 164 Z" fill="#5e6573" opacity="0.86"/>
+    <path d="M188 214 C205 224 215 244 210 268 C196 264 186 248 185 232 Z" fill="#c9874e" opacity="0.82"/>
+    <!-- 胸前柔顺白毛高光 -->
+    <path d="M140 168 C134 202 135 246 142 284 L178 284 C182 246 182 204 176 168 Z" fill="url(#chestShade)"/>
+    <!-- 后腿弯曲立体阴影 -->
+    <path d="M113 240 C124 228 138 232 140 250 C141 268 130 284 114 282 Z" fill="#cfd3db" opacity="0.5"/>
+    <path d="M208 242 C196 230 182 234 180 252 C179 270 190 284 206 282 Z" fill="#b7bcc6" opacity="0.45"/>
   </g>
 
-  <!-- 环绕的鬼火灵珠与萤火光斑 -->
-  <circle cx="116" cy="176" r="24" fill="url(#orbGlow)" filter="url(#glowBlur)"/>
-  <circle cx="116" cy="176" r="7" fill="#FFF7D4"/>
-  <circle cx="312" cy="140" r="20" fill="url(#orbGlow)" filter="url(#glowBlur)"/>
-  <circle cx="312" cy="140" r="5.5" fill="#D9FFE8"/>
-  <circle cx="298" cy="278" r="14" fill="url(#orbGlow)" filter="url(#glowBlur)"/>
-  <circle cx="298" cy="278" r="4" fill="#FFF7D4"/>
+  <!-- 身体月光边缘轮廓光 -->
+  <path d="M132 164 C118 192 108 232 110 264 C112 280 124 290 144 291" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- 端正合拢的前腿与圆润猫爪 -->
+  <path d="M145 202 C143 232 142 262 143 283 C143 289 149 292 155 292 C158 292 160 289 160 284 L160 205" fill="#f7f6f2" stroke="#d5d8df" stroke-width="1.2"/>
+  <path d="M175 202 C177 232 178 262 177 283 C177 289 171 292 165 292 C162 292 160 289 160 284 L160 205" fill="#f1f0ec" stroke="#d0d3db" stroke-width="1.2"/>
+  <!-- 脚趾分缝 -->
+  <path d="M148 286 V291 M153 286 V291 M167 286 V291 M172 286 V291" stroke="#b8bdc7" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- 红色织绳项圈与小金铃 -->
+  <path d="M131 163 Q160 177 189 163" stroke="url(#collarGrad)" stroke-width="6.2" stroke-linecap="round"/>
+  <path d="M133 161.5 Q160 174 187 161.5" stroke="#ee6a5e" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
+  <circle cx="160" cy="176" r="6.4" fill="url(#bellGold)"/>
+  <path d="M156 177 Q160 179.5 164 177" stroke="#6c4912" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="160" cy="179.5" r="1.1" fill="#6c4912"/>
+
+  <!-- 尖立双耳 -->
+  <!-- 左耳 -->
+  <path d="M124 114 L117 62 L149 93 Z" fill="url(#headFur)"/>
+  <path d="M126 108 L121 71 L144 94 Z" fill="#dfc4bd" opacity="0.78"/>
+  <path d="M117 62 L125 89 L136 81 Z" fill="#c9874e" opacity="0.88"/>
+  <!-- 右耳 -->
+  <path d="M196 114 L203 62 L171 93 Z" fill="url(#headFur)"/>
+  <path d="M194 108 L199 71 L176 94 Z" fill="#d5b7b0" opacity="0.72"/>
+  <path d="M203 62 L195 89 L184 81 Z" fill="#5e6573" opacity="0.88"/>
+
+  <!-- 头部与面颊微茸轮廓 -->
+  <g clip-path="url(#headClip)">
+    <path d="M160 88 C138 88 122 102 120 124 C118 144 134 166 160 167 C186 166 202 144 200 124 C198 102 182 88 160 88 Z" fill="url(#headFur)"/>
+    <!-- 经典三花额斑（左暖赭、右青灰） -->
+    <path d="M120 90 C138 86 154 95 156 112 C142 115 128 112 118 106 Z" fill="#cf8f56" opacity="0.88"/>
+    <path d="M200 90 C182 86 166 95 164 112 C178 115 192 112 202 106 Z" fill="#5c6372" opacity="0.9"/>
+    <!-- 下颌柔影 -->
+    <ellipse cx="160" cy="166" rx="28" ry="8" fill="#c4c8d1" opacity="0.45"/>
+  </g>
+  <!-- 头顶高光 -->
+  <path d="M140 91 Q160 87 180 91" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- 沉静灵动的琥珀双眸 -->
+  <!-- 左眼 -->
+  <ellipse cx="143" cy="127" rx="7.2" ry="6.2" fill="#23262e"/>
+  <ellipse cx="143" cy="127.5" rx="5.8" ry="5.1" fill="url(#amberEye)"/>
+  <ellipse cx="143" cy="127.5" rx="2.1" ry="4.4" fill="#181a20"/>
+  <circle cx="145.4" cy="125" r="1.7" fill="#ffffff"/>
+  <circle cx="141.2" cy="129.6" r="0.8" fill="#ffffff" opacity="0.75"/>
+  <!-- 右眼 -->
+  <ellipse cx="177" cy="127" rx="7.2" ry="6.2" fill="#23262e"/>
+  <ellipse cx="177" cy="127.5" rx="5.8" ry="5.1" fill="url(#amberEye)"/>
+  <ellipse cx="177" cy="127.5" rx="2.1" ry="4.4" fill="#181a20"/>
+  <circle cx="179.4" cy="125" r="1.7" fill="#ffffff"/>
+  <circle cx="175.2" cy="129.6" r="0.8" fill="#ffffff" opacity="0.75"/>
+
+  <!-- 鼻尖与猫嘴 -->
+  <path d="M157 137.5 Q160 136 163 137.5 Q161.5 141 160 141 Q158.5 141 157 137.5 Z" fill="#d9938c"/>
+  <path d="M160 141 V143.5 M153.5 144.5 Q156.8 147 160 143.8 Q163.2 147 166.5 144.5" stroke="#5c5652" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 纤细胡须 -->
+  <g stroke="#d7dae0" stroke-width="1.15" stroke-linecap="round" opacity="0.78">
+    <path d="M132 135 Q116 132 103 134"/>
+    <path d="M132 140 Q116 141 104 146"/>
+    <path d="M188 135 Q204 132 217 134"/>
+    <path d="M188 140 Q204 141 216 146"/>
+  </g>
+
+  <!-- 两点细微星尘（克制点缀，不再是模糊大绿点） -->
+  <circle cx="96" cy="112" r="2.2" fill="#e2e8f0" opacity="0.72"/>
+  <circle cx="228" cy="138" r="1.8" fill="#fde68a" opacity="0.75"/>
 </svg>
