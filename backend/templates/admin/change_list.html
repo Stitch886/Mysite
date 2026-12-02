@@ -72,13 +72,14 @@
           {% result_list cl %}
           {% if cl.result_count == 0 %}
             <div class="changelist-empty-box">
-              <div class="changelist-empty-title">暂无{{ cl.opts.verbose_name_plural }}记录</div>
-              <p class="changelist-empty-desc">你可以点击右上角按钮新建记录，或清空筛选与搜索条件后重试。</p>
+              <div class="changelist-empty-badge">暂无记录</div>
+              <div class="changelist-empty-title">当前暂无 {{ cl.opts.verbose_name_plural }}</div>
+              <p class="changelist-empty-desc">可以点击右上角「增加」按钮创建新条目，或调整右侧筛选条件。</p>
             </div>
           {% endif %}
           {% if action_form and actions_on_bottom and cl.show_admin_actions %}{% admin_actions %}{% endif %}
         {% endblock %}
-        {% block pagination %}{% pagination cl %}{% endblock %}
+        {% block pagination %}{% if cl.result_count > 0 %}{% pagination cl %}{% endif %}{% endblock %}
         </form>
       </div>
       {% block filters %}

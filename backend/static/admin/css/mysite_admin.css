@@ -104,6 +104,7 @@ body {
 #container {
   background: transparent !important;
   min-width: 0 !important;
+  height: auto !important;
   min-height: 100vh;
 }
 
@@ -244,15 +245,15 @@ th {
 
 /* ==================== 面包屑 ==================== */
 div.breadcrumbs {
-  background: rgba(244, 238, 227, 0.55) !important;
-  border-bottom: 1px solid rgba(44, 44, 44, 0.06) !important;
-  padding: 9px 28px !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  padding: 16px 30px 0 !important;
   font-size: 12.5px !important;
-  color: #7b7266 !important;
+  color: #8b8174 !important;
 }
 
 div.breadcrumbs a {
-  color: #7b7266 !important;
+  color: #756c61 !important;
   font-weight: 500;
   text-decoration: none !important;
 }
@@ -313,14 +314,22 @@ div.breadcrumbs a:hover {
   border: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
-  margin: 0 0 14px !important;
+  margin: 0 0 12px !important;
+  padding-top: 8px;
+  border-top: 1px solid rgba(44, 44, 44, 0.06) !important;
   overflow: visible !important;
+}
+
+#nav-sidebar .module:first-of-type {
+  border-top: none !important;
+  padding-top: 0;
 }
 
 #nav-sidebar .module table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0 2px;
+  background: transparent !important;
 }
 
 #nav-sidebar .module caption {
@@ -338,6 +347,14 @@ div.breadcrumbs a:hover {
   color: #8f8578 !important;
   font-weight: 700 !important;
   text-decoration: none !important;
+}
+
+/* 彻底清除 Django tr:nth-child(even) 在侧边栏留下的斑马条纹背景 */
+#nav-sidebar .module tr,
+#nav-sidebar .module tr:nth-child(odd),
+#nav-sidebar .module tr:nth-child(even) {
+  background: transparent !important;
+  border: none !important;
 }
 
 #nav-sidebar .module tr th {
@@ -364,12 +381,12 @@ div.breadcrumbs a:hover {
 }
 
 #nav-sidebar .module tr th a:hover {
-  background: #f1eadd !important;
+  background: rgba(44, 44, 44, 0.05) !important;
   color: #1f1b18 !important;
 }
 
 #nav-sidebar .module tr.current-model th a {
-  background: rgba(168, 40, 36, 0.1) !important;
+  background: rgba(168, 40, 36, 0.09) !important;
   color: #a82824 !important;
   font-weight: 700 !important;
 }
@@ -383,8 +400,12 @@ div.breadcrumbs a:hover {
 
 #content {
   width: 100% !important;
-  padding: 24px 30px 48px !important;
-  max-width: 1360px;
+  padding: 16px 30px 48px !important;
+  max-width: 100% !important;
+}
+
+body.change-form #content {
+  max-width: 1120px !important;
 }
 
 #content > h1 {
@@ -476,12 +497,28 @@ ul.messagelist li {
 }
 
 .changelist-empty-box {
-  padding: 44px 24px;
+  margin: 22px;
+  padding: 46px 24px;
   text-align: center;
+  border-radius: 14px;
+  border: 1px dashed rgba(44, 44, 44, 0.14);
+  background: #fcfaf5;
+}
+
+.changelist-empty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(168, 40, 36, 0.08);
+  color: #a82824;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
 .changelist-empty-title {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   color: #3a352f;
   margin-bottom: 6px;
@@ -714,6 +751,16 @@ input[type="radio"] {
   font-size: 12px !important;
 }
 
+#changelist-filter #changelist-filter-extra-actions a {
+  color: #6f675d !important;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+#changelist-filter #changelist-filter-extra-actions a:hover {
+  color: #a82824 !important;
+}
+
 #changelist-filter details {
   padding: 0 !important;
   margin: 0 !important;
@@ -761,9 +808,10 @@ input[type="radio"] {
 }
 
 #changelist-filter li.selected a {
-  background: rgba(168, 40, 36, 0.1) !important;
-  color: #a82824 !important;
+  background: #f3ece0 !important;
+  color: #24201c !important;
   font-weight: 700 !important;
+  box-shadow: inset 3px 0 0 #a82824;
 }
 
 /* ==================== 状态徽章 ==================== */
@@ -902,18 +950,52 @@ select:focus {
   background: #fffdf9 !important;
 }
 
-.selector-available h2,
-.selector-chosen h2 {
+.selector-available-title,
+.selector-chosen-title {
   background: #f5efe4 !important;
-  color: #3f3a34 !important;
+  color: #24201c !important;
+  border: none !important;
   border-bottom: 1px solid rgba(44, 44, 44, 0.08) !important;
+  padding: 10px 12px !important;
   font-size: 12.5px !important;
+  font-weight: 700 !important;
+}
+
+.selector-available-title label,
+.selector-chosen-title label {
+  color: #24201c !important;
+  font-weight: 700 !important;
+}
+
+.selector-chosen .list-footer-display {
+  background: #faf6ee !important;
+  color: #6f675d !important;
+  border: none !important;
+  border-top: 1px solid rgba(44, 44, 44, 0.07) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+.selector .selector-filter {
+  border: none !important;
+  border-bottom: 1px solid rgba(44, 44, 44, 0.07) !important;
+  background: #fffdf9 !important;
+  padding: 8px 10px !important;
 }
 
 .selector select[multiple] {
   border: none !important;
   border-radius: 0 !important;
   padding: 6px !important;
+}
+
+.help,
+p.help,
+form .form-row p.help {
+  color: #7b7266 !important;
+  font-size: 12px !important;
+  margin-top: 6px !important;
+  line-height: 1.5;
 }
 
 .button,
