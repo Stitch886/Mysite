@@ -23,36 +23,43 @@
         </div>
       </div>
 
-      <!-- 正上方 (CSS3) -->
-      <div class="icon-node n-1 float-anim">
-        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256">
-          <path d="M0 0h256v256H0z" fill="none" />
-          <g fill="none">
-            <rect width="256" height="256" fill="#0277bd" rx="60" />
-            <path fill="#ebebeb"
-              d="m53.753 102.651l2.862 31.942h71.481v-31.942zM128.095 38H48l2.904 31.942h77.191zm0 180.841v-33.233l-.14.037l-35.574-9.605l-2.274-25.476H58.042l4.475 50.154l65.431 18.164z" />
-            <path fill="#fff"
-              d="m167.318 134.593l-3.708 41.426l-35.625 9.616v33.231l65.483-18.148l.48-5.397l7.506-84.092l.779-8.578L208 38h-80.015v31.942h45.009l-2.906 32.709h-42.103v31.942z" />
-          </g>
+      <!-- 正上方 (LLM) -->
+      <div class="icon-node n-1 float-anim" data-label="LLM" title="LLM 大语言模型">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="llmBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1e1b4b" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+            <linearGradient id="llmSpark" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="55%" stop-color="#818cf8" />
+              <stop offset="100%" stop-color="#c084fc" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#llmBg)" />
+          <circle cx="32" cy="32" r="21" stroke="rgba(129,140,248,0.28)" stroke-width="1.2" stroke-dasharray="3 3" />
+          <path d="M32 13C33.4 23.8 40.2 30.6 51 32C40.2 33.4 33.4 40.2 32 51C30.6 40.2 23.8 33.4 13 32C23.8 30.6 30.6 23.8 32 13Z" fill="url(#llmSpark)" />
+          <path d="M47 13C47.5 16.2 49.8 18.5 53 19C49.8 19.5 47.5 21.8 47 25C46.5 21.8 44.2 19.5 41 19C44.2 18.5 46.5 16.2 47 13Z" fill="#e0f2fe" />
+          <circle cx="32" cy="32" r="3.4" fill="#ffffff" />
         </svg>
       </div>
 
-      <!-- 右上 (HTML5) -->
-      <div class="icon-node n-2 float-anim-alt">
-        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256">
-          <path d="M0 0h256v256H0z" fill="none" />
-          <g fill="none">
-            <rect width="256" height="256" fill="#e14e1d" rx="60" />
-            <path fill="#fff"
-              d="m48 38l8.61 96.593h110.71l-3.715 41.43l-35.646 9.638l-35.579-9.624l-2.379-26.602H57.94l4.585 51.281l65.427 18.172l65.51-18.172l8.783-98.061H85.824l-2.923-32.71h122.238L208 38z" />
-            <path fill="#ebebeb"
-              d="M128 38H48l8.61 96.593H128v-31.938H85.824l-2.923-32.71H128zm0 147.647l-.041.014l-35.579-9.624l-2.379-26.602H57.94l4.585 51.281l65.427 18.172l.049-.014z" />
+      <!-- 右上 (LangChain) -->
+      <div class="icon-node n-2 float-anim-alt" data-label="LangChain" title="LangChain 编排框架">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#0d332e" />
+          <g stroke="#2dd4bf" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="13" y="28" width="22" height="14" rx="7" transform="rotate(-35 24 35)" />
+            <rect x="29" y="22" width="22" height="14" rx="7" transform="rotate(-35 40 29)" stroke="#a7f3d0" />
           </g>
+          <circle cx="19" cy="18" r="3" fill="#34d399" />
+          <circle cx="45" cy="46" r="3" fill="#5eead4" />
         </svg>
       </div>
 
       <!-- 右下 (Vue) -->
-      <div class="icon-node n-3 float-anim">
+      <div class="icon-node n-3 float-anim" data-label="Vue" title="Vue 3 前端框架">
         <svg xmlns="http://www.w3.org/2000/svg" width="1.16em" height="1em" viewBox="0 0 256 221">
           <path d="M0 0h256v221H0z" fill="none" />
           <path fill="#41b883" d="M204.8 0H256L128 220.8L0 0h97.92L128 51.2L157.44 0z" />
@@ -61,32 +68,56 @@
         </svg>
       </div>
 
-      <!-- 左下 (Spring) -->
-      <div class="icon-node n-4 float-anim-alt">
-        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 8 8">
-          <path d="M0 0h8v8H0z" fill="none" />
-          <path fill="#6db33f" d="m1 7l3 1l3-1l1-7H0m3 1v5H1.5L1 4l1 1V1m2 0h3v1H5v1h1.5L6 6H4V5h1V4H4" />
+      <!-- 左下 (Django) -->
+      <div class="icon-node n-4 float-anim-alt" data-label="Django" title="Django 后端框架">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#092e20" />
+          <path d="M28.5 14H35.5V44.8C31.9 45.5 29.2 45.8 26.3 45.8C17.8 45.8 13.4 41.9 13.4 34.8C13.4 27.9 18 23.6 25.1 23.6C26.3 23.6 27.3 23.7 28.5 24V14ZM28.5 29.5C27.6 29.2 26.8 29.1 25.7 29.1C22.2 29.1 20.1 31.3 20.1 34.7C20.1 38.2 22.1 40.2 25.8 40.2C26.7 40.2 27.5 40.1 28.5 40V29.5Z" fill="#ffffff" />
+          <path d="M40.5 24H47.5V41.7C47.5 47.7 47 50.6 45.4 52.8C43.9 54.9 41.7 56.2 37.9 57.5L32.1 53.6C35.8 52.4 37.9 51.3 39.1 49.5C40.2 47.8 40.5 45.6 40.5 40.7V24Z" fill="#44b78b" />
+          <rect x="40.5" y="14" width="7" height="6.8" rx="1.6" fill="#44b78b" />
         </svg>
       </div>
 
-      <!-- 左上 (Node/Leaf) -->
-      <div class="icon-node n-5 float-anim">
-        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256">
-          <path d="M0 0h256v256H0z" fill="none" />
-          <g fill="none">
-            <rect width="256" height="256" fill="#f4f2ed" rx="60" />
-            <path fill="#5fb832"
-              d="M209.545 171.821c-24.615 32.797-77.198 21.726-110.91 23.318c0 0-5.968.332-11.979 1.322c0 0 2.273-.97 5.172-1.969c23.678-8.188 34.867-9.833 49.254-17.223c27.032-13.848 53.936-44.01 59.41-75.344c-10.29 30.136-41.583 56.073-70.077 66.605c-19.504 7.197-54.773 14.201-54.778 14.204c.016.025-1.406-.738-1.426-.755c-23.986-11.67-24.678-63.62 18.886-80.366c19.1-7.347 37.369-3.311 58.017-8.226c22.022-5.236 47.528-21.743 57.895-43.324c11.622 34.472 25.583 88.404.536 121.758m.428-132.44c-2.93 6.962-6.507 13.236-10.629 18.847C181.197 39.604 155.868 28 127.871 28C72.799 28 28 72.804 28 127.866c0 28.865 12.32 54.898 31.964 73.146l2.187 1.937c-3.652-2.978-4.213-8.341-1.253-11.997c2.978-3.657 8.346-4.224 12-1.262c3.664 2.968 4.222 8.345 1.256 12.007c-2.956 3.664-8.334 4.217-11.993 1.261l1.489 1.318c17.375 14.63 39.774 23.467 64.221 23.467c52.64 0 95.865-40.965 99.565-92.67c2.74-25.316-4.737-57.462-17.463-95.692" />
-          </g>
+      <!-- 左上 (Agent) -->
+      <div class="icon-node n-5 float-anim" data-label="Agent" title="AI Agent 智能体">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="agentBg" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2e1065" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#agentBg)" />
+          <line x1="32" y1="12" x2="32" y2="19" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="32" cy="11" r="3" fill="#38bdf8" />
+          <rect x="14" y="20" width="36" height="27" rx="10" fill="#1e293b" stroke="#c4b5fd" stroke-width="2.4" />
+          <rect x="19" y="26" width="26" height="12" rx="6" fill="#090d16" />
+          <circle cx="26.5" cy="32" r="2.6" fill="#38bdf8" />
+          <circle cx="37.5" cy="32" r="2.6" fill="#38bdf8" />
+          <path d="M26 42.5H38" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="11" cy="33" r="2.4" fill="#a78bfa" />
+          <circle cx="53" cy="33" r="2.4" fill="#a78bfa" />
         </svg>
       </div>
 
-      <!-- 正下方 (MongoDB) -->
-      <div class="icon-node n-6 float-anim-alt">
-        <svg xmlns="http://www.w3.org/2000/svg" width="0.47em" height="1em" viewBox="0 0 256 549">
-          <path d="M0 0h256v549H0z" fill="none" />
-          <path fill="#01ec64"
-            d="M175.622 61.108C152.612 33.807 132.797 6.078 128.749.32a1.03 1.03 0 0 0-1.492 0c-4.048 5.759-23.863 33.487-46.874 60.788c-197.507 251.896 31.108 421.89 31.108 421.89l1.917 1.28c1.704 26.234 5.966 63.988 5.966 63.988h17.045s4.26-37.54 5.965-63.987l1.918-1.494c.213.214 228.828-169.78 31.32-421.677m-47.726 418.05s-10.227-8.744-12.997-13.222v-.428l12.358-274.292c0-.853 1.279-.853 1.279 0l12.357 274.292v.428c-2.77 4.478-12.997 13.223-12.997 13.223" />
+      <!-- 正下方 (ASR) -->
+      <div class="icon-node n-6 float-anim-alt" data-label="ASR" title="ASR 自动语音识别">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="asrWave" x1="12" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#f97316" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="#27190c" />
+          <rect x="12" y="26" width="4" height="12" rx="2" fill="#f59e0b" opacity="0.7" />
+          <rect x="19" y="20" width="4" height="24" rx="2" fill="#fbbf24" />
+          <rect x="27.5" y="15" width="9" height="19" rx="4.5" fill="url(#asrWave)" />
+          <path d="M23.5 31C23.5 35.7 27.3 39.5 32 39.5C36.7 39.5 40.5 35.7 40.5 31" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="32" y1="39.5" x2="32" y2="46.5" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="26" y1="47" x2="38" y2="47" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
+          <rect x="41" y="20" width="4" height="24" rx="2" fill="#fbbf24" />
+          <rect x="48" y="26" width="4" height="12" rx="2" fill="#f59e0b" opacity="0.7" />
         </svg>
       </div>
     </div>
@@ -436,9 +467,34 @@ onUnmounted(() => {
   box-shadow: 0 0 25px rgba(255, 255, 255, 0.45);
 }
 
+.icon-node[data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 17, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.icon-node[data-label]:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .icon-node svg {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   display: block;
 }
 
@@ -479,12 +535,6 @@ onUnmounted(() => {
 
 .n-6 { top: 92%;    left: 50%;    margin-top: -32px; margin-left: -32px; }
 
-
-.n-6 svg {
-  width: auto;
-  height: 34px;
-}
-
 @media (max-width: 900px) {
   .circles {
     width: 180px;
@@ -511,7 +561,5 @@ onUnmounted(() => {
     width: 26px;
     height: 26px;
   }
-
-  .n-6 svg { width: auto; height: 24px; }
 }
 </style>
