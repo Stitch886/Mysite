@@ -1,0 +1,9 @@
+{% extends "allauth/layouts/base.html" %}
+{% block head_title %}未开放注册{% endblock head_title %}
+{% block content %}
+<h1>已关闭对外注册</h1>
+<p>当前站点仅限站主本人登录管理。</p>
+<div style="margin-top: 20px;">
+  <a href="/admin/login/" class="paper-btn">返回站主登录 →</a>
+</div>
+{% endblock content %}

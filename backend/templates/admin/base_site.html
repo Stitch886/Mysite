@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/mysite_admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="branding">
+  <h1 id="site-name"><a href="{% url 'admin:index' %}">站主内容控制台</a></h1>
+  <span class="admin-seal-badge">@jawstitch</span>
+</div>
+{% endblock %}
+
+{% block userlinks %}
+  <a href="/">回到博客首页</a> /
+  <a href="/sys-console-9273">留言审核台</a> /
+  <a href="/accounts/3rdparty/">第三方登录绑定</a> /
+  {{ block.super }}
+{% endblock %}

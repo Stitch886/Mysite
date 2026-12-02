@@ -1,0 +1,17 @@
+{% extends "allauth/layouts/base.html" %}
+{% block head_title %}第三方登录异常{% endblock head_title %}
+
+{% block content %}
+<h1>第三方登录失败</h1>
+<p>尝试通过 {{ auth_error.provider.name|default:"OAuth" }} 登录时发生错误。</p>
+
+{% if is_debug %}
+  <div style="margin: 16px 0; padding: 14px; border-radius: 12px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; font-family: monospace; font-size: 12px; white-space: pre-wrap;">错误代码: {{ auth_error.code }}
+{% if auth_error.exception %}异常详情: {{ auth_error.exception }}{% endif %}</div>
+{% endif %}
+
+<div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
+  <a href="/admin/login/" class="paper-btn">← 返回站主登录页</a>
+  <a href="/" class="paper-btn" style="background: #faf7f2; color: #2c2c2c;">回到博客首页</a>
+</div>
+{% endblock content %}

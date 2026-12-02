@@ -1,0 +1,252 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static socialaccount %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  body.login {
+    min-height: 100vh;
+    background-color: #faf7f2 !important;
+    background-image:
+      radial-gradient(ellipse at 50% -10%, rgba(255, 244, 224, 0.7), transparent 65%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.08'/%3E%3C/svg%3E") !important;
+  }
+  body.login #header,
+  body.login #nav-sidebar,
+  body.login div.breadcrumbs {
+    display: none !important;
+  }
+  body.login #container {
+    background: transparent !important;
+    border: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  body.login #content {
+    width: 100%;
+    max-width: 440px;
+    padding: 20px !important;
+  }
+  .owner-auth-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(44, 44, 44, 0.09);
+    border-radius: 20px;
+    padding: 34px 30px 28px;
+    box-shadow: 0 20px 50px rgba(44, 44, 44, 0.08);
+    animation: cardFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes cardFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .owner-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .owner-brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c2c2c;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+  .owner-seal {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border: 1.5px solid #a82824;
+    border-radius: 4px;
+    background: #a82824;
+    color: #faf7f2;
+    font-size: 11px;
+    font-weight: 700;
+    transform: rotate(-3deg);
+  }
+  .owner-auth-desc {
+    margin: 0 0 22px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #6b655d;
+  }
+  .oauth-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .oauth-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(44, 44, 44, 0.14);
+    background: #faf7f2;
+    color: #2c2c2c;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.24s ease, border-color 0.24s ease;
+  }
+  .oauth-btn:hover:not(:disabled) {
+    background: #ffffff;
+    border-color: #2c2c2c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(44, 44, 44, 0.08);
+  }
+  .oauth-btn--linuxdo {
+    background: #2c2c2c;
+    color: #faf7f2;
+    border-color: #2c2c2c;
+  }
+  .oauth-btn--linuxdo:hover:not(:disabled) {
+    background: #141414;
+    color: #ffffff;
+    border-color: #141414;
+  }
+  .oauth-btn--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .oauth-alert {
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .card-footer-links {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(44, 44, 44, 0.08);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .card-footer-links a {
+    color: #6b655d;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .card-footer-links a:hover {
+    color: #a82824;
+  }
+  .dev-divider {
+    margin: 22px 0 12px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(44, 44, 44, 0.14);
+    font-size: 12px;
+    color: #6b655d;
+  }
+</style>
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} login{% endblock %}
+{% block usertools %}{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div class="owner-auth-card">
+  <div class="owner-brand-row">
+    <h2 class="owner-brand-name">站主控制台</h2>
+    <span class="owner-seal">@jawstitch</span>
+  </div>
+  <p class="owner-auth-desc">仅限已授权的站主身份登录管理，已关闭对外注册。</p>
+
+  {% if request.GET.auth_error %}
+    <div class="oauth-alert">
+      {% if request.GET.auth_error == "unregistered_owner" %}
+        此第三方账号尚未获准进入后台（系统已禁止自动注册）。请确认使用已授权的站主身份登录。
+      {% elif request.GET.auth_error == "not_staff" or request.GET.auth_error == "forbidden" %}
+        当前账号没有后台管理权限。
+      {% else %}
+        登录校验未通过，请重试。
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="oauth-btn-group">
+    {% if google_oauth_configured %}
+      <form method="post" action="{% provider_login_url 'google' next='/admin/' %}">
+        {% csrf_token %}
+        <button type="submit" class="oauth-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.04 21.15 7.21 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.03 14.02c-.25-.73-.39-1.52-.39-2.32s.14-1.59.39-2.32V6.24H1.03A11.98 11.98 0 0 0 0 11.7c0 1.94.46 3.77 1.03 5.46l4-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.65c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.12 15.29 0 12 0 7.21 0 3.04 2.85 1.03 6.24l4 3.14c.98-2.94 3.73-4.73 6.97-4.73Z"/>
+          </svg>
+          <span>使用 Google 账号登录</span>
+        </button>
+      </form>
+    {% else %}
+      <button type="button" class="oauth-btn oauth-btn--disabled" disabled>
+        Google 登录（请先配置 GOOGLE_CLIENT_ID / SECRET）
+      </button>
+    {% endif %}
+
+    {% if linuxdo_oauth_configured %}
+      <form method="post" action="{% provider_login_url 'linuxdo' next='/admin/' %}">
+        {% csrf_token %}
+        <button type="submit" class="oauth-btn oauth-btn--linuxdo">
+          <span>使用 LINUX DO 登录</span>
+        </button>
+      </form>
+    {% else %}
+      <button type="button" class="oauth-btn oauth-btn--disabled" disabled>
+        LINUX DO 登录（暂未配置 Client ID / Secret）
+      </button>
+    {% endif %}
+  </div>
+
+  {% if allow_dev_password_login %}
+    <div class="dev-divider">本地开发降级登录</div>
+    {% if form.errors and not form.non_field_errors %}
+      <p class="errornote">用户名或密码有误。</p>
+    {% endif %}
+    {% if form.non_field_errors %}
+      {% for error in form.non_field_errors %}
+        <p class="errornote">{{ error }}</p>
+      {% endfor %}
+    {% endif %}
+    <form action="{{ app_path }}" method="post" id="login-form">
+      {% csrf_token %}
+      <div class="form-row">
+        {{ form.username.errors }}
+        {{ form.username.label_tag }} {{ form.username }}
+      </div>
+      <div class="form-row">
+        {{ form.password.errors }}
+        {{ form.password.label_tag }} {{ form.password }}
+        <input type="hidden" name="next" value="{{ next }}">
+      </div>
+      <div class="submit-row">
+        <input type="submit" value="{% translate 'Log in' %}">
+      </div>
+    </form>
+  {% endif %}
+
+  <div class="card-footer-links">
+    <a href="/">← 返回博客首页</a>
+    <a href="/sys-console-9273">前往留言审核台</a>
+  </div>
+</div>
+{% endblock %}
