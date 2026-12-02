@@ -3,23 +3,30 @@
 
 {% block extrahead %}{{ block.super }}
 <link rel="icon" type="image/svg+xml" href="{% static 'icon.svg' %}">
-{% endblock %}
-
-{% block extrastyle %}{{ block.super }}
 <link rel="stylesheet" href="{% static 'admin/css/mysite_admin.css' %}">
 {% endblock %}
 
 {% block branding %}
 <div id="branding">
-  <img src="{% static 'admin/img/avatar.svg' %}" alt="友人帐头像" class="admin-brand-avatar">
-  <h1 id="site-name"><a href="{% url 'admin:index' %}">友人帐 · 站主控制台</a></h1>
+  <a href="{% url 'admin:index' %}" class="admin-brand-link">
+    <img src="{% static 'admin/img/avatar.svg' %}" alt="友人帐头像" class="admin-brand-avatar">
+    <span class="admin-brand-title">友人帐 · 站主控制台</span>
+  </a>
   <span class="admin-seal-badge">@jawstitch</span>
 </div>
 {% endblock %}
 
-{% block userlinks %}
-  <a href="/">博客首页</a>
-  <a href="/sys-console-9273">留言审核台</a>
-  <a href="/accounts/3rdparty/">账号绑定</a>
-  {{ block.super }}
+{% block usertools %}
+{% if has_permission %}
+<div id="user-tools">
+  <span class="user-chip">@{% firstof user.get_short_name user.get_username %}</span>
+  <a href="/" class="nav-pill-btn">博客首页</a>
+  <a href="/sys-console-9273" class="nav-pill-btn">留言审核</a>
+  <a href="/accounts/3rdparty/" class="nav-pill-btn">账号绑定</a>
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="nav-pill-btn nav-pill-btn--logout">退出登录</button>
+  </form>
+</div>
+{% endif %}
 {% endblock %}

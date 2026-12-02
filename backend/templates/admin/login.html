@@ -1,7 +1,7 @@
 {% extends "admin/base_site.html" %}
 {% load i18n static socialaccount %}
 
-{% block extrastyle %}{{ block.super }}
+{% block extrahead %}{{ block.super }}
 <style>
   body.login {
     min-height: 100vh;
@@ -13,23 +13,31 @@
   }
   body.login #header,
   body.login #nav-sidebar,
+  body.login .toggle-nav-sidebar,
   body.login div.breadcrumbs {
     display: none !important;
   }
-  body.login #container {
+  body.login #container,
+  body.login #main,
+  body.login main.content {
     background: transparent !important;
     border: none !important;
     width: 100% !important;
     min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.login #main {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    padding: 24px 16px;
+    padding: 24px 16px !important;
   }
   body.login #content {
     width: 100%;
-    max-width: 820px !important;
+    max-width: 840px !important;
+    margin: 0 auto !important;
     padding: 0 !important;
   }
   .owner-split-shell {
