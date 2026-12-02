@@ -79,7 +79,8 @@ import ArticleShow from '@/modules/bloghome/components/bloghome/article_show.vue
 import WeatherCard from '@/modules/bloghome/components/bloghome/weatherCard.vue'
 import SiteAge from '@/modules/bloghome/components/bloghome/dateshow.vue'
 import { useArticleStore } from '@/stores/articleStore'
-import { onActivated, onMounted, nextTick, ref } from 'vue'
+import { useAlbumStore } from '@/stores/albumStore'
+import { computed, onActivated, onMounted, nextTick, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 
 import { Swiper, SwiperSlide } from 'swiper/vue'
@@ -90,10 +91,12 @@ import 'swiper/css/pagination'
 import 'animate.css'
 
 const articleStore = useArticleStore()
+const albumStore = useAlbumStore()
 const mainBody = ref<HTMLElement | null>(null)
 
 onMounted(() => {
   articleStore.loadArticles()
+  albumStore.loadAlbums()
 })
 const modules = [Mousewheel, Pagination]
 const isFirstScreen = ref(true)
@@ -118,6 +121,7 @@ onBeforeRouteLeave((to, from) => {
 })
 
 onActivated(async () => {
+  albumStore.loadAlbums(true)
   await nextTick()
 
   if (swiperInstance.value && savedSlideIndex.value === 1 && swiperInstance.value.activeIndex === 0) {
@@ -172,24 +176,7 @@ const onSlideChange = (swiper: any) => {
   }
 }
 
-const albumImages = [
-  {
-    url: '/natsume/album-spring.svg',
-    description: '八原之春 · 樱风拂溪桥'
-  },
-  {
-    url: '/natsume/album-summer.jpg',
-    description: '盛夏铁道 · 晴空与积雨云'
-  },
-  {
-    url: '/natsume/album-autumn.svg',
-    description: '秋日参道 · 红叶与石地藏'
-  },
-  {
-    url: '/natsume/album-winter.svg',
-    description: '冬暮暖灯 · 藤原宅初雪'
-  },
-]
+const albumImages = computed(() => albumStore.homeImages)
 </script>
 
 <style scoped>

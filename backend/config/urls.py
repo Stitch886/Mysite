@@ -12,6 +12,7 @@ urlpatterns = [
     path("accounts/", include("allauth.urls")),
     path("api/", include("apps.accounts.urls")),
     path("api/", include("apps.articles.urls")),
+    path("api/", include("apps.albums.urls")),
     path("api/", include("apps.signals.urls")),
     path("api/", include("apps.integrations.urls")),
 ]

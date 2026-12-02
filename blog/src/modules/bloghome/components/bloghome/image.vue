@@ -75,15 +75,27 @@ const preloadImages = (images: { url: string }[]) => {
 }
 
 watch(() => props.images, (newImages) => {
+  if (!newImages.length) {
+    currentIndex.value = 0
+    stopAutoPlay()
+    imageLoaded.value = []
+    return
+  }
+  if (currentIndex.value >= newImages.length) {
+    currentIndex.value = 0
+  }
   preloadImages(newImages)
+  startAutoPlay()
 }, { immediate: true })
 
 // ---------- 轮播逻辑 ----------
 const nextSlide = () => {
+  if (!props.images.length) return
   currentIndex.value = (currentIndex.value + 1) % props.images.length
 }
 
 const prevSlide = () => {
+  if (!props.images.length) return
   currentIndex.value =
     (currentIndex.value - 1 + props.images.length) % props.images.length
 }

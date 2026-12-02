@@ -156,7 +156,8 @@ const fallbackTheme = { paper: '#F8F6F0', ink: '#2B2724', motif: null };
 
 function themeOf(index) {
   const album = props.albums[index];
-  return (album && spineThemes[album.id]) || fallbackTheme;
+  const key = album?.theme ?? album?.id;
+  return (key && spineThemes[key]) || fallbackTheme;
 }
 
 
@@ -425,8 +426,10 @@ const onResize = () => {
 };
 
 watch(() => props.albums, () => {
+  slotEls.length = props.albums.length;
   resetToCenter();
   nextTick(applyLayout);
+  warmPhotos();
 });
 
 onMounted(() => {
