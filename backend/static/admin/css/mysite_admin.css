@@ -998,6 +998,12 @@ input[type="radio"] {
 }
 
 /* ==================== 编辑表单页 ==================== */
+body.change-form #content-main > form {
+  clear: both;
+  width: 100%;
+  margin-top: 6px;
+}
+
 fieldset.module,
 .inline-group,
 .submit-row {
@@ -1006,6 +1012,7 @@ fieldset.module,
   border-radius: 18px !important;
   box-shadow: 0 10px 28px rgba(44, 38, 28, 0.045) !important;
   overflow: hidden;
+  width: 100%;
   margin-bottom: 18px !important;
 }
 
@@ -1032,7 +1039,7 @@ fieldset.module .description {
 }
 
 .form-row {
-  padding: 14px 18px !important;
+  padding: 15px 20px !important;
   border-bottom: 1px solid rgba(44, 44, 44, 0.06) !important;
 }
 
@@ -1044,6 +1051,15 @@ fieldset.module .description {
   font-size: 13px !important;
   font-weight: 600 !important;
   color: #3e3932 !important;
+  padding-top: 9px !important;
+  line-height: 1.4 !important;
+}
+
+.aligned label + div.readonly {
+  padding: 9px 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #24201c !important;
 }
 
 input[type="text"],
@@ -1051,17 +1067,86 @@ input[type="password"],
 input[type="email"],
 input[type="url"],
 input[type="number"],
-textarea,
-select,
-.vTextField,
-.vLargeTextField {
+.vTextField {
+  height: 38px !important;
+  min-height: 38px !important;
+  line-height: 1.4 !important;
   border-radius: 10px !important;
   border: 1px solid rgba(44, 44, 44, 0.14) !important;
   background: #fffdf9 !important;
   color: #2c2c2c !important;
-  padding: 8px 12px !important;
+  padding: 0 12px !important;
   font-size: 13.5px !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+select:not([multiple]) {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 38px !important;
+  min-height: 38px !important;
+  line-height: 1.4 !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(44, 44, 44, 0.14) !important;
+  background: #fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f675d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center !important;
+  color: #2c2c2c !important;
+  padding: 0 34px 0 12px !important;
+  font-size: 13.5px !important;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+select[multiple],
+textarea,
+.vLargeTextField {
+  height: auto !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(44, 44, 44, 0.14) !important;
+  background: #fffdf9 !important;
+  color: #2c2c2c !important;
+  padding: 10px 12px !important;
+  font-size: 13.5px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+select[multiple] {
+  min-height: 180px !important;
+  padding: 6px !important;
+}
+
+/* 外键关联操作按钮美化（编辑 / 新增 / 查看） */
+.related-widget-wrapper {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.related-widget-wrapper .related-widget-wrapper-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px;
+  height: 36px;
+  margin: 0 !important;
+  border-radius: 10px;
+  border: 1px solid rgba(44, 44, 44, 0.12);
+  background: #faf7f2;
+  transition: all 0.18s ease;
+}
+
+.related-widget-wrapper .related-widget-wrapper-link:hover {
+  border-color: rgba(168, 40, 36, 0.35);
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(44, 38, 28, 0.06);
+}
+
+.related-widget-wrapper .related-widget-wrapper-link img {
+  width: 15px;
+  height: 15px;
+  opacity: 0.78;
 }
 
 textarea.vLargeTextField,
@@ -1175,13 +1260,30 @@ a.button:hover {
 }
 
 .submit-row input,
-.submit-row a.deletelink {
+.submit-row a.deletelink,
+.submit-row a.closelink {
   height: 38px !important;
   display: inline-flex !important;
   align-items: center !important;
   padding: 0 18px !important;
   border-radius: 10px !important;
   line-height: 1 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.submit-row a.deletelink {
+  background: #fdf0ef !important;
+  color: #a82824 !important;
+  border: 1px solid rgba(168, 40, 36, 0.24) !important;
+  text-decoration: none !important;
+  transition: all 0.18s ease !important;
+}
+
+.submit-row a.deletelink:hover {
+  background: #a82824 !important;
+  color: #faf7f2 !important;
+  border-color: #a82824 !important;
 }
 
 /* ==================== 首页仪表盘定制 ==================== */

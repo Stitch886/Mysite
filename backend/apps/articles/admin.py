@@ -144,6 +144,8 @@ class ArticleImageAdmin(admin.ModelAdmin):
 class ArticleViewAdmin(admin.ModelAdmin):
     list_display = ("article_title", "article_status", "views", "updated_short")
     list_display_links = ("article_title",)
+    readonly_fields = ("article_title", "updated_at")
+    fields = ("article_title", "views", "updated_at")
     search_fields = ("article__title",)
 
     def has_add_permission(self, request) -> bool:
