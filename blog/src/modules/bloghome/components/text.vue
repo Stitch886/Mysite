@@ -9,60 +9,9 @@
       <span>自成篇章</span>
     </h1>
 
-    <!-- 御风疾驰的猫咪（4 帧真跑循环剪影） -->
     <div class="hero-loader" aria-hidden="true">
-      <div class="cat-runner">
-        <svg class="cat-svg" viewBox="0 0 155 88" width="128" height="72" fill="none">
-          <!-- 第 1 帧：凌空飞跃 -->
-          <g class="cat-frame cat-frame-1">
-            <path d="M51 50 C40 58 27 64 16 65 C13 65 14 61 18 59 C28 55 38 50 45 43 Z" fill="rgba(255,255,255,0.62)"/>
-            <path d="M97 46 C109 47 121 44 129 39 C132 37 133 41 129 44 C119 50 106 53 93 51 Z" fill="rgba(255,255,255,0.62)"/>
-            <path d="M101 28 C88 24 74 22 61 25 C71 29 85 31 99 32 Z" fill="#d43f33"/>
-            <path d="M100 30 C84 31 69 32 56 30 C67 35 83 36 100 34 Z" fill="#a82824"/>
-            <path fill="#ffffff" d="M 48 43 C 38 39, 25 30, 14 18 C 10 13, 14 9, 19 13 C 28 21, 38 32, 50 36 C 64 31, 82 30, 96 34 C 100 29, 102 24, 104 19 C 103 13, 102 9, 102 7 C 105 9, 109 13, 112 16 C 114 15, 117 15, 119 16 C 120 12, 122 8, 124 6 C 125 10, 126 15, 125 20 C 129 22, 132 26, 133 30 C 134 33, 131 35, 127 36 C 123 37, 119 37, 116 39 C 113 43, 109 46, 104 48 C 115 51, 127 51, 137 47 C 141 45, 143 49, 139 52 C 126 57, 111 56, 98 51 C 83 52, 67 50, 57 50 C 47 59, 34 69, 22 73 C 18 74, 17 70, 21 67 C 31 62, 41 53, 48 43 Z"/>
-            <path d="M98 33 C104 37, 111 38, 116 36" stroke="#c9362b" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <circle cx="113" cy="39" r="2.4" fill="#f6d57a"/>
-            <path d="M124 26 Q127 24.8 128.5 26.5" stroke="#26221e" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-          </g>
-
-          <!-- 第 2 帧：前爪轻点落地 -->
-          <g class="cat-frame cat-frame-2">
-            <path d="M51 50 C43 59 34 67 25 72 C22 74 20 70 24 67 C32 61 40 53 45 45 Z" fill="rgba(255,255,255,0.62)"/>
-            <path d="M97 48 C105 55 113 62 117 69 C119 72 115 73 112 70 C107 64 100 56 93 50 Z" fill="rgba(255,255,255,0.62)"/>
-            <path d="M100 28 C87 22 73 19 60 22 C70 27 84 30 98 32 Z" fill="#d43f33"/>
-            <path d="M99 30 C83 29 68 29 55 26 C66 32 82 34 99 34 Z" fill="#a82824"/>
-            <path fill="#ffffff" d="M 48 42 C 37 39, 25 32, 13 24 C 9 21, 11 15, 16 18 C 27 25, 38 33, 51 35 C 64 29, 81 29, 95 34 C 99 29, 102 24, 104 19 C 103 13, 102 9, 102 7 C 105 9, 109 13, 112 16 C 114 15, 117 15, 119 16 C 120 12, 122 8, 124 6 C 125 10, 126 15, 125 20 C 129 22, 132 26, 133 30 C 134 33, 131 35, 127 36 C 123 37, 119 37, 116 39 C 113 43, 108 46, 103 48 C 109 57, 113 66, 111 73 C 110 76, 106 75, 106 71 C 106 64, 102 56, 95 50 C 82 51, 67 50, 57 49 C 51 59, 44 68, 36 74 C 32 76, 30 72, 34 69 C 41 62, 46 52, 48 42 Z"/>
-            <path d="M98 33 C104 37, 111 38, 116 36" stroke="#c9362b" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <circle cx="113" cy="39" r="2.4" fill="#f6d57a"/>
-            <path d="M124 26 Q127 24.8 128.5 26.5" stroke="#26221e" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-          </g>
-
-          <!-- 第 3 帧：团身弓背蓄力 -->
-          <g class="cat-frame cat-frame-3">
-            <path d="M62 49 C69 59 76 66 84 68 C87 69 87 64 83 62 C76 59 71 53 66 46 Z" fill="rgba(255,255,255,0.62)"/>
-            <path d="M93 47 C86 56 78 64 70 67 C67 68 67 64 71 61 C78 58 84 52 89 45 Z" fill="rgba(255,255,255,0.62)"/>
-            <path d="M100 26 C87 19 73 16 60 19 C70 24 84 28 98 30 Z" fill="#d43f33"/>
-            <path d="M99 28 C83 26 68 25 55 21 C66 28 82 32 99 32 Z" fill="#a82824"/>
-            <path fill="#ffffff" d="M 49 39 C 37 39, 25 40, 13 38 C 8 37, 9 31, 14 32 C 26 33, 38 33, 51 31 C 64 21, 81 21, 95 30 C 99 25, 102 20, 104 15 C 103 9, 102 5, 102 3 C 105 5, 109 9, 112 12 C 114 11, 117 11, 119 12 C 120 8, 122 4, 124 2 C 125 6, 126 11, 125 16 C 129 18, 132 22, 133 26 C 134 29, 131 31, 127 32 C 123 33, 119 33, 116 35 C 112 39, 108 43, 103 46 C 95 56, 86 65, 78 69 C 74 71, 72 67, 76 64 C 84 59, 90 52, 93 46 C 81 47, 70 46, 62 46 C 67 56, 75 66, 84 71 C 88 73, 86 77, 81 75 C 70 71, 59 60, 54 48 C 51 45, 50 42, 49 39 Z"/>
-            <path d="M98 29 C104 33, 111 34, 116 32" stroke="#c9362b" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <circle cx="113" cy="35" r="2.4" fill="#f6d57a"/>
-            <path d="M124 22 Q127 20.8 128.5 22.5" stroke="#26221e" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-          </g>
-
-          <!-- 第 4 帧：后腿猛蹬跃起 -->
-          <g class="cat-frame cat-frame-4">
-            <path d="M51 48 C40 57 27 65 16 68 C12 69 13 64 17 62 C27 58 38 51 45 43 Z" fill="rgba(255,255,255,0.62)"/>
-            <path d="M98 46 C110 51 122 52 131 49 C134 48 134 52 129 54 C118 58 105 56 94 50 Z" fill="rgba(255,255,255,0.62)"/>
-            <path d="M101 27 C88 23 74 20 61 23 C71 27 85 30 99 31 Z" fill="#d43f33"/>
-            <path d="M100 29 C84 30 69 31 56 28 C67 34 83 35 100 33 Z" fill="#a82824"/>
-            <path fill="#ffffff" d="M 48 42 C 37 40, 24 34, 13 24 C 9 20, 12 15, 17 19 C 28 28, 39 33, 50 35 C 64 29, 82 29, 96 33 C 100 28, 102 23, 104 18 C 103 12, 102 8, 102 6 C 105 8, 109 12, 112 15 C 114 14, 117 14, 119 15 C 120 11, 122 7, 124 5 C 125 9, 126 14, 125 19 C 129 21, 132 25, 133 29 C 134 32, 131 34, 127 35 C 123 36, 119 36, 116 38 C 113 42, 109 45, 104 47 C 116 49, 128 47, 137 42 C 141 40, 143 44, 139 47 C 128 54, 112 54, 98 50 C 83 51, 67 50, 57 49 C 49 60, 39 71, 28 76 C 24 78, 22 74, 26 71 C 35 65, 43 54, 48 42 Z"/>
-            <path d="M98 32 C104 36, 111 37, 116 35" stroke="#c9362b" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <circle cx="113" cy="38" r="2.4" fill="#f6d57a"/>
-            <path d="M124 25 Q127 23.8 128.5 25.5" stroke="#26221e" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-          </g>
-        </svg>
-      </div>
-      <div class="longfazers"><span></span><span></span><span></span><span></span></div>
+      <span class="paw-dust"></span>
+      <div class="running-cat"></div>
     </div>
   </div>
 </template>
@@ -329,79 +278,104 @@ h1 span:nth-child(1) { animation-name: w1; }
 h1 span:nth-child(2) { animation-name: w2; }
 h1 span:nth-child(3) { animation-name: w3; }
 
-/* ===== 装饰动画：御风疾驰的小猫 ===== */
+/* 首页标题下的奔跑小猫 */
+/* 跑姿改绘自 LuizMelo 的 Pet Cat Pack（https://luizmelo.itch.io/pet-cat-pack）。 */
 .hero-loader {
   position: relative;
   z-index: 1;
   margin-top: 34px;
-  width: 300px;
-  height: 88px;
-}
-
-.cat-runner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  animation: catGallop 0.48s ease-in-out infinite;
-  filter: drop-shadow(0 0 12px rgba(255, 241, 188, 0.48));
-}
-
-.cat-svg {
-  display: block;
-  overflow: visible;
-}
-
-.cat-frame {
-  opacity: 0;
-}
-
-.cat-frame-1 {
-  opacity: 1;
-  animation: frame1 0.48s steps(1, end) infinite;
-}
-.cat-frame-2 {
-  animation: frame2 0.48s steps(1, end) infinite;
-}
-.cat-frame-3 {
-  animation: frame3 0.48s steps(1, end) infinite;
-}
-.cat-frame-4 {
-  animation: frame4 0.48s steps(1, end) infinite;
-}
-
-/* 长速度线 */
-.longfazers {
-  position: absolute;
-  inset: 0;
+  width: 152px;
+  height: 96px;
   pointer-events: none;
+  --cat-stride: 560ms;
 }
-.longfazers span {
+
+// 两缕像素光从尾尖错开飘出，随步幅向后变短、淡去。
+.hero-loader::before,
+.hero-loader::after {
+  content: '';
   position: absolute;
+  left: 14px;
+  top: 45%;
+  width: 10px;
+  height: 3px;
+  background: #f2c58d;
+  box-shadow: -6px 2px 0 -0.5px #e8aa71;
+  transform-origin: right center;
+  opacity: 0;
+  animation: cat-trail var(--cat-stride) linear infinite;
+}
+
+.hero-loader::after {
+  left: 22px;
+  top: 40%;
+  width: 6px;
   height: 2px;
-  width: 22%;
-  background: linear-gradient(90deg, transparent, rgba(255, 241, 188, 0.78));
-  border-radius: 999px;
-}
-.longfazers span:nth-child(1) { top: 20%; animation: lf 0.6s linear infinite; animation-delay: -5s; }
-.longfazers span:nth-child(2) { top: 42%; animation: lf2 0.8s linear infinite; animation-delay: -1s; }
-.longfazers span:nth-child(3) { top: 64%; animation: lf3 0.6s linear infinite; }
-.longfazers span:nth-child(4) { top: 82%; animation: lf4 0.5s linear infinite; animation-delay: -3s; }
-
-@keyframes catGallop {
-  0%, 100% { transform: translate(-50%, -54%); }
-  50%      { transform: translate(-50%, -44%); }
+  background: #ffe3a8;
+  box-shadow: -7px -3px 0 #e9b981;
+  animation-delay: calc(var(--cat-stride) * -0.5);
 }
 
-@keyframes frame1 { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
-@keyframes frame2 { 0%, 24.9% { opacity: 0; } 25%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes frame3 { 0%, 49.9% { opacity: 0; } 50%, 74.9% { opacity: 1; } 75%, 100% { opacity: 0; } }
-@keyframes frame4 { 0%, 74.9% { opacity: 0; } 75%, 100% { opacity: 1; } }
+// 第 1 帧后爪蹬地，第 5 帧前爪落地。尘粒从各自的触地点向后散开。
+.paw-dust::before,
+.paw-dust::after {
+  content: '';
+  position: absolute;
+  left: 44px;
+  bottom: 2px;
+  width: 3px;
+  height: 3px;
+  background: #e9c99c;
+  opacity: 0;
+  animation: paw-scuff var(--cat-stride) linear infinite;
+}
 
-@keyframes lf  { 0% { left: 180%; } 100% { left: -160%; opacity: 0; } }
-@keyframes lf2 { 0% { left: 180%; } 100% { left: -160%; opacity: 0; } }
-@keyframes lf3 { 0% { left: 180%; } 100% { left: -100%; opacity: 0; } }
-@keyframes lf4 { 0% { left: 180%; } 100% { left: -100%; opacity: 0; } }
+.paw-dust::after {
+  left: 120px;
+  width: 2px;
+  height: 2px;
+  animation-delay: calc(var(--cat-stride) * -.5);
+}
+
+@keyframes paw-scuff {
+  0%, 50%, 100% { opacity: 0; }
+  0% {
+    transform: translate(0, 0);
+    box-shadow: -2px 0 #bba384, 2px 0 #efd8b5;
+  }
+  8% { opacity: .8; }
+  28% {
+    opacity: .55;
+    transform: translate(-12px, -5px);
+    box-shadow: -5px 2px #bba384, 4px -2px #efd8b5;
+  }
+  50%, 100% {
+    transform: translate(-23px, -2px);
+    box-shadow: -8px 1px #bba384, 7px -3px #efd8b5;
+  }
+}
+
+.running-cat {
+  width: 100%;
+  height: 100%;
+  background: url('@/assets/calico-run.png') no-repeat left center / 800% 100%;
+  image-rendering: pixelated;
+  position: relative;
+  z-index: 1;
+  animation: cat-stride var(--cat-stride) steps(8, end) infinite;
+}
+
+@keyframes cat-trail {
+  0%   { opacity: 0; transform: translate(0, 0) scaleX(.6); }
+  20%  { opacity: .75; transform: translate(-6px, 1px) scaleX(1); }
+  65%  { opacity: .42; transform: translate(-23px, -2px) scaleX(.75); }
+  100% { opacity: 0; transform: translate(-36px, -5px) scaleX(.25); }
+}
+
+@keyframes cat-stride {
+  from { background-position-x: 0; }
+  to { background-position-x: calc(100% * 8 / 7); }
+}
 
 /* 逐行动画关键帧 */
 @keyframes w1 {
@@ -424,6 +398,18 @@ h1 span:nth-child(3) { animation-name: w3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .paw-dust::before,
+  .paw-dust::after,
+  .hero-loader::before,
+  .hero-loader::after {
+    content: none;
+    animation: none;
+  }
+
+  .running-cat {
+    animation: none;
+    background-position-x: 100%;
+  }
   h1 span {
     animation: none !important;
     transform: none;
@@ -432,14 +418,6 @@ h1 span:nth-child(3) { animation-name: w3; }
   }
   .snow-canvas {
     display: none;
-  }
-  .cat-runner,
-  .cat-frame,
-  .longfazers span {
-    animation: none !important;
-  }
-  .cat-frame-1 {
-    opacity: 1 !important;
   }
 }
 

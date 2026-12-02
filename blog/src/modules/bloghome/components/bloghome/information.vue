@@ -5,7 +5,7 @@
       <!-- 骨架层 -->
       <div :class="['skeleton-avatar', { 'skeleton-hidden': avatarLoaded }]"></div>
       <!-- 真实头像 -->
-      <img class="avatar" :class="{ 'avatar-visible': avatarLoaded }" src="@/assets/natsume/avatar.svg" loading="lazy" alt="头像"
+      <img class="avatar" :class="{ 'avatar-visible': avatarLoaded }" src="@/assets/natsume/calico-on-book.webp" loading="lazy" alt="戴着铃铛的三花猫趴在线装书上打盹"
         @load="avatarLoaded = true" @error="avatarLoaded = true" />
     </div>
     <!-- 昵称 -->
