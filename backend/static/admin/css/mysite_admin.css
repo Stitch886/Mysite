@@ -417,17 +417,41 @@ body.change-form #content {
 }
 
 ul.messagelist {
-  margin: 12px 30px 0 !important;
+  margin: 14px 30px 4px !important;
   padding: 0 !important;
+  list-style: none !important;
 }
 
 ul.messagelist li {
-  border-radius: 12px !important;
-  padding: 11px 16px 11px 42px !important;
-  border: 1px solid rgba(44, 44, 44, 0.08) !important;
-  box-shadow: 0 6px 18px rgba(44, 38, 28, 0.04);
-  font-size: 13.5px;
-  color: #2c2c2c !important;
+  border-radius: 14px !important;
+  padding: 13px 18px 13px 44px !important;
+  margin: 0 0 10px !important;
+  border: 1px solid rgba(63, 106, 79, 0.22) !important;
+  background-color: #eef6ee !important;
+  background-position: 16px center !important;
+  background-size: 16px 16px !important;
+  background-repeat: no-repeat !important;
+  box-shadow: 0 6px 18px rgba(44, 38, 28, 0.045);
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  color: #243328 !important;
+}
+
+ul.messagelist li.warning {
+  border-color: rgba(197, 136, 42, 0.28) !important;
+  background-color: #fdf6e7 !important;
+  background-position: 16px center !important;
+  background-size: 15px 15px !important;
+  color: #5c3d0e !important;
+}
+
+ul.messagelist li.error {
+  border-color: rgba(168, 40, 36, 0.24) !important;
+  background-color: #fdf1f0 !important;
+  background-position: 16px center !important;
+  background-size: 16px 16px !important;
+  color: #7f1d1d !important;
 }
 
 /* 列表页标题与右上角操作对齐栏 */
@@ -1284,6 +1308,147 @@ a.button:hover {
   background: #a82824 !important;
   color: #faf7f2 !important;
   border-color: #a82824 !important;
+}
+
+/* ==================== 删除确认页与历史记录页 ==================== */
+body.delete-confirmation #content {
+  max-width: 920px !important;
+  margin: 0 !important;
+}
+
+body.delete-confirmation #content > p {
+  background: #fdf3f2;
+  border: 1px solid rgba(168, 40, 36, 0.16);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 0 0 18px;
+  color: #7f1d1d;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body.delete-confirmation #content > h2 {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #6f675d !important;
+  letter-spacing: 0.04em;
+  margin: 18px 0 8px !important;
+  padding: 0 4px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+body.delete-confirmation #content > ul {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(44, 44, 44, 0.08);
+  border-radius: 16px;
+  padding: 14px 20px 14px 36px !important;
+  margin: 0 0 14px !important;
+  box-shadow: 0 8px 22px rgba(44, 38, 28, 0.04);
+  color: #2c2c2c;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+body.delete-confirmation #content > ul a {
+  color: #a82824 !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.delete-confirmation #content > ul a:hover {
+  text-decoration: underline;
+}
+
+body.delete-confirmation form > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(44, 44, 44, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(44, 38, 28, 0.04);
+}
+
+.delete-confirmation form input[type="submit"],
+.delete-confirmation form .cancel-link {
+  height: 40px !important;
+  min-height: 40px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 22px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.delete-confirmation form input[type="submit"] {
+  background: #a82824 !important;
+  color: #faf7f2 !important;
+  border: none !important;
+}
+
+.delete-confirmation form input[type="submit"]:hover {
+  background: #861d1a !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(168, 40, 36, 0.22);
+}
+
+.delete-confirmation form .cancel-link {
+  background: #ffffff !important;
+  color: #3e3932 !important;
+  border: 1px solid rgba(44, 44, 44, 0.16) !important;
+}
+
+.delete-confirmation form .cancel-link:hover {
+  background: #f5efe4 !important;
+  border-color: rgba(44, 44, 44, 0.28) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(44, 38, 28, 0.08);
+}
+
+.errornote {
+  background: #fdf1f0 !important;
+  border: 1px solid rgba(168, 40, 36, 0.24) !important;
+  border-radius: 12px !important;
+  padding: 11px 16px !important;
+  color: #7f1d1d !important;
+  font-size: 13px !important;
+  margin-bottom: 16px !important;
+}
+
+#change-history {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(44, 44, 44, 0.08) !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(44, 38, 28, 0.045) !important;
+}
+
+#change-history th,
+#change-history td {
+  padding: 12px 16px !important;
+  border-bottom: 1px solid rgba(44, 44, 44, 0.06) !important;
+}
+
+.inline-group .tabular tr.has_original td {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+.inline-group .tabular td input[type="text"],
+.inline-group .tabular td input[type="number"] {
+  width: 100%;
+  min-width: 80px;
 }
 
 /* ==================== 首页仪表盘定制 ==================== */
