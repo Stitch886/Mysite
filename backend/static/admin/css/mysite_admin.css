@@ -621,12 +621,46 @@ ul.messagelist li {
   background: #a82824 !important;
 }
 
+/* 日期钻取栏 */
+.change-list ul.toplinks {
+  margin: 0 !important;
+  padding: 10px 18px !important;
+  background: #fffdf9 !important;
+  border-bottom: 1px solid rgba(44, 44, 44, 0.06) !important;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.change-list ul.toplinks li {
+  list-style: none;
+}
+
+.change-list ul.toplinks a {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f4efe6;
+  color: #4f4941 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.change-list ul.toplinks a:hover {
+  background: #a82824;
+  color: #faf7f2 !important;
+}
+
 /* 批量操作条 */
 #changelist .actions {
   background: #faf6ee !important;
   border: none !important;
   border-bottom: 1px solid rgba(44, 44, 44, 0.06) !important;
-  padding: 10px 18px !important;
+  padding: 11px 18px !important;
   margin: 0 !important;
   display: flex;
   align-items: center;
@@ -636,21 +670,72 @@ ul.messagelist li {
   font-size: 13px !important;
 }
 
+#changelist .actions label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  color: #4f4941 !important;
+}
+
 #changelist .actions select {
-  height: 32px !important;
-  padding: 0 10px !important;
-  border-radius: 8px !important;
-  font-size: 12.5px !important;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 34px !important;
+  min-width: 196px;
+  padding: 0 32px 0 12px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(44, 44, 44, 0.14) !important;
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f675d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center !important;
+  color: #2c2c2c !important;
+  font-size: 13px !important;
+  cursor: pointer;
 }
 
+#changelist .actions .button,
 #changelist .actions button.button {
-  height: 32px !important;
-  padding: 0 14px !important;
-  border-radius: 8px !important;
+  height: 34px !important;
+  padding: 0 16px !important;
+  border-radius: 9px !important;
   font-size: 12.5px !important;
+  font-weight: 600 !important;
+  background: #2c2c2c !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  color: #faf7f2 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: background-color 0.18s ease, transform 0.18s ease !important;
 }
 
-/* 数据表 */
+#changelist .actions .button:hover,
+#changelist .actions button.button:hover {
+  background: #a82824 !important;
+  transform: translateY(-1px);
+}
+
+#changelist .actions span.action-counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(44, 44, 44, 0.06);
+  color: #6f675d;
+  font-size: 12px !important;
+  font-weight: 500;
+  margin: 0 !important;
+}
+
+/* 数据表：对齐表头与单元格，修复标题列被压窄成竖条 */
+#changelist-form .results {
+  overflow-x: auto;
+  width: 100%;
+}
+
 #result_list {
   width: 100%;
   border-collapse: collapse !important;
@@ -658,16 +743,49 @@ ul.messagelist li {
 
 #result_list thead th {
   background: #fbf8f2 !important;
-  color: #756c61 !important;
+  color: #6f675d !important;
   font-size: 12px !important;
   font-weight: 700 !important;
-  padding: 11px 14px !important;
+  padding: 0 !important;
+  text-align: left !important;
+  vertical-align: middle !important;
   border-bottom: 1px solid rgba(44, 44, 44, 0.09) !important;
+  white-space: nowrap;
 }
 
-#result_list thead th a:link,
-#result_list thead th a:visited {
+#result_list thead th .text span,
+#result_list thead th .text a {
+  padding: 12px 14px !important;
+  display: block;
+  text-align: left !important;
   color: #5f584f !important;
+  text-decoration: none !important;
+}
+
+#result_list thead th .text a:hover {
+  background: #f4ede0 !important;
+  color: #24201c !important;
+}
+
+#result_list thead th.sorted {
+  background: #f6efe2 !important;
+}
+
+#result_list thead th.sorted .text {
+  padding-right: 40px !important;
+}
+
+#result_list thead th.sorted .sortoptions {
+  padding: 12px 8px 0 4px !important;
+}
+
+#result_list thead th.action-checkbox-column,
+#result_list tbody td.action-checkbox {
+  width: 46px !important;
+  min-width: 46px !important;
+  max-width: 46px !important;
+  padding: 12px 8px !important;
+  text-align: center !important;
 }
 
 #result_list tbody tr {
@@ -685,21 +803,49 @@ ul.messagelist li {
 
 #result_list tbody td,
 #result_list tbody th {
-  padding: 13px 14px !important;
+  padding: 14px !important;
+  text-align: left !important;
   vertical-align: middle !important;
   border-bottom: 1px solid rgba(44, 44, 44, 0.06) !important;
   font-size: 13.5px !important;
   color: #2c2c2c !important;
 }
 
-#result_list tbody th a:link,
-#result_list tbody th a:visited {
-  color: #24201c !important;
-  font-weight: 600 !important;
-  text-decoration: none;
+#result_list tbody td:not(.field-title):not(.field-title_display):not(.field-article_title):not(.field-short_message):not(.field-markdown_snippet):not(.field-message) {
+  white-space: nowrap;
 }
 
-#result_list tbody th a:hover {
+#result_list th.field-title_display,
+#result_list td.field-title_display,
+#result_list th.field-title,
+#result_list td.field-title,
+#result_list th.field-article_title,
+#result_list td.field-article_title {
+  min-width: 240px;
+  max-width: 460px;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.article-title-cell {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#result_list tbody th a:link,
+#result_list tbody th a:visited,
+#result_list tbody td.field-title_display a,
+#result_list tbody td.field-article_title a {
+  color: #24201c !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+#result_list tbody th a:hover,
+#result_list tbody td.field-title_display a:hover,
+#result_list tbody td.field-article_title a:hover {
   color: #a82824 !important;
 }
 

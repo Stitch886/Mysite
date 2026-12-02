@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils import timezone
 from django.utils.html import format_html
 
 from apps.articles.models import Article, ArticleImage, ArticleView, Tag
@@ -7,6 +8,7 @@ from apps.articles.models import Article, ArticleImage, ArticleView, Tag
 @admin.register(Tag)
 class TagAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "article_count")
+    list_display_links = ("id", "name")
     search_fields = ("name",)
 
     @admin.display(description="关联文章数")
@@ -18,15 +20,13 @@ class TagAdmin(admin.ModelAdmin):
 class ArticleAdmin(admin.ModelAdmin):
     list_display = (
         "cover_thumb",
-        "title",
+        "title_display",
         "category_badge",
         "status_badge",
-        "featured_badge",
-        "published_at",
+        "published_short",
         "view_count",
-        "updated_at",
     )
-    list_display_links = ("cover_thumb", "title")
+    list_display_links = ("cover_thumb", "title_display")
     list_filter = ("status", "category", "is_featured", "tags")
     search_fields = ("title", "excerpt", "content")
     filter_horizontal = ("tags",)
@@ -69,9 +69,18 @@ class ArticleAdmin(admin.ModelAdmin):
         if not obj.cover_image and src.startswith("/natsume/") and src.endswith(("cover-yuujinchou.jpg", "cover-bamboo.jpg")):
             src = f"/static/admin/img/{src.rsplit('/', 1)[-1]}"
         return format_html(
-            '<img src="{}" onerror="this.onerror=null;this.src=\'/static/admin/img/cover-yuujinchou.jpg\';" alt="" style="width:54px;height:38px;object-fit:cover;border-radius:8px;border:1px solid rgba(44,44,44,0.12);vertical-align:middle;background:#f4efe6;" />',
+            '<img src="{}" onerror="this.onerror=null;this.src=\'/static/admin/img/cover-yuujinchou.jpg\';" alt="" style="width:56px;height:38px;object-fit:cover;border-radius:8px;border:1px solid rgba(44,44,44,0.12);vertical-align:middle;background:#f4efe6;" />',
             src,
         )
+
+    @admin.display(description="标题", ordering="title")
+    def title_display(self, obj: Article):
+        if obj.is_featured:
+            return format_html(
+                '<span class="article-title-cell"><span>{}</span><span class="ui-pill ui-pill--seal" style="margin-left:8px;">置顶</span></span>',
+                obj.title,
+            )
+        return obj.title
 
     @admin.display(description="分类", ordering="category")
     def category_badge(self, obj: Article):
@@ -86,13 +95,11 @@ class ArticleAdmin(admin.ModelAdmin):
             return format_html('<span class="ui-pill ui-pill--sage">已发布</span>')
         return format_html('<span class="ui-pill ui-pill--amber">草稿</span>')
 
-    @admin.display(description="首推", ordering="is_featured")
-    def featured_badge(self, obj: Article):
-        if obj.is_featured:
-            return format_html('<span class="ui-pill ui-pill--seal">置顶</span>')
-        return format_html('<span style="color:#9e9589;">—</span>')
+    @admin.display(description="发布日期", ordering="published_at")
+    def published_short(self, obj: Article) -> str:
+        return obj.published_at.strftime("%Y-%m-%d")
 
-    @admin.display(description="阅读量")
+    @admin.display(description="阅读量", ordering="view_counter__views")
     def view_count(self, obj: Article) -> int:
         counter = getattr(obj, "view_counter", None)
         return counter.views if counter else 0
@@ -108,7 +115,7 @@ class ArticleAdmin(admin.ModelAdmin):
 
 @admin.register(ArticleImage)
 class ArticleImageAdmin(admin.ModelAdmin):
-    list_display = ("image_preview", "title", "markdown_snippet", "uploaded_at")
+    list_display = ("image_preview", "title", "markdown_snippet", "uploaded_short")
     list_display_links = ("image_preview", "title")
     search_fields = ("title",)
 
@@ -128,8 +135,30 @@ class ArticleImageAdmin(admin.ModelAdmin):
         alt = obj.title or "image"
         return format_html("<code>![{}]({})</code>", alt, obj.image.url)
 
+    @admin.display(description="上传时间", ordering="uploaded_at")
+    def uploaded_short(self, obj: ArticleImage) -> str:
+        return timezone.localtime(obj.uploaded_at).strftime("%Y-%m-%d %H:%M")
+
 
 @admin.register(ArticleView)
 class ArticleViewAdmin(admin.ModelAdmin):
-    list_display = ("article", "views", "updated_at")
+    list_display = ("article_title", "article_status", "views", "updated_short")
+    list_display_links = ("article_title",)
     search_fields = ("article__title",)
+
+    def has_add_permission(self, request) -> bool:
+        return False
+
+    @admin.display(description="文章标题", ordering="article__title")
+    def article_title(self, obj: ArticleView) -> str:
+        return obj.article.title
+
+    @admin.display(description="状态", ordering="article__status")
+    def article_status(self, obj: ArticleView):
+        if obj.article.status == Article.Status.PUBLISHED:
+            return format_html('<span class="ui-pill ui-pill--sage">已发布</span>')
+        return format_html('<span class="ui-pill ui-pill--amber">草稿</span>')
+
+    @admin.display(description="最近更新", ordering="updated_at")
+    def updated_short(self, obj: ArticleView) -> str:
+        return timezone.localtime(obj.updated_at).strftime("%Y-%m-%d %H:%M")
