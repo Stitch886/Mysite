@@ -23,102 +23,17 @@
         </div>
       </div>
 
-      <!-- 正上方 (LLM) -->
-      <div class="icon-node n-1 float-anim" data-label="LLM" title="LLM 大语言模型">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-          <defs>
-            <linearGradient id="llmBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1e1b4b" />
-              <stop offset="100%" stop-color="#0f172a" />
-            </linearGradient>
-            <linearGradient id="llmSpark" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="55%" stop-color="#818cf8" />
-              <stop offset="100%" stop-color="#c084fc" />
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="url(#llmBg)" />
-          <circle cx="32" cy="32" r="21" stroke="rgba(129,140,248,0.28)" stroke-width="1.2" stroke-dasharray="3 3" />
-          <path d="M32 13C33.4 23.8 40.2 30.6 51 32C40.2 33.4 33.4 40.2 32 51C30.6 40.2 23.8 33.4 13 32C23.8 30.6 30.6 23.8 32 13Z" fill="url(#llmSpark)" />
-          <path d="M47 13C47.5 16.2 49.8 18.5 53 19C49.8 19.5 47.5 21.8 47 25C46.5 21.8 44.2 19.5 41 19C44.2 18.5 46.5 16.2 47 13Z" fill="#e0f2fe" />
-          <circle cx="32" cy="32" r="3.4" fill="#ffffff" />
-        </svg>
-      </div>
-
-      <!-- 右上 (LangChain) -->
-      <div class="icon-node n-2 float-anim-alt" data-label="LangChain" title="LangChain 编排框架">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-          <rect width="64" height="64" rx="16" fill="#0d332e" />
-          <g stroke="#2dd4bf" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="13" y="28" width="22" height="14" rx="7" transform="rotate(-35 24 35)" />
-            <rect x="29" y="22" width="22" height="14" rx="7" transform="rotate(-35 40 29)" stroke="#a7f3d0" />
-          </g>
-          <circle cx="19" cy="18" r="3" fill="#34d399" />
-          <circle cx="45" cy="46" r="3" fill="#5eead4" />
-        </svg>
-      </div>
-
-      <!-- 右下 (Vue) -->
-      <div class="icon-node n-3 float-anim" data-label="Vue" title="Vue 3 前端框架">
-        <svg xmlns="http://www.w3.org/2000/svg" width="1.16em" height="1em" viewBox="0 0 256 221">
-          <path d="M0 0h256v221H0z" fill="none" />
-          <path fill="#41b883" d="M204.8 0H256L128 220.8L0 0h97.92L128 51.2L157.44 0z" />
-          <path fill="#41b883" d="m0 0l128 220.8L256 0h-51.2L128 132.48L50.56 0z" />
-          <path fill="#35495e" d="M50.56 0L128 133.12L204.8 0h-47.36L128 51.2L97.92 0z" />
-        </svg>
-      </div>
-
-      <!-- 左下 (Django) -->
-      <div class="icon-node n-4 float-anim-alt" data-label="Django" title="Django 后端框架">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-          <rect width="64" height="64" rx="16" fill="#092e20" />
-          <path d="M28.5 14H35.5V44.8C31.9 45.5 29.2 45.8 26.3 45.8C17.8 45.8 13.4 41.9 13.4 34.8C13.4 27.9 18 23.6 25.1 23.6C26.3 23.6 27.3 23.7 28.5 24V14ZM28.5 29.5C27.6 29.2 26.8 29.1 25.7 29.1C22.2 29.1 20.1 31.3 20.1 34.7C20.1 38.2 22.1 40.2 25.8 40.2C26.7 40.2 27.5 40.1 28.5 40V29.5Z" fill="#ffffff" />
-          <path d="M40.5 24H47.5V41.7C47.5 47.7 47 50.6 45.4 52.8C43.9 54.9 41.7 56.2 37.9 57.5L32.1 53.6C35.8 52.4 37.9 51.3 39.1 49.5C40.2 47.8 40.5 45.6 40.5 40.7V24Z" fill="#44b78b" />
-          <rect x="40.5" y="14" width="7" height="6.8" rx="1.6" fill="#44b78b" />
-        </svg>
-      </div>
-
-      <!-- 左上 (Agent) -->
-      <div class="icon-node n-5 float-anim" data-label="Agent" title="AI Agent 智能体">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-          <defs>
-            <linearGradient id="agentBg" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2e1065" />
-              <stop offset="100%" stop-color="#172554" />
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="url(#agentBg)" />
-          <line x1="32" y1="12" x2="32" y2="19" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" />
-          <circle cx="32" cy="11" r="3" fill="#38bdf8" />
-          <rect x="14" y="20" width="36" height="27" rx="10" fill="#1e293b" stroke="#c4b5fd" stroke-width="2.4" />
-          <rect x="19" y="26" width="26" height="12" rx="6" fill="#090d16" />
-          <circle cx="26.5" cy="32" r="2.6" fill="#38bdf8" />
-          <circle cx="37.5" cy="32" r="2.6" fill="#38bdf8" />
-          <path d="M26 42.5H38" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" />
-          <circle cx="11" cy="33" r="2.4" fill="#a78bfa" />
-          <circle cx="53" cy="33" r="2.4" fill="#a78bfa" />
-        </svg>
-      </div>
-
-      <!-- 正下方 (ASR) -->
-      <div class="icon-node n-6 float-anim-alt" data-label="ASR" title="ASR 自动语音识别">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-          <defs>
-            <linearGradient id="asrWave" x1="12" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fbbf24" />
-              <stop offset="100%" stop-color="#f97316" />
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="#27190c" />
-          <rect x="12" y="26" width="4" height="12" rx="2" fill="#f59e0b" opacity="0.7" />
-          <rect x="19" y="20" width="4" height="24" rx="2" fill="#fbbf24" />
-          <rect x="27.5" y="15" width="9" height="19" rx="4.5" fill="url(#asrWave)" />
-          <path d="M23.5 31C23.5 35.7 27.3 39.5 32 39.5C36.7 39.5 40.5 35.7 40.5 31" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
-          <line x1="32" y1="39.5" x2="32" y2="46.5" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
-          <line x1="26" y1="47" x2="38" y2="47" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
-          <rect x="41" y="20" width="4" height="24" rx="2" fill="#fbbf24" />
-          <rect x="48" y="26" width="4" height="12" rx="2" fill="#f59e0b" opacity="0.7" />
-        </svg>
+      <div
+        v-for="(icon, i) in techIcons"
+        :key="icon.label"
+        class="icon-node"
+        :class="[`n-${i + 1}`, i % 2 ? 'float-anim-alt' : 'float-anim']"
+        role="img"
+        :aria-label="icon.title"
+        :title="icon.title"
+      >
+        <img :src="icon.src" :class="{ 'mono-icon': icon.mono }" alt="" />
+        <span aria-hidden="true">{{ icon.label }}</span>
       </div>
     </div>
   </div>
@@ -128,6 +43,22 @@
 import { onMounted, onUnmounted, nextTick, ref } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+import llmIcon from '@/assets/tech-icons/model--foundation.svg'
+import langChainIcon from '@/assets/tech-icons/langchain.svg'
+import vueIcon from '@/assets/tech-icons/vue.svg'
+import djangoIcon from '@/assets/tech-icons/django.png'
+import agentIcon from '@/assets/tech-icons/ai-agent.svg'
+import asrIcon from '@/assets/tech-icons/waveform.svg'
+
+const techIcons = [
+  { label: 'LLM', title: 'LLM 大语言模型', src: llmIcon, mono: true },
+  { label: 'LangChain', title: 'LangChain 编排框架', src: langChainIcon },
+  { label: 'Vue', title: 'Vue 3 前端框架', src: vueIcon },
+  { label: 'Django', title: 'Django 后端框架', src: djangoIcon },
+  { label: 'Agent', title: 'AI Agent 智能体', src: agentIcon, mono: true },
+  { label: 'ASR', title: 'ASR 自动语音识别', src: asrIcon, mono: true },
+]
 
 gsap.registerPlugin(ScrollTrigger)
 const cardRef = ref(null)
@@ -442,98 +373,67 @@ onUnmounted(() => {
   stroke-linecap: round;
 }
 
-/* 卫星节点（默认必须可见，防止动画阻塞） */
+/* 每个节点是一枚小图签；文字随图形一起显示。 */
 .icon-node {
+  --node-size: 64px;
   position: absolute;
-  width: 64px;
-  height: 64px;
-  background: #18191d;
-  border-radius: 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: var(--node-size);
+  height: var(--node-size);
+  margin: calc(var(--node-size) / -2) 0 0 calc(var(--node-size) / -2);
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
   z-index: 20;
-  /* 提升层级 */
-  cursor: pointer;
-  opacity: 1;
-  /* 默认可见兜底 */
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: #1b1d20;
+  border: 1px solid #393c41;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #101012;
 }
 
-.icon-node:hover {
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.45);
-}
-
-.icon-node[data-label]::after {
-  content: attr(data-label);
-  position: absolute;
-  top: calc(100% + 7px);
-  left: 50%;
-  transform: translate(-50%, -4px);
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(16, 17, 20, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e2e8f0;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.icon-node[data-label]:hover::after {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-.icon-node svg {
-  width: 38px;
-  height: 38px;
+.icon-node img {
   display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.icon-node .mono-icon {
+  filter: invert(92%);
+}
+
+.icon-node span {
+  color: #ccd0d5;
+  font: 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .n-1 {
   top: 8%;
   left: 50%;
-  margin-top: -32px;
-  margin-left: -32px;
 }
 
 .n-2 {
   top: 33.33%;
   left: 81.25%;
-  margin-top: -32px;
-  margin-left: -32px;
 }
 
 .n-3 {
   top: 77.77%;
   left: 70%;
-  margin-top: -32px;
-  margin-left: -32px;
 }
 
 .n-4 {
   top: 77.77%;
   left: 30%;
-  margin-top: -32px;
-  margin-left: -32px;
 }
 
 .n-5 {
   top: 33.33%;
   left: 18.75%;
-  margin-top: -32px;
-  margin-left: -32px;
 }
 
-.n-6 { top: 92%;    left: 50%;    margin-top: -32px; margin-left: -32px; }
+.n-6 { top: 92%;    left: 50%; }
 
 @media (max-width: 900px) {
   .circles {
@@ -552,14 +452,19 @@ onUnmounted(() => {
   }
 
   .icon-node {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
+    --node-size: 46px;
+    border-radius: 9px;
+    gap: 0;
   }
 
-  .icon-node svg {
-    width: 26px;
-    height: 26px;
+  .icon-node img {
+    width: 27px;
+    height: 27px;
+  }
+
+  .icon-node span {
+    font-size: 8px;
+    letter-spacing: -0.25px;
   }
 }
 </style>
