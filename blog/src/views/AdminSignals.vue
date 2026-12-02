@@ -4,10 +4,13 @@
     <div v-if="!isLogin" class="auth-card">
       <div class="auth-header">
         <div class="brand-row">
-          <h3>站主后台验证</h3>
+          <div class="brand-left">
+            <img :src="avatarImg" alt="友人帐头像" class="brand-avatar" />
+            <h3>友人帐 · 留言审核</h3>
+          </div>
           <span class="seal-tag">@jawstitch</span>
         </div>
-        <p class="auth-sub">仅限已绑定的站主账号通过第三方鉴权登录</p>
+        <p class="auth-sub">仅限已授权的站主身份登录管理，星海来信需审后展示</p>
       </div>
 
       <div class="auth-form">
@@ -25,7 +28,7 @@
 
         <form v-if="linuxdoEnabled" method="post" action="/accounts/linuxdo/login/?next=/sys-console-9273">
           <input type="hidden" name="csrfmiddlewaretoken" :value="csrfToken" />
-          <button type="submit" class="submit-btn" :disabled="isLoading">
+          <button type="submit" class="submit-btn submit-btn--ink" :disabled="isLoading">
             使用 LINUX DO 登录 ↗
           </button>
         </form>
@@ -33,22 +36,33 @@
           LINUX DO 登录未配置
         </button>
 
-        <a href="/admin/" class="admin-link">前往 Django 内容管理后台 (/admin/) →</a>
+        <div class="auth-footer-links">
+          <a href="/" class="admin-link">← 返回博客首页</a>
+          <a href="/admin/" class="admin-link">Django 内容后台 →</a>
+        </div>
       </div>
     </div>
 
-    <!-- 2. 已验证：极简审核操作台 -->
+    <!-- 2. 已验证：宣纸书卷审核台 -->
     <div v-else class="console-box">
       <!-- 顶栏控制条 -->
       <div class="top-bar">
         <div class="title-group">
-          <h2>待审核留言</h2>
-          <span class="count-badge">{{ list.length }}</span>
-          <span v-if="ownerName" class="owner-badge">@{{ ownerName }}</span>
+          <img :src="avatarImg" alt="友人帐头像" class="brand-avatar" />
+          <div>
+            <div class="title-line">
+              <h2>星海来信 · 审核台</h2>
+              <span class="count-badge">{{ list.length }}</span>
+              <span v-if="ownerName" class="owner-badge">@{{ ownerName }}</span>
+            </div>
+            <p class="top-sub">审核通过的留言将点亮「关于」页面的森林星海信标</p>
+          </div>
         </div>
 
         <div class="top-actions">
           <a href="/admin/" class="icon-btn" title="Django 后台">内容后台</a>
+          <a href="/accounts/3rdparty/" class="icon-btn" title="账号绑定">账号绑定</a>
+          <a href="/" class="icon-btn" title="博客首页">首页</a>
           <button class="icon-btn" @click="fetchList" :disabled="isLoading" title="刷新列表">
             {{ isLoading ? '...' : '刷新 ⟳' }}
           </button>
@@ -105,6 +119,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { getCookie } from '@/services/csrf'
+import avatarImg from '@/assets/natsume/avatar.svg'
 
 interface PendingSignal {
   _id: string
@@ -271,7 +286,49 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(44, 44, 44, 0.12);
+  background: #faf7f2;
+  flex-shrink: 0;
+}
+
+.submit-btn--ink {
+  background: #2c2c2c;
+  color: #faf7f2;
+  border-color: #2c2c2c;
+}
+
+.auth-footer-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(44, 44, 44, 0.08);
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #756c61;
 }
 
 .seal-tag {
@@ -362,19 +419,21 @@ button {
 /* ================= 2. 审核工作台 ================= */
 .console-box {
   width: 100%;
-  max-width: 680px;
+  max-width: 780px;
 }
 
 .top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
   margin-bottom: 24px;
-  padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.92);
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(44, 44, 44, 0.08);
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(44, 44, 44, 0.05);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(44, 38, 28, 0.05);
 }
 
 .title-group {

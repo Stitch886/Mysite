@@ -1,9 +1,10 @@
 {% extends "allauth/layouts/base.html" %}
-{% block head_title %}未开放注册{% endblock head_title %}
+{% block head_title %}已关闭公开注册 · 友人帐{% endblock head_title %}
 {% block content %}
-<h1>已关闭对外注册</h1>
-<p>当前站点仅限站主本人登录管理。</p>
-<div style="margin-top: 20px;">
-  <a href="/admin/login/" class="paper-btn">返回站主登录 →</a>
+<h1>已关闭公开注册</h1>
+<p>本站仅由站主本人管理内容，不对外开放账号注册功能。</p>
+<div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
+  <a href="/admin/login/" class="paper-btn">前往站主登录页 →</a>
+  <a href="/" class="paper-btn paper-btn--ghost">回到博客首页</a>
 </div>
 {% endblock content %}

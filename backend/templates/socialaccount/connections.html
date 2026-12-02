@@ -1,0 +1,150 @@
+{% extends "allauth/layouts/base.html" %}
+{% load i18n socialaccount %}
+
+{% block head_title %}第三方登录绑定 · 友人帐{% endblock head_title %}
+
+{% block extra_head %}
+<style>
+  .conn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .conn-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(44, 44, 44, 0.1);
+    background: #fcfaf5;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .conn-item:hover {
+    border-color: rgba(168, 40, 36, 0.35);
+    background: #ffffff;
+  }
+  .conn-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .conn-item input[type="radio"] {
+    accent-color: #a82824;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+  .conn-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #24201c;
+  }
+  .conn-uid {
+    font-size: 12px;
+    color: #756c61;
+    margin-top: 2px;
+  }
+  .conn-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #eef6f0;
+    color: #2f5e41;
+    border: 1px solid rgba(63, 106, 79, 0.22);
+  }
+  .conn-divider {
+    margin: 26px 0 18px;
+    border: none;
+    border-top: 1px dashed rgba(44, 44, 44, 0.12);
+  }
+  .conn-connect-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .conn-empty {
+    padding: 18px;
+    border-radius: 14px;
+    background: #faf6ee;
+    border: 1px dashed rgba(44, 44, 44, 0.15);
+    color: #6b645b;
+    font-size: 13.5px;
+  }
+</style>
+{% endblock extra_head %}
+
+{% block content %}
+<h1>第三方账号绑定</h1>
+<p>已绑定的账号可用于直接免密登录「友人帐 · 站主控制台」与留言审核台。</p>
+
+{% if form.accounts %}
+  {% url 'socialaccount_connections' as action_url %}
+  <form method="post" action="{{ action_url }}">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="paper-messages" style="margin-top:12px;">
+        {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="conn-list">
+      {% for acc in form.fields.account.choices %}
+        {% with account=acc.0.instance.get_provider_account %}
+          <label class="conn-item" for="id_account_{{ account.account.pk }}">
+            <span class="conn-item-left">
+              <input
+                id="id_account_{{ account.account.pk }}"
+                type="radio"
+                name="account"
+                value="{{ account.account.pk }}"
+                {% if forloop.first %}checked{% endif %}
+              />
+              <span>
+                <div class="conn-name">{{ account }}</div>
+                <div class="conn-uid">UID: {{ account.account.uid }}</div>
+              </span>
+            </span>
+            <span class="conn-badge">{{ account.get_brand.name }}</span>
+          </label>
+        {% endwith %}
+      {% endfor %}
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button type="submit" class="paper-btn paper-btn--danger">解除选中账号绑定</button>
+      <a href="/admin/" class="paper-btn paper-btn--ghost">返回管理后台</a>
+    </div>
+  </form>
+{% else %}
+  <div class="conn-empty">当前账号暂未绑定任何第三方登录凭据。</div>
+{% endif %}
+
+<hr class="conn-divider">
+
+<h2>绑定新的第三方登录</h2>
+<p>将 Google 与 LINUX DO 同时绑定到站主账号后，任选其一即可登录。</p>
+
+<div class="conn-connect-grid">
+  {% if google_oauth_configured %}
+    <form method="post" action="{% provider_login_url 'google' process='connect' next='/accounts/3rdparty/' %}">
+      {% csrf_token %}
+      <button type="submit" class="paper-btn">绑定 Google 账号</button>
+    </form>
+  {% endif %}
+
+  {% if linuxdo_oauth_configured %}
+    <form method="post" action="{% provider_login_url 'linuxdo' process='connect' next='/accounts/3rdparty/' %}">
+      {% csrf_token %}
+      <button type="submit" class="paper-btn">绑定 LINUX DO 账号</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock content %}

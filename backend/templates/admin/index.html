@@ -1,0 +1,125 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static log %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <!-- 迎宾横幅 -->
+  <section class="natsume-dash-hero">
+    <div class="natsume-dash-hero-left">
+      <img src="{% static 'admin/img/avatar.svg' %}" alt="猫咪老师头像" class="natsume-dash-avatar">
+      <div>
+        <div class="natsume-dash-kicker">
+          <span>BOOK OF FRIENDS · ADMIN</span>
+        </div>
+        <h2 class="natsume-dash-title">欢迎回来，{{ user.username }}</h2>
+        <p class="natsume-dash-sub">只要有想见的人，就不再是孤身一人。在此整理随笔、相册配图与星海来信。</p>
+      </div>
+    </div>
+
+    <div class="natsume-dash-actions">
+      <a href="{% url 'admin:articles_article_add' %}" class="dash-action-btn dash-action-btn--primary">+ 写新随笔</a>
+      <a href="/sys-console-9273" class="dash-action-btn">留言审核台</a>
+      <a href="/accounts/3rdparty/" class="dash-action-btn">第三方绑定</a>
+      <a href="/" class="dash-action-btn">访问前台 ↗</a>
+    </div>
+  </section>
+
+  <!-- 站点实时概览指标 -->
+  {% if admin_stats %}
+  <section class="dash-metrics-grid">
+    <a href="{% url 'admin:articles_article_changelist' %}" class="dash-metric-card">
+      <div class="dash-metric-label">已发布随笔</div>
+      <div class="dash-metric-value">{{ admin_stats.published_articles }}</div>
+      <div class="dash-metric-meta">草稿箱中 {{ admin_stats.draft_articles }} 篇</div>
+    </a>
+
+    <a href="{% url 'admin:articles_articleview_changelist' %}" class="dash-metric-card">
+      <div class="dash-metric-label">累计阅读量</div>
+      <div class="dash-metric-value">{{ admin_stats.total_views }}</div>
+      <div class="dash-metric-meta">每篇墨迹的驻足记录</div>
+    </a>
+
+    <a href="{% url 'admin:signals_signal_changelist' %}?status__exact=pending" class="dash-metric-card {% if admin_stats.pending_signals > 0 %}dash-metric-card--alert{% endif %}">
+      <div class="dash-metric-label">待审核留言</div>
+      <div class="dash-metric-value">{{ admin_stats.pending_signals }}</div>
+      <div class="dash-metric-meta">已点亮信标 {{ admin_stats.approved_signals }} 条</div>
+    </a>
+
+    <a href="/accounts/3rdparty/" class="dash-metric-card">
+      <div class="dash-metric-label">站主授权凭据</div>
+      <div class="dash-metric-value">{{ admin_stats.social_count }}</div>
+      <div class="dash-metric-meta">已启用单站主免密 OAuth</div>
+    </a>
+  </section>
+  {% endif %}
+
+  <!-- 主功能区 + 最近操作时间线 -->
+  <div class="dash-main-grid">
+    <div class="dash-apps-grid">
+      {% if app_list %}
+        {% for app in app_list %}
+          <section class="dash-app-card">
+            <div class="dash-app-head">
+              <a href="{{ app.app_url }}">{{ app.name }}</a>
+            </div>
+            <ul class="dash-model-list">
+              {% for model in app.models %}
+                <li class="dash-model-row">
+                  {% if model.admin_url %}
+                    <a href="{{ model.admin_url }}" class="dash-model-name">{{ model.name }}</a>
+                  {% else %}
+                    <span class="dash-model-name">{{ model.name }}</span>
+                  {% endif %}
+                  <div class="dash-model-btns">
+                    {% if model.add_url %}
+                      <a href="{{ model.add_url }}" class="dash-mini-btn dash-mini-btn--add">+ 新增</a>
+                    {% endif %}
+                    {% if model.admin_url %}
+                      <a href="{{ model.admin_url }}" class="dash-mini-btn">管理</a>
+                    {% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
+      {% else %}
+        <div class="dash-app-card" style="padding:24px;">当前账号暂无可管理模块。</div>
+      {% endif %}
+    </div>
+
+    <aside class="dash-recent-card">
+      <div class="dash-app-head">
+        <a href="javascript:void(0)">近期操作手记</a>
+      </div>
+      {% get_admin_log 8 as admin_log for_user user %}
+      {% if admin_log %}
+        <ul class="dash-recent-list">
+          {% for entry in admin_log %}
+            <li class="dash-recent-item {% if entry.is_addition %}is-add{% elif entry.is_change %}is-change{% elif entry.is_deletion %}is-delete{% endif %}">
+              {% if entry.is_deletion or not entry.get_admin_url %}
+                <span class="dash-recent-title">{{ entry.object_repr }}</span>
+              {% else %}
+                <a href="{{ entry.get_admin_url }}" class="dash-recent-title">{{ entry.object_repr }}</a>
+              {% endif %}
+              <span class="dash-recent-meta">
+                {% if entry.content_type %}{{ entry.content_type.name }}{% else %}记录{% endif %} ·
+                {% if entry.is_addition %}新增{% elif entry.is_change %}更新{% elif entry.is_deletion %}删除{% endif %}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="dash-empty-log">尚无近期修改记录，去写下第一篇随笔吧。</p>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

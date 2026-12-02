@@ -1,17 +1,17 @@
 {% extends "allauth/layouts/base.html" %}
-{% block head_title %}第三方登录异常{% endblock head_title %}
+{% block head_title %}第三方登录异常 · 友人帐{% endblock head_title %}
 
 {% block content %}
-<h1>第三方登录失败</h1>
-<p>尝试通过 {{ auth_error.provider.name|default:"OAuth" }} 登录时发生错误。</p>
+<h1>第三方登录未完成</h1>
+<p>通过 {{ auth_error.provider.name|default:"OAuth" }} 登录校验时发生异常，请检查网络代理或回调地址后重试。</p>
 
 {% if is_debug %}
-  <div style="margin: 16px 0; padding: 14px; border-radius: 12px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; font-family: monospace; font-size: 12px; white-space: pre-wrap;">错误代码: {{ auth_error.code }}
+  <div style="margin: 16px 0; padding: 14px 16px; border-radius: 12px; background: #fdf0ef; color: #991b1b; border: 1px solid #f7c7c4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap;">错误代码: {{ auth_error.code }}
 {% if auth_error.exception %}异常详情: {{ auth_error.exception }}{% endif %}</div>
 {% endif %}
 
 <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
   <a href="/admin/login/" class="paper-btn">← 返回站主登录页</a>
-  <a href="/" class="paper-btn" style="background: #faf7f2; color: #2c2c2c;">回到博客首页</a>
+  <a href="/" class="paper-btn paper-btn--ghost">回到博客首页</a>
 </div>
 {% endblock content %}

@@ -1,10 +1,10 @@
 {% extends "allauth/layouts/base.html" %}
-{% load socialaccount %}
-{% block head_title %}已关闭自主登录{% endblock head_title %}
+{% block head_title %}已关闭自主登录 · 友人帐{% endblock head_title %}
 {% block content %}
 <h1>站主专属入口</h1>
-<p>本站已关闭公开注册与普通用户登录，请前往站主控制台完成验证。</p>
-<div style="margin-top: 20px;">
+<p>本站已关闭公开注册与普通用户自主登录，请前往「友人帐 · 站主控制台」完成第三方身份验证。</p>
+<div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
   <a href="/admin/login/" class="paper-btn">前往站主登录页 →</a>
+  <a href="/" class="paper-btn paper-btn--ghost">回到博客首页</a>
 </div>
 {% endblock content %}

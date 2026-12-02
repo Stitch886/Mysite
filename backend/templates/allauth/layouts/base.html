@@ -6,30 +6,40 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="{% static 'icon.svg' %}">
-  <title>{% block head_title %}站主账号中心{% endblock head_title %}</title>
+  <title>{% block head_title %}友人帐 · 站主账号中心{% endblock head_title %}</title>
   <style>
     * { box-sizing: border-box; }
+    html { color-scheme: light; }
     body {
       margin: 0;
       min-height: 100vh;
       background-color: #faf7f2;
       background-image:
-        radial-gradient(ellipse at 50% -10%, rgba(255, 244, 224, 0.7), transparent 65%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.08'/%3E%3C/svg%3E");
+        radial-gradient(ellipse at 12% 0%, rgba(226, 238, 220, 0.38), transparent 48%),
+        radial-gradient(ellipse at 88% 8%, rgba(247, 223, 185, 0.36), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.06'/%3E%3C/svg%3E");
       color: #2c2c2c;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px;
+      padding: 34px 20px 56px;
     }
     .paper-nav {
       width: 100%;
-      max-width: 680px;
+      max-width: 740px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(255, 253, 248, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(44, 44, 44, 0.08);
+      box-shadow: 0 8px 24px rgba(44, 38, 28, 0.04);
     }
     .paper-brand {
       display: flex;
@@ -38,38 +48,52 @@
       text-decoration: none;
       color: #2c2c2c;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
+    }
+    .paper-brand-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(44, 44, 44, 0.12);
     }
     .paper-seal {
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 5px;
       background: #a82824;
       color: #faf7f2;
       font-size: 11px;
       font-weight: 700;
-      transform: rotate(-3deg);
+      transform: rotate(-2deg);
     }
     .paper-nav-links {
       display: flex;
-      gap: 14px;
-      font-size: 13px;
+      gap: 8px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
     }
     .paper-nav-links a {
-      color: #6b655d;
+      color: #4f4941;
       text-decoration: none;
-      transition: color 0.2s ease;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 44, 44, 0.09);
+      background: rgba(255, 255, 255, 0.75);
+      transition: all 0.2s ease;
     }
     .paper-nav-links a:hover {
       color: #a82824;
+      border-color: rgba(168, 40, 36, 0.35);
+      background: #ffffff;
     }
     .paper-card {
       width: 100%;
-      max-width: 680px;
-      background: rgba(255, 255, 255, 0.94);
+      max-width: 740px;
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid rgba(44, 44, 44, 0.08);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: 0 20px 48px rgba(44, 44, 44, 0.07);
+      border-radius: 22px;
+      padding: 34px 32px;
+      box-shadow: 0 22px 54px rgba(44, 38, 28, 0.07);
       animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes fadeSlide {
@@ -78,12 +102,16 @@
     }
     .paper-card h1, .paper-card h2 {
       margin-top: 0;
-      color: #2c2c2c;
+      color: #24201c;
       font-size: 20px;
     }
+    .paper-card h2 {
+      font-size: 16px;
+      margin-top: 26px;
+    }
     .paper-card p {
-      color: #6b655d;
-      line-height: 1.6;
+      color: #6b645b;
+      line-height: 1.65;
       font-size: 14px;
     }
     .paper-card button,
@@ -110,10 +138,26 @@
       background: #a82824;
       border-color: #a82824;
       transform: translateY(-1px);
+      text-decoration: none;
     }
-    .paper-card ul {
-      padding-left: 18px;
-      color: #2c2c2c;
+    .paper-btn--ghost {
+      background: #faf7f2 !important;
+      color: #2c2c2c !important;
+    }
+    .paper-btn--ghost:hover {
+      background: #ffffff !important;
+      border-color: #2c2c2c !important;
+      color: #2c2c2c !important;
+    }
+    .paper-btn--danger {
+      background: #fdf0ef !important;
+      color: #a82824 !important;
+      border-color: rgba(168, 40, 36, 0.24) !important;
+    }
+    .paper-btn--danger:hover {
+      background: #a82824 !important;
+      color: #faf7f2 !important;
+      border-color: #a82824 !important;
     }
     .paper-card a {
       color: #a82824;
@@ -124,19 +168,28 @@
     }
     .paper-messages {
       width: 100%;
-      max-width: 680px;
-      margin-bottom: 16px;
+      max-width: 740px;
+      margin: 0 0 16px;
       list-style: none;
       padding: 0;
     }
     .paper-messages li {
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: #fdf6e7;
+      border: 1px solid #f4d89e;
+      color: #84510d;
       font-size: 13px;
       margin-bottom: 8px;
+    }
+    @media (max-width: 640px) {
+      .paper-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .paper-card {
+        padding: 24px 20px;
+      }
     }
   </style>
   {% block extra_head %}{% endblock extra_head %}
@@ -144,12 +197,13 @@
 <body>
   <header class="paper-nav">
     <a href="/" class="paper-brand">
-      <span>博客站点</span>
+      <img src="{% static 'admin/img/avatar.svg' %}" alt="友人帐头像" class="paper-brand-avatar">
+      <span>友人帐 · 站主空间</span>
       <span class="paper-seal">@jawstitch</span>
     </a>
     <nav class="paper-nav-links">
-      <a href="/">前台首页</a>
-      <a href="/admin/">管理后台</a>
+      <a href="/">博客首页</a>
+      <a href="/admin/">内容后台</a>
       <a href="/sys-console-9273">留言审核</a>
     </nav>
   </header>
