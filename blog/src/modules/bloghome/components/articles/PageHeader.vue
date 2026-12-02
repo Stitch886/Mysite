@@ -28,7 +28,7 @@
 
           <!-- 副标题 -->
           <span :class="['r-sub', playAnimation ? 'animate__animated animate__fadeIn' : '']" style="animation-delay: 0.8s"
-            >只要有想见的人，就不再是孤身一人</span>
+            >行过山风与代码，皆记于此册</span>
         </h1>
         <div :class="['hero-meta', playAnimation ? 'animate__animated animate__fadeIn' : '']" style="animation-delay:1.2s">
           <div class="meta-divider"></div>

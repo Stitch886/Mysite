@@ -31,7 +31,7 @@
       </button>
 
       <span class="icp-text">
-        © {{ new Date().getFullYear() }} MySite · 愿温柔长存
+        © {{ new Date().getFullYear() }} MySite · 且行且记
       </span>
     </div>
   </div>

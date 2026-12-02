@@ -13,7 +13,7 @@
     <!-- 分割线 -->
     <div class="divider"></div>
     <!-- 签名 -->
-    <div class="bio">此心温柔，自有微光。</div>
+    <div class="bio">写代码，也记录山海日常。</div>
     <!-- 社交图标 -->
     <ul class="wrapper">
       <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon github">
@@ -55,9 +55,9 @@ const avatarLoaded = ref(false)
   padding: 16px 16px;
   border-radius: 16px;
   background: linear-gradient(135deg,
-      rgba(250, 246, 238, 0.85),
-      rgba(223, 236, 216, 0.72),
-      rgba(246, 226, 200, 0.68));
+      rgba(246, 243, 236, 0.88),
+      rgba(214, 228, 215, 0.78),
+      rgba(218, 226, 234, 0.76));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);

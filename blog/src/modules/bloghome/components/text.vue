@@ -4,19 +4,51 @@
 
     <!-- 三行逐行动画 -->
     <h1>
-      <span>此心</span>
-      <span>温柔</span>
-      <span>自有微光</span>
+      <span>随风</span>
+      <span>而行</span>
+      <span>自成篇章</span>
     </h1>
 
-    <!-- 光速飞船 -->
+    <!-- 御风疾驰的猫咪 -->
     <div class="hero-loader" aria-hidden="true">
-      <div class="speeder">
-        <span><span></span><span></span><span></span><span></span></span>
-        <div class="base">
-          <span></span>
-          <div class="face"></div>
-        </div>
+      <div class="cat-runner">
+        <svg class="cat-svg" viewBox="0 0 128 70" width="114" height="62" fill="none">
+          <!-- 速度尾流 -->
+          <path class="wind-tail" d="M2 30 H24 M6 38 H28 M10 46 H30" stroke="rgba(255, 245, 215, 0.75)" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- 飞扬长尾 -->
+          <path class="cat-tail" d="M36 33 C22 25 14 14 20 8 C24 5 29 9 28 16 C27 22 33 27 40 29" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" />
+
+          <!-- 后腿（蹬地飞奔） -->
+          <path class="cat-leg-hind" d="M44 38 C36 46 28 52 21 53 C18 53 18 49 22 47 C29 44 35 39 40 34 Z" fill="#ffffff" />
+          <path class="cat-leg-hind-alt" d="M51 39 C46 49 41 56 36 58 C33 59 32 55 35 52 C40 48 44 43 47 36 Z" fill="rgba(255, 255, 255, 0.85)" />
+
+          <!-- 猫身（流线型跃起姿态） -->
+          <path d="M38 34 C44 23 64 21 82 27 C86 29 88 35 84 39 C72 44 50 43 38 38 Z" fill="#ffffff" />
+          <!-- 三花背纹点缀 -->
+          <path d="M52 25 C60 24 67 27 70 32 C63 34 55 32 52 25 Z" fill="#d98a36" opacity="0.9" />
+          <path d="M43 30 C47 27 52 28 53 33 C48 35 44 34 43 30 Z" fill="#2c2c2c" opacity="0.72" />
+
+          <!-- 前腿（向前飞跃） -->
+          <path class="cat-leg-front" d="M80 34 C91 36 102 36 109 32 C112 31 113 35 109 37 C100 42 88 42 77 39 Z" fill="#ffffff" />
+          <path class="cat-leg-front-alt" d="M75 37 C84 44 93 48 100 48 C103 48 103 52 98 52 C89 52 79 47 71 40 Z" fill="rgba(255, 255, 255, 0.86)" />
+
+          <!-- 红色项圈与金色小铃铛 -->
+          <path d="M81 26 C84 31 85 35 81 39" stroke="#c9362b" stroke-width="3.6" stroke-linecap="round" />
+          <circle cx="85" cy="39" r="3.1" fill="#f6d57a" />
+
+          <!-- 猫头与尖耳 -->
+          <path d="M84 19 L81 7 L92 15 Z" fill="#ffffff" />
+          <path d="M95 16 L101 6 L103 18 Z" fill="#ffffff" />
+          <path d="M84 16 L83 10 L89 15 Z" fill="#d98a36" opacity="0.9" />
+          <ellipse cx="95" cy="24" rx="12" ry="10.5" fill="#ffffff" />
+          <!-- 耳侧墨纹与专注神情 -->
+          <path d="M97 14 C103 15 106 19 106 23 C101 22 98 19 97 14 Z" fill="#2c2c2c" opacity="0.78" />
+          <circle cx="101.5" cy="23.5" r="1.4" fill="#2c2c2c" />
+          <path d="M107 25.5 Q109 25 108 27" stroke="#2c2c2c" stroke-width="1.3" stroke-linecap="round" />
+          <!-- 胡须 -->
+          <path d="M106 26 L115 24 M106 28 L115 29" stroke="rgba(255, 255, 255, 0.85)" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
       </div>
       <div class="longfazers"><span></span><span></span><span></span><span></span></div>
     </div>
@@ -285,143 +317,105 @@ h1 span:nth-child(1) { animation-name: w1; }
 h1 span:nth-child(2) { animation-name: w2; }
 h1 span:nth-child(3) { animation-name: w3; }
 
-/* ===== 装饰动画：光速飞船 ===== */
+/* ===== 装饰动画：御风疾驰的小猫 ===== */
 .hero-loader {
   position: relative;
   z-index: 1;
-  margin-top: 44px;
+  margin-top: 34px;
   width: 300px;
-  height: 90px;
+  height: 88px;
 }
 
-.speeder {
+.cat-runner {
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-left: -50px;
-  animation: speeder 0.4s linear infinite;
+  transform: translate(-50%, -50%);
+  animation: catGallop 0.55s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 241, 188, 0.45));
 }
 
-/* 尾部小柄 */
-.speeder > span {
-  height: 5px;
-  width: 35px;
-  background: rgba(255, 255, 255, 0.85);
-  position: absolute;
-  top: -19px;
-  left: 60px;
-  border-radius: 2px 10px 1px 0;
+.cat-svg {
+  display: block;
+  overflow: visible;
 }
 
-/* 主体：喷射三角 + 圆头 + 尾翼 */
-.base span {
-  position: absolute;
-  width: 0;
-  height: 0;
-  border-top: 6px solid transparent;
-  border-right: 100px solid #ffffff;
-  border-bottom: 6px solid transparent;
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
-}
-.base span:before {
-  content: "";
-  height: 22px;
-  width: 22px;
-  border-radius: 50%;
-  background: #ffffff;
-  position: absolute;
-  right: -110px;
-  top: -16px;
-}
-.base span:after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 0;
-  border-top: 0 solid transparent;
-  border-right: 55px solid #ffffff;
-  border-bottom: 16px solid transparent;
-  top: -16px;
-  right: -98px;
+.cat-tail {
+  transform-origin: 40px 29px;
+  animation: catTailWag 0.55s ease-in-out infinite alternate;
 }
 
-/* 机头 */
-.face {
-  position: absolute;
-  height: 12px;
-  width: 20px;
-  background: #ffffff;
-  border-radius: 20px 20px 0 0;
-  transform: rotate(-40deg);
-  right: -125px;
-  top: -15px;
-}
-.face:after {
-  content: "";
-  height: 12px;
-  width: 12px;
-  background: #ffffff;
-  right: 4px;
-  top: 7px;
-  position: absolute;
-  transform: rotate(40deg);
-  transform-origin: 50% 50%;
-  border-radius: 0 0 0 2px;
+.cat-leg-front {
+  transform-origin: 79px 36px;
+  animation: catFrontStride 0.55s ease-in-out infinite;
 }
 
-/* 尾部短光条 */
-.speeder > span > span:nth-child(1),
-.speeder > span > span:nth-child(2),
-.speeder > span > span:nth-child(3),
-.speeder > span > span:nth-child(4) {
-  width: 30px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.85);
-  position: absolute;
-  animation: fazer1 0.2s linear infinite;
+.cat-leg-front-alt {
+  transform-origin: 73px 38px;
+  animation: catFrontStride 0.55s ease-in-out infinite reverse;
 }
-.speeder > span > span:nth-child(2) { top: 3px; animation: fazer2 0.4s linear infinite; }
-.speeder > span > span:nth-child(3) { top: 1px; animation: fazer3 0.4s linear infinite; animation-delay: -1s; }
-.speeder > span > span:nth-child(4) { top: 4px; animation: fazer4 1s linear infinite; animation-delay: -1s; }
+
+.cat-leg-hind {
+  transform-origin: 42px 36px;
+  animation: catHindStride 0.55s ease-in-out infinite;
+}
+
+.cat-leg-hind-alt {
+  transform-origin: 49px 37px;
+  animation: catHindStride 0.55s ease-in-out infinite reverse;
+}
+
+.wind-tail {
+  animation: windPulse 0.35s linear infinite;
+}
 
 /* 长速度线 */
 .longfazers {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  pointer-events: none;
 }
 .longfazers span {
   position: absolute;
   height: 2px;
-  width: 20%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85));
+  width: 22%;
+  background: linear-gradient(90deg, transparent, rgba(255, 241, 188, 0.78));
+  border-radius: 999px;
 }
 .longfazers span:nth-child(1) { top: 20%; animation: lf 0.6s linear infinite; animation-delay: -5s; }
-.longfazers span:nth-child(2) { top: 40%; animation: lf2 0.8s linear infinite; animation-delay: -1s; }
-.longfazers span:nth-child(3) { top: 60%; animation: lf3 0.6s linear infinite; }
-.longfazers span:nth-child(4) { top: 80%; animation: lf4 0.5s linear infinite; animation-delay: -3s; }
+.longfazers span:nth-child(2) { top: 42%; animation: lf2 0.8s linear infinite; animation-delay: -1s; }
+.longfazers span:nth-child(3) { top: 64%; animation: lf3 0.6s linear infinite; }
+.longfazers span:nth-child(4) { top: 82%; animation: lf4 0.5s linear infinite; animation-delay: -3s; }
 
-@keyframes speeder {
-  0%   { transform: translate(2px, 1px) rotate(0deg); }
-  10%  { transform: translate(-1px, -3px) rotate(-1deg); }
-  20%  { transform: translate(-2px, 0px) rotate(1deg); }
-  30%  { transform: translate(1px, 2px) rotate(0deg); }
-  40%  { transform: translate(1px, -1px) rotate(1deg); }
-  50%  { transform: translate(-1px, 3px) rotate(-1deg); }
-  60%  { transform: translate(-1px, 1px) rotate(0deg); }
-  70%  { transform: translate(3px, 1px) rotate(-1deg); }
-  80%  { transform: translate(-2px, -1px) rotate(1deg); }
-  90%  { transform: translate(2px, 1px) rotate(0deg); }
-  100% { transform: translate(1px, -2px) rotate(-1deg); }
+@keyframes catGallop {
+  0%, 100% { transform: translate(-50%, -48%) rotate(-1.5deg); }
+  50%      { transform: translate(-50%, -56%) rotate(2deg); }
 }
-@keyframes fazer1 { 0% { left: 0; } 100% { left: -80px; opacity: 0; } }
-@keyframes fazer2 { 0% { left: 0; } 100% { left: -100px; opacity: 0; } }
-@keyframes fazer3 { 0% { left: 0; } 100% { left: -50px; opacity: 0; } }
-@keyframes fazer4 { 0% { left: 0; } 100% { left: -150px; opacity: 0; } }
-@keyframes lf  { 0% { left: 200%; } 100% { left: -200%; opacity: 0; } }
-@keyframes lf2 { 0% { left: 200%; } 100% { left: -200%; opacity: 0; } }
-@keyframes lf3 { 0% { left: 200%; } 100% { left: -100%; opacity: 0; } }
-@keyframes lf4 { 0% { left: 200%; } 100% { left: -100%; opacity: 0; } }
+
+@keyframes catTailWag {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(8deg); }
+}
+
+@keyframes catFrontStride {
+  0%, 100% { transform: rotate(-7deg); }
+  50%      { transform: rotate(9deg); }
+}
+
+@keyframes catHindStride {
+  0%, 100% { transform: rotate(8deg); }
+  50%      { transform: rotate(-8deg); }
+}
+
+@keyframes windPulse {
+  0%, 100% { opacity: 0.9; transform: translateX(0); }
+  50%      { opacity: 0.45; transform: translateX(-5px); }
+}
+
+@keyframes lf  { 0% { left: 180%; } 100% { left: -160%; opacity: 0; } }
+@keyframes lf2 { 0% { left: 180%; } 100% { left: -160%; opacity: 0; } }
+@keyframes lf3 { 0% { left: 180%; } 100% { left: -100%; opacity: 0; } }
+@keyframes lf4 { 0% { left: 180%; } 100% { left: -100%; opacity: 0; } }
 
 /* 逐行动画关键帧 */
 @keyframes w1 {
@@ -453,8 +447,13 @@ h1 span:nth-child(3) { animation-name: w3; }
   .snow-canvas {
     display: none;
   }
-  .speeder,
-  .speeder > span > span,
+  .cat-runner,
+  .cat-tail,
+  .cat-leg-front,
+  .cat-leg-front-alt,
+  .cat-leg-hind,
+  .cat-leg-hind-alt,
+  .wind-tail,
   .longfazers span {
     animation: none !important;
   }

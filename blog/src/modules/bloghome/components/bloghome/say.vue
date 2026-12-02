@@ -93,9 +93,9 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import 'animate.css'
 
 const saysList = [
-  { id: 1, content: '只要有想见的人，就不再是孤身一人。', date: '2026-12-02 15:00' },
-  { id: 2, content: '想把遇到的温柔日常，都像名字一样仔细收进这本友人帐。', date: '2026-12-02 15:30' },
-  { id: 3, content: '缘侧午后的一盏清茶、晚风与猫咪老师，是最安心的停留。', date: '2026-12-02 16:00' },
+  { id: 1, content: '山风拂过杉林，代码与生活都在向前推进。', date: '2026-12-02 15:00' },
+  { id: 2, content: '把遇到的好风景、折腾的技术和猫咪老师一起收进这本册子。', date: '2026-12-02 15:30' },
+  { id: 3, content: '保持热爱，保持清醒，把想做的东西一件件落地。', date: '2026-12-02 16:00' },
 ]
 
 const timelineSays = computed(() => [...saysList].reverse())
