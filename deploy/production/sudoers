@@ -1,0 +1,1 @@
+mysite-deploy ALL=(root) NOPASSWD: /usr/bin/systemctl start mysite-db-backup.service, /usr/bin/systemctl ^start mysite-prepare@[a-f0-9]+[.]service$, /usr/bin/systemctl restart mysite-web.service

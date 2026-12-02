@@ -49,3 +49,11 @@ npm run dev
 5. Nginx 参考 [nginx.conf](file:///Users/jawstitch/Documents/PROJECT/Mysite/deploy/nginx.conf)。
 
 > **版权提醒**：依据上游 `LICENSE`，公开部署前请将 `blog/src/date/md/`、`blog/public/` 等原作者个人文章、照片、音频与个人资料替换为你自己的原创内容与素材。
+
+## 四、jawstitch.top 自动发布
+
+推送或合并到 `main` 后，在 GitHub Actions 的 **CI → Deploy jawstitch.top** 查看结果。前端构建和 Django 检查都通过后，GitHub 将本次构建的前端产物通过 SSH 发送到服务器。服务器核对提交 SHA，安装后端生产依赖，备份 PostgreSQL，收集静态文件并执行迁移，然后切换发布目录、重启 Gunicorn，并验证首页和文章 API。PR 只运行检查。
+
+生产配置位于 `/etc/mysite-prod/app.env`，上传文件位于 `/var/lib/mysite-web/media`。当前发布目录可用 `readlink -f /srv/mysite-releases/auto/current` 查看。切换后健康检查失败会切回上一版应用。数据库保留已执行的迁移，发布涉及删表、删列时应分阶段迁移。迁移前的备份保存在 `/var/backups/mysite/auto/`。
+
+`deploy/production/` 保存服务器已安装的发布脚本、systemd 单元和 sudoers 配置。修改这些运维文件后需由服务器管理员安装；前后端业务代码由工作流自动发布。

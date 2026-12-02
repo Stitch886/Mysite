@@ -1,0 +1,17 @@
+[Unit]
+Description=Prepare Mysite release %i
+After=docker.service
+
+[Service]
+Type=oneshot
+User=mysite-web
+Group=mysite-web
+SupplementaryGroups=mysite-deploy
+UMask=0002
+EnvironmentFile=/etc/mysite-prod/app.env
+WorkingDirectory=/srv/mysite-releases/auto/%i/backend
+ExecStart=/srv/mysite-releases/auto/%i/.venv/bin/python manage.py check
+ExecStart=/srv/mysite-releases/auto/%i/.venv/bin/python manage.py collectstatic --noinput
+ExecStart=/srv/mysite-releases/auto/%i/.venv/bin/python manage.py migrate --noinput
+NoNewPrivileges=true
+PrivateTmp=true

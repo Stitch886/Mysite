@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+dir=/var/backups/mysite/auto
+install -d -m 0700 "$dir"
+dump=$(mktemp "$dir/.partial.XXXXXXXX")
+trap 'rm -f "$dump"' EXIT
+docker exec mysiteprod-postgres-1 pg_dump -Fc -U "$POSTGRES_USER" -d "$POSTGRES_DB" > "$dump"
+docker exec -i mysiteprod-postgres-1 pg_restore --list < "$dump" > /dev/null
+mv "$dump" "$dir/$(date -u +%Y%m%dT%H%M%SZ).dump"
+find "$dir" -type f -name '*.dump' -mtime +7 -delete

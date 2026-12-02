@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up the production Mysite database before migration
+After=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/mysite-prod/app.env
+ExecStart=/usr/local/sbin/mysite-db-backup

@@ -1,0 +1,84 @@
+#!/bin/bash
+# Installed as the forced command for the GitHub deployment key.
+set -Eeuo pipefail
+umask 022
+[[ ${SSH_ORIGINAL_COMMAND:-} =~ ^deploy\ ([a-f0-9]{40})$ ]] || exit 2
+sha=${BASH_REMATCH[1]}
+base=/srv/mysite-releases/auto
+release=$base/$sha
+repo=https://github.com/Stitch886/Mysite.git
+exec 9>"$base/.lock"
+flock -w 900 9
+previous=$(readlink -e "$base/current")
+
+origin() {
+    curl --fail --silent --show-error --max-time 10 \
+        --resolve jawstitch.top:443:127.0.0.1 "https://jawstitch.top$1"
+}
+healthy() {
+    local path hash
+    for path in / /api/articles; do
+        if [[ $path == / ]]; then
+            hash=$(origin / | sha256sum) || return 1
+            [[ ${hash%% *} == "$index_hash" ]] || return 1
+        else
+            origin "$path" | python3 -c 'import json, sys; json.load(sys.stdin)' || return 1
+        fi
+    done
+}
+switch_to() {
+    ln -sfnT "$1" "$base/.next"
+    mv -Tf "$base/.next" "$base/current"
+}
+
+if [[ $previous == "$release" ]]; then
+    cat >/dev/null
+    index_hash=$(sha256sum "$release/blog/dist/index.html" | cut -d' ' -f1)
+    healthy
+    echo "Already serving $sha"
+    exit 0
+fi
+# The runner streams its verified Vue build. Only this SHA from main can go live.
+if [[ -d $release ]]; then rm -rf -- "$release"; fi
+mkdir "$release"
+git -C "$release" init -q
+git -C "$release" fetch -q --depth=1 "$repo" refs/heads/main
+[[ $(git -C "$release" rev-parse FETCH_HEAD) == "$sha" ]] || { echo "main moved before deployment"; exit 1; }
+git -C "$release" checkout -q --detach "$sha"
+mkdir -p "$release/blog/dist"
+# The data filter prevents out-of-tree archive paths.
+python3 -c 'import sys,tarfile; t=tarfile.open(fileobj=sys.stdin.buffer,mode="r|gz"); t.extractall(sys.argv[1], filter="data")' "$release/blog/dist"
+test -s "$release/blog/dist/index.html"
+test -d "$release/blog/dist/assets"
+index_hash=$(sha256sum "$release/blog/dist/index.html" | cut -d' ' -f1)
+python3.12 -m venv "$release/.venv"
+"$release/.venv/bin/pip" --disable-pip-version-check install -q -r "$release/backend/requirements-prod.txt"
+ln -s /var/lib/mysite-web/media "$release/backend/media"
+install -d -m 2775 "$release/backend/staticfiles"
+test "$(git ls-remote "$repo" refs/heads/main | cut -f1)" = "$sha"
+sudo -n systemctl start mysite-db-backup.service
+sudo -n systemctl start "mysite-prepare@$sha.service"
+
+rollback() {
+    echo "Restoring application release $previous" >&2
+    switch_to "$previous"
+    sudo -n systemctl restart mysite-web.service
+}
+trap 'rollback; exit 1' HUP INT TERM
+switch_to "$release"
+if sudo -n systemctl restart mysite-web.service; then
+    for attempt in {1..15}; do
+        if healthy; then
+            trap - HUP INT TERM
+            echo "Serving $sha; origin homepage and article API verified"
+            # Keep the last working release for rollback.
+            find "$base" -mindepth 1 -maxdepth 1 -type d -name '[0-9a-f]*' \
+                ! -path "$release" ! -path "$previous" -exec rm -rf -- {} + || echo "Old release cleanup incomplete" >&2
+            exit 0
+        fi
+        sleep 2
+    done
+fi
+trap - HUP INT TERM
+rollback
+exit 1
