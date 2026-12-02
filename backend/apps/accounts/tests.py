@@ -256,6 +256,7 @@ class AuthAndAdminTemplateTests(TestCase):
             resp = client.get(path)
             self.assertEqual(resp.status_code, 200)
             self.assertContains(resp, "@jawstitch")
+            self.assertContains(resp, "icon.svg")
             self.assertNotContains(resp, "菜单:")
 
     def test_socialaccount_connections_uses_rice_paper_layout(self):
