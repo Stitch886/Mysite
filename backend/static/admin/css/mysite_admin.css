@@ -83,13 +83,19 @@ html[data-theme="auto"] {
   box-sizing: border-box;
 }
 
-html,
+html {
+  background: #faf7f2 !important;
+  min-height: 100%;
+}
+
 body {
+  min-height: 100vh;
   background-color: #faf7f2 !important;
   background-image:
-    radial-gradient(ellipse at 12% 0%, rgba(226, 238, 220, 0.32), transparent 48%),
-    radial-gradient(ellipse at 88% 4%, rgba(247, 223, 185, 0.3), transparent 45%),
+    radial-gradient(ellipse at 12% 0%, rgba(226, 238, 220, 0.34), transparent 48%),
+    radial-gradient(ellipse at 88% 4%, rgba(247, 223, 185, 0.32), transparent 45%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.045'/%3E%3C/svg%3E") !important;
+  background-attachment: fixed !important;
   color: #2c2c2c !important;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -97,6 +103,7 @@ body {
 
 #container {
   background: transparent !important;
+  min-width: 0 !important;
   min-height: 100vh;
 }
 
@@ -368,7 +375,14 @@ div.breadcrumbs a:hover {
 }
 
 /* ==================== 主内容与页面标题 ==================== */
+.main > .content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
 #content {
+  width: 100% !important;
   padding: 24px 30px 48px !important;
   max-width: 1360px;
 }
@@ -943,9 +957,17 @@ a.button:hover {
 }
 
 /* ==================== 首页仪表盘定制 ==================== */
-body.dashboard #content {
-  max-width: 1280px;
-  margin: 0 auto;
+body.dashboard #content,
+.dashboard #content {
+  width: 100% !important;
+  max-width: 1260px !important;
+  margin: 0 auto !important;
+}
+
+body.dashboard #content-main,
+#content-main {
+  float: none !important;
+  width: 100% !important;
 }
 
 .natsume-dash-hero {
@@ -1161,6 +1183,8 @@ body.dashboard #content {
   font-weight: 600;
   color: #2c2c2c !important;
   text-decoration: none !important;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .dash-model-name:hover {
@@ -1171,6 +1195,8 @@ body.dashboard #content {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .dash-mini-btn {
