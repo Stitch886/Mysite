@@ -16,7 +16,7 @@
     <div class="bio">写代码，也记录山海日常。</div>
     <!-- 社交图标 -->
     <ul class="wrapper">
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon github">
+      <a href="https://github.com/Stitch886" target="_blank" rel="noopener noreferrer" class="icon">
         <span class="tooltip">GitHub</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24">
           <path d="M0 0h24v24H0z" fill="none" />
@@ -184,7 +184,7 @@ const avatarLoaded = ref(false)
   position: absolute;
   top: 0;
   font-size: 14px;
-  background: #fff;
+  background: #222;
   color: #fff;
   padding: 5px 8px;
   border-radius: 5px;
@@ -200,42 +200,20 @@ const avatarLoaded = ref(false)
   content: "";
   height: 8px;
   width: 8px;
-  background: #fff;
+  background: inherit;
   bottom: -3px;
   left: 50%;
   transform: translate(-50%) rotate(45deg);
   transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-.wrapper .icon:hover .tooltip {
-  top: -45px;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.wrapper .icon:hover span,
-.wrapper .icon:hover .tooltip {
-  text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
-}
-
-.wrapper .github:hover,
-.wrapper .github:hover .tooltip,
-.wrapper .github:hover .tooltip::before,
-
-.wrapper .Steam:hover,
-.wrapper .Steam:hover .tooltip,
-.wrapper .Steam:hover .tooltip::before,
-
-.wrapper .bilibili:hover,
-.wrapper .bilibili:hover .tooltip,
-.wrapper .bilibili:hover .tooltip::before,
-
-.wrapper .xiaoheihe:hover,
-.wrapper .xiaoheihe:hover .tooltip,
-.wrapper .xiaoheihe:hover .tooltip::before {
+.wrapper .icon:is(:hover, :focus-visible) {
   background: #222;
   color: #fff;
 }
 
+.wrapper .icon:is(:hover, :focus-visible) .tooltip {
+  top: -45px;
+  opacity: 1;
+}
 </style>
