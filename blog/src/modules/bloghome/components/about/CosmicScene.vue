@@ -4,21 +4,11 @@
       <!-- Canvas 动态星芒与流星雨 -->
       <canvas ref="canvasRef" class="space-canvas"></canvas>
 
+      <SolarSystem />
+
       <!-- 主场景 -->
       <div class="scene-scaler">
         <div class="scene">
-          <div class="sun"></div>
-          <div class="planet"></div>
-          <div class="planet-2"></div>
-          <div class="planet-3"></div>
-          <div class="planet-4"></div>
-          <div class="planet-6"></div>
-          
-          <!-- 5号木星 -->
-          <div class="planet-5">
-            <div class="jupiter-clouds"></div>
-          </div>
-
           <!-- 3D 立方体基座 -->
           <div class="cuboid">
             <div class="top">
@@ -31,11 +21,7 @@
             <div class="right"></div>
           </div>
 
-          <!-- 人物 -->
-          <div class="character-container">
-            <img :src="characterImg" alt="character" class="character-body" />
-            <img :src="characterImg" alt="character reflection" class="character-reflection" />
-          </div>
+          <PedestalCat />
         </div>
       </div>
 
@@ -138,9 +124,11 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import SolarSystem from './SolarSystem.vue'
 import CosmicSignalTerminal from './CosmicSignalTerminal.vue'
 
-const characterImg = '/natsume/cosmic-spirit.svg'
+import PedestalCat from './PedestalCat.vue'
+
 const cosmicAudio = ''
 
 const canvasRef = ref(null)
@@ -480,12 +468,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-@property --moon-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: true;
-}
-
 @property --space {
   syntax: "<length>";
   initial-value: 0px;
@@ -1060,176 +1042,6 @@ onMounted(() => {
   }
 }
 
-.character-container {
-  position: absolute;
-  transform: translateY(268px);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-}
-
-.character-body {
-  width: 110px;
-  height: auto;
-  object-fit: contain;
-  filter: brightness(0.9) contrast(1.05) drop-shadow(0 0 6px rgba(180, 205, 230, 0.25));
-  user-select: none;
-}
-
-.character-reflection {
-  width: 110px;
-  height: auto;
-  object-fit: contain;
-  transform: scaleY(-1) translateY(4px);
-  opacity: 0.22;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
-  filter: blur(1.5px) brightness(0.65);
-}
-
-@keyframes moon-animation {
-  0%, 100% { --moon-angle: 180deg; }
-  50% { --moon-angle: 200deg; }
-}
-
-.sun {
-  border-radius: 50%;
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(circle at 60% 60%, #ffffff, #eae0e2 60%, #c9c7c7 100%);
-  position: absolute;
-  transform: translateY(-280px);
-  box-shadow: 0 0 60px rgba(255, 255, 255, 0.35);
-  transform-style: preserve-3d;
-}
-
-.planet {
-  border-radius: 50%;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(90% 90% at 60% 55%, #252525, #2a2f33 52%, #ede9ea 62%), #ede9ea;
-  position: absolute;
-  --r: 160px;
-  --y: calc(-140px + sin(var(--moon-angle)) * var(--r));
-  --z: calc(cos(var(--moon-angle)) * var(--r) * -1);
-  transform: translateY(var(--y)) translateX(130px) translateZ(var(--z));
-  animation: moon-animation var(--time) ease-in-out infinite;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
-  transform-style: preserve-3d;
-}
-
-.planet-2 {
-  transform-style: preserve-3d;
-  border-radius: 50%;
-  width: 150px;
-  height: 150px;
-  background: radial-gradient(90% 90% at 60% 55%, #e3e3e3, #d2c6c8 52%, #212528 62%, transparent 82%);
-  position: absolute;
-  --r: 30px;
-  --y: calc(-330px + sin(var(--moon-angle)) * var(--r));
-  --z: calc(cos(var(--moon-angle)) * var(--r) * 1);
-  transform: translateY(var(--y)) translateX(-220px) translateZ(var(--z));
-  animation: moon-animation var(--time) ease-in-out infinite;
-}
-
-.planet-3 {
-  transform-style: preserve-3d;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  background: radial-gradient(90% 90% at 70% 50%, #eeeeee 16%, #b7aeb0 38%, #3c4144 52%, #2d3134 60%, transparent 82%);
-  position: absolute;
-  transform: translateY(-180px) translateX(-220px);
-  opacity: 0.7;
-}
-
-.planet-4 {
-  transform-style: preserve-3d;
-  border-radius: 50%;
-  width: 16px;
-  height: 16px;
-  background: radial-gradient(90% 90% at 70% 50%, #d0d0d0, #b7aeb0 38%, #121415 52%, #131617 60%, transparent 82%);
-  position: absolute;
-  transform: translateY(-90px) translateX(-240px);
-  opacity: 0.6;
-}
-
-.planet-5 {
-  transform-style: preserve-3d;
-  border-radius: 50%;
-  width: 120px;
-  height: 120px;
-  background: #25282d;
-  position: absolute;
-  --r: 60px;
-  --y: calc(-260px + sin(var(--moon-angle)) * var(--r));
-  --z: calc(cos(var(--moon-angle)) * var(--r) * 1);
-  transform: translateY(var(--y)) translateX(210px) translateZ(var(--z));
-  clip-path: circle();
-  overflow: hidden;
-  animation: moon-animation var(--time) ease-in-out infinite;
-}
-
-.jupiter-clouds {
-  position: absolute;
-  inset: -50px;
-  background: repeating-linear-gradient(
-    -20deg,
-    #1d1f23 0px,
-    #3f434a 12px,
-    #696767 22px,
-    #545152 34px,
-    #2a2c31 46px
-  );
-  opacity: 0.85;
-  animation: jupiter-shift calc(var(--time) * 2) linear infinite;
-  will-change: transform;
-}
-
-.planet-5::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 10% 20%, transparent 35%, rgba(16, 18, 20, 0.9) 75%);
-  pointer-events: none;
-}
-
-@keyframes jupiter-shift {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-46px); }
-}
-
-.planet-6 {
-  transform-style: preserve-3d;
-  border-radius: 50%;
-  width: 85px;
-  height: 85px;
-  background: radial-gradient(90% 90% at 30% 55%, #f3ecec, #7a7a7a 52%, #212528 72%, transparent);
-  position: absolute;
-  --r: 70px;
-  --y: calc(-300px + sin(var(--moon-angle)) * var(--r));
-  --z: calc(cos(var(--moon-angle)) * var(--r) * 1);
-  transform: translateY(var(--y)) translateX(260px) translateZ(var(--z));
-  animation: moon-animation var(--time) ease-in-out infinite;
-  display: grid;
-  place-items: center;
-}
-
-.planet-6::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  width: 140px;
-  height: 14px;
-  border: 24px solid #43484c;
-  box-shadow: inset 0 0 10px black;
-  transform: rotate(25deg);
-  mask: radial-gradient(circle at 50% -20%, transparent 30%, black);
-  clip-path: ellipse(47% 22% at 50% 50%);
-}
-
 /* 移动端精准避让与性能优化 */
 @media (max-width: 768px) {
   .scene {
@@ -1250,13 +1062,6 @@ onMounted(() => {
       --space: calc(var(--initial-space, 55px) + 150px);
       opacity: 0;
     }
-  }
-
-  .sun {
-    box-shadow: 0 0 25px rgba(255, 255, 255, 0.25) !important;
-  }
-  .planet {
-    box-shadow: none !important;
   }
 
   .beacon-flare-h,

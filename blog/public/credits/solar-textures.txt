@@ -1,0 +1,8 @@
+Planet, Sun, Moon and Saturn ring maps by Solar System Scope.
+Source: https://www.solarsystemscope.com/textures/
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The maps were projected onto spheres, color graded and packed into a WebP atlas.
+Earth includes the day map and clouds. Distances, sizes and orbital periods are
+compressed for the About page illustration.
