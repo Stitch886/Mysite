@@ -23,6 +23,9 @@
 
     <div class="natsume-dash-actions">
       <a href="{% url 'admin:articles_article_add' %}" class="dash-action-btn dash-action-btn--primary">+ 写新随笔</a>
+      {% if perms.articles.add_saying %}
+        <a href="{% url 'admin:articles_saying_add' %}" class="dash-action-btn">+ 写随心一说</a>
+      {% endif %}
       <a href="/sys-console-9273" class="dash-action-btn">留言审核台</a>
       <a href="/accounts/3rdparty/" class="dash-action-btn">第三方绑定</a>
       <a href="/" class="dash-action-btn">访问前台 ↗</a>

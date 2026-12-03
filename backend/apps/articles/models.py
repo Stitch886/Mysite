@@ -88,3 +88,16 @@ class ArticleView(models.Model):
 
     def __str__(self) -> str:
         return f"{self.article.title}: {self.views}"
+
+
+class Saying(models.Model):
+    content = models.TextField("内容")
+    published_at = models.DateTimeField("发布时间", default=timezone.now)
+
+    class Meta:
+        verbose_name = "随心一说"
+        verbose_name_plural = "随心一说"
+        ordering = ["-published_at", "-id"]
+
+    def __str__(self) -> str:
+        return self.content[:50]

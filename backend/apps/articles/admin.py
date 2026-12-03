@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.utils import timezone
 from django.utils.html import format_html
 
-from apps.articles.models import Article, ArticleImage, ArticleView, Tag
+from apps.articles.models import Article, ArticleImage, ArticleView, Saying, Tag
 
 
 @admin.register(Tag)
@@ -164,3 +164,9 @@ class ArticleViewAdmin(admin.ModelAdmin):
     @admin.display(description="最近更新", ordering="updated_at")
     def updated_short(self, obj: ArticleView) -> str:
         return timezone.localtime(obj.updated_at).strftime("%Y-%m-%d %H:%M")
+
+
+@admin.register(Saying)
+class SayingAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "published_at")
+    search_fields = ("content",)

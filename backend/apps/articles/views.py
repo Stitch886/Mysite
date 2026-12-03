@@ -2,10 +2,11 @@ from django.db import transaction
 from django.db.models import F
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_http_methods
 
-from apps.articles.models import Article, ArticleView
+from apps.articles.models import Article, ArticleView, Saying
 
 
 def _serialize_article_summary(article: Article) -> dict:
@@ -118,3 +119,16 @@ def article_views(request):
 
     all_map = {str(c.article_id): c.views for c in counters}
     return JsonResponse({"views": all_map})
+
+
+@require_GET
+def saying_list(request):
+    items = [
+        {
+            "id": saying.id,
+            "content": saying.content,
+            "date": timezone.localtime(saying.published_at).strftime("%Y-%m-%d %H:%M"),
+        }
+        for saying in Saying.objects.filter(published_at__lte=timezone.now())
+    ]
+    return JsonResponse({"success": True, "data": items})

@@ -24,13 +24,14 @@
         <!-- 说说内容区 -->
         <div class="say-content-wrapper">
           <Transition name="slide-fade" mode="out-in">
-            <div :key="currentIndex" class="say-body">
-              <p class="content">“{{ currentSay?.content ?? '' }}”</p>
+            <div :key="currentIndex" class="say-body" v-if="currentSay">
+              <p class="content">“{{ currentSay.content }}”</p>
               <div class="date-container">
                 <span class="date-line"></span>
-                <span class="date-text">{{ currentSay?.date ?? '' }}</span>
+                <span class="date-text">{{ currentSay.date }}</span>
               </div>
             </div>
+            <p v-else class="content">{{ statusText }}</p>
           </Transition>
         </div>
       </div>
@@ -53,19 +54,19 @@
                   <path fill="currentColor" d="M254.156 56.938c-64.144 0-122.393 19.17-165.03 50.718c-42.64 31.547-69.845 76.01-69.845 125.5c0 49.492 27.207 93.952 69.845 125.5c6.388 4.727 13.13 9.164 20.188 13.313l-12.657 95.905l90.594-65.75c21.226 4.708 43.67 7.25 66.906 7.25c64.144 0 122.362-19.17 165-50.72C461.794 327.11 489 282.65 489 233.156c0-49.49-27.206-93.95-69.844-125.5c-42.638-31.546-100.856-50.718-165-50.718M157 274.438c12.69 0 23 10.276 23 22.968c0 12.69-10.31 23-23 23s-22.97-10.31-22.97-23s10.28-22.97 22.97-22.97zm96.844 0c12.69 0 22.97 10.276 22.97 22.968c-.002 12.69-10.28 23-22.97 23s-23-10.31-23-23s10.31-22.97 23-22.97zm99.844 0c12.69 0 22.968 10.276 22.968 22.968c0 12.69-10.278 23-22.97 23c-12.69 0-22.998-10.31-22.998-23s10.31-22.97 23-22.97z" />
                 </svg>
                 <h2>随心一说</h2>
-                <span class="count-badge">共 {{ timelineSays.length }} 条</span>
+                <span v-if="!loading && !loadFailed" class="count-badge">共 {{ sayings.length }} 条</span>
               </div>
               <button class="close-btn" @click="closeModal" aria-label="关闭">✕</button>
             </div>
 
             <!-- 时间线内容滚动区域 -->
             <div class="modal-body" ref="modalBodyRef">
-              <div class="timeline">
+              <p v-if="!sayings.length" role="status">{{ statusText }}</p>
+              <div v-else class="timeline">
                 <div
-                  v-for="(say, index) in timelineSays"
+                  v-for="say in sayings"
                   :key="say.id"
                   class="timeline-item"
-                  :ref="(el) => setItemRef(el, index)"
                 >
                   <div class="timeline-axis">
                     <div class="timeline-dot"></div>
@@ -89,41 +90,54 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import 'animate.css'
 
-const saysList = [
-  { id: 1, content: '山风拂过杉林，代码与生活都在向前推进。', date: '2026-12-02 15:00' },
-  { id: 2, content: '把遇到的好风景、折腾的技术和猫咪老师一起收进这本册子。', date: '2026-12-02 15:30' },
-  { id: 3, content: '保持热爱，保持清醒，把想做的东西一件件落地。', date: '2026-12-02 16:00' },
-]
-
-const timelineSays = computed(() => [...saysList].reverse())
-
-const currentIndex = ref(0)
-const currentSay = computed(() => saysList[currentIndex.value] ?? saysList[0])
-const isModalOpen = ref(false)
-const modalBodyRef = ref<HTMLElement | null>(null)
-
-const itemRefs = ref<HTMLElement[]>([])
-const setItemRef = (el: any, index: number) => {
-  if (el) itemRefs.value[index] = el
+interface Saying {
+  id: number
+  content: string
+  date: string
 }
 
+const sayings = ref<Saying[]>([])
+const loading = ref(false)
+const loadFailed = ref(false)
+const statusText = computed(() => loading.value ? '正在加载…' : loadFailed.value ? '加载失败，请稍后重试。' : '还没有发布随心一说。')
+const currentIndex = ref(0)
+const currentSay = computed(() => sayings.value[currentIndex.value])
+const isModalOpen = ref(false)
+const modalBodyRef = ref<HTMLElement | null>(null)
 let timer: number | null = null
-let observer: IntersectionObserver | null = null
+
+async function loadSayings() {
+  if (loading.value) return
+  loading.value = true
+  loadFailed.value = false
+  try {
+    const response = await fetch('/api/sayings', { cache: 'no-store' })
+    if (!response.ok) throw new Error()
+    const { data } = await response.json()
+    if (!Array.isArray(data)) throw new Error()
+    sayings.value = data
+    currentIndex.value = 0
+  } catch {
+    loadFailed.value = true
+  } finally {
+    loading.value = false
+  }
+}
 
 const pickRandomSay = () => {
-  if (saysList.length <= 1) return
+  if (sayings.value.length <= 1) return
   let nextIndex = currentIndex.value
   while (nextIndex === currentIndex.value) {
-    nextIndex = Math.floor(Math.random() * saysList.length)
+    nextIndex = Math.floor(Math.random() * sayings.value.length)
   }
   currentIndex.value = nextIndex
 }
 
 const startAutoPlay = () => {
-  if (!timer) {
+  if (!timer && !isModalOpen.value) {
     timer = window.setInterval(pickRandomSay, 5000)
   }
 }
@@ -135,52 +149,36 @@ const stopAutoPlay = () => {
   }
 }
 
-const openModal = async () => {
+watch([modalBodyRef, sayings], ([root], _, onCleanup) => {
+  if (!root) return
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible')
+        observer.unobserve(entry.target)
+      }
+    }
+  }, { root, rootMargin: '0px 0px -30px 0px' })
+  root.querySelectorAll('.timeline-item').forEach(el => observer.observe(el))
+  onCleanup(() => observer.disconnect())
+}, { flush: 'post' })
+
+const openModal = () => {
   stopAutoPlay()
   isModalOpen.value = true
-  itemRefs.value = []
-
-  await nextTick()
-
-  if (modalBodyRef.value) {
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-          }
-        })
-      },
-      {
-        root: modalBodyRef.value,
-        threshold: 0.1,
-        rootMargin: '0px 0px -30px 0px',
-      }
-    )
-
-    itemRefs.value.forEach((el) => {
-      if (el) observer?.observe(el)
-    })
-  }
+  void loadSayings()
 }
 
 const closeModal = () => {
   isModalOpen.value = false
-  if (observer) {
-    observer.disconnect()
-    observer = null
-  }
   startAutoPlay()
 }
 
 onMounted(() => {
+  void loadSayings()
   startAutoPlay()
 })
-
-onUnmounted(() => {
-  stopAutoPlay()
-  if (observer) observer.disconnect()
-})
+onUnmounted(stopAutoPlay)
 </script>
 
 <style scoped>
