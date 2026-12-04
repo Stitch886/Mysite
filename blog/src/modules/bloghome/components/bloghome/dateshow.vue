@@ -21,12 +21,17 @@
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 
 // --- 网站运行时间逻辑 ---
-const launchDate = new Date('2026-12-02')
-const days = computed(() => {
-  const now = new Date()
-  const diffTime = now.getTime() - launchDate.getTime()
-  return Math.floor(diffTime / (1000 * 60 * 60 * 24))
-})
+const launchTime = Date.parse('2026-04-02T00:00:00+08:00')
+const dayMs = 24 * 60 * 60 * 1000
+const elapsedDays = () => Math.max(0, Math.floor((Date.now() - launchTime) / dayMs))
+const days = ref(elapsedDays())
+let midnightTimer: number
+
+function updateDays() {
+  days.value = elapsedDays()
+  const nextMidnight = launchTime + (days.value + 1) * dayMs
+  midnightTimer = window.setTimeout(updateDays, Math.min(dayMs, nextMidnight - Date.now()))
+}
 
 const text = computed(() => `网站已上线 ${days.value} 天`)
 const chars = computed(() => text.value.split(''))
@@ -77,10 +82,12 @@ const handleMouseLeave = () => {
 }
 
 onMounted(() => {
+  updateDays()
   startRandomMovement()
 })
 
 onUnmounted(() => {
+  window.clearTimeout(midnightTimer)
   stopRandomMovement()
 })
 </script>
