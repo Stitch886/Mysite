@@ -1,8 +1,8 @@
 <!-- src/modules/bloghome/views/Home.vue -->
 <template>
-  <div class="home-page">
+  <div class="home-page" :class="{ 'use-custom-cursor': isCustomCursorActive }">
     <!-- 鼠标 -->
-    <SpaceCursor />
+    <SpaceCursor @active-change="isCustomCursorActive = $event" />
 
     <!-- 导航栏 -->
     <Navbar :transparent="false" class="page-navbar" />
@@ -66,6 +66,7 @@ const handleMessageClick = () => {
 }
 
 const isSendModalOpen = ref(false)
+const isCustomCursorActive = ref(false)
 const runnerRef = ref(null)
 const activeSkill = ref('')
 const activeAccent = ref('#f3d08b')
@@ -128,14 +129,12 @@ onUnmounted(() => {
   box-sizing: border-box;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .home-page {
-    cursor: none;
-  }
+.home-page.use-custom-cursor {
+  cursor: none;
+}
 
-  :deep(*) {
-    cursor: none !important;
-  }
+.home-page.use-custom-cursor :deep(*) {
+  cursor: none !important;
 }
 .text {
   display: flex;

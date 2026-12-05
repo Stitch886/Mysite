@@ -1,7 +1,8 @@
 <template>
-  <div v-show="isVisible" class="space-cursor-layer">
-    <!--轻量等离子粒子尾流画布 -->
-    <canvas ref="trailCanvasRef" class="trail-canvas"></canvas>
+  <Teleport to="body">
+    <div v-show="isVisible" class="space-cursor-layer">
+      <!--轻量等离子粒子尾流画布 -->
+      <canvas ref="trailCanvasRef" class="trail-canvas"></canvas>
 
     <!-- Ranger 漫游者号飞船主体 -->
     <div ref="shipRef" class="ship-wrapper">
@@ -71,12 +72,18 @@
       </svg>
     </div>
   </div>
+  </Teleport>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
+
+const emit = defineEmits(['active-change'])
 
 const isVisible = ref(false)
+watch(isVisible, (val) => {
+  emit('active-change', val)
+})
 const shipRef = ref(null)
 const trailCanvasRef = ref(null)
 const thrusterLeft = ref(null)
@@ -102,7 +109,13 @@ let canvasH = 0
 const particles = []
 const MAX_PARTICLES = 36
 
-const onMouseMove = (e) => {
+const onPointerMove = (e) => {
+  // 仅鼠标指针激活飞船光标；触控/触控笔输入时自动隐藏并交还原生交互
+  if (e.pointerType && e.pointerType !== 'mouse') {
+    if (isVisible.value) isVisible.value = false
+    return
+  }
+
   if (!isVisible.value) {
     isVisible.value = true
     mouseX = e.clientX
@@ -118,7 +131,7 @@ const onMouseMove = (e) => {
 }
 
 const onMouseOver = (e) => {
-  if (!shipRef.value) return
+  if (!shipRef.value || !e.target?.closest) return
   const isInteractive = !!e.target.closest('button, a, input, textarea, .interactive-beacon, .leave-btn')
   shipRef.value.classList.toggle('is-locked', isInteractive)
 }
@@ -260,18 +273,13 @@ const resizeCanvas = () => {
   ctx = canvas.getContext('2d')
 }
 
+const moveEventName = typeof window !== 'undefined' && 'PointerEvent' in window ? 'pointermove' : 'mousemove'
+
 onMounted(() => {
-  // 触摸屏检测：手机与平板端直接退出，不挂载任何事件和 RAF
-  const isTouch = 
-    'ontouchstart' in window || 
-    navigator.maxTouchPoints > 0 || 
-    window.matchMedia('(pointer: coarse)').matches
-
-  if (isTouch) return
-
   resizeCanvas()
   window.addEventListener('resize', resizeCanvas)
-  window.addEventListener('mousemove', onMouseMove, { passive: true })
+  window.addEventListener(moveEventName, onPointerMove, { passive: true })
+  window.addEventListener('blur', onMouseLeave)
   document.addEventListener('mouseover', onMouseOver, { passive: true })
   document.addEventListener('mouseleave', onMouseLeave)
 
@@ -279,8 +287,10 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  emit('active-change', false)
   window.removeEventListener('resize', resizeCanvas)
-  window.removeEventListener('mousemove', onMouseMove)
+  window.removeEventListener(moveEventName, onPointerMove)
+  window.removeEventListener('blur', onMouseLeave)
   document.removeEventListener('mouseover', onMouseOver)
   document.removeEventListener('mouseleave', onMouseLeave)
   if (rafId) cancelAnimationFrame(rafId)
