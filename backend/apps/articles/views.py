@@ -1,12 +1,12 @@
 from django.db import transaction
-from django.db.models import F
+from django.db.models import Count, F, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_http_methods
 
-from apps.articles.models import Article, ArticleView, Saying
+from apps.articles.models import Article, ArticleView, Category, Saying
 
 
 def _serialize_article_summary(article: Article) -> dict:
@@ -14,7 +14,7 @@ def _serialize_article_summary(article: Article) -> dict:
     return {
         "id": article.id,
         "title": article.title,
-        "type": article.category,
+        "type": article.category.name if article.category else "未分类",
         "date": article.published_at.isoformat(),
         "readTime": article.read_time,
         "excerpt": article.excerpt,
@@ -29,7 +29,7 @@ def _serialize_article_summary(article: Article) -> dict:
 def article_list(request):
     queryset = (
         Article.objects.filter(status=Article.Status.PUBLISHED)
-        .select_related("view_counter")
+        .select_related("category", "view_counter")
         .prefetch_related("tags")
     )
     items = [_serialize_article_summary(article) for article in queryset]
@@ -37,9 +37,32 @@ def article_list(request):
 
 
 @require_GET
+def category_list(request):
+    queryset = (
+        Category.objects.filter(is_visible=True)
+        .annotate(
+            published_count=Count(
+                "articles",
+                filter=Q(articles__status=Article.Status.PUBLISHED),
+            )
+        )
+        .order_by("sort_order", "id")
+    )
+    items = [
+        {
+            "id": cat.id,
+            "name": cat.name,
+            "count": cat.published_count,
+        }
+        for cat in queryset
+    ]
+    return JsonResponse({"success": True, "data": items})
+
+
+@require_GET
 def article_detail(request, article_id: int):
     article = get_object_or_404(
-        Article.objects.select_related("view_counter").prefetch_related("tags"),
+        Article.objects.select_related("category", "view_counter").prefetch_related("tags"),
         pk=article_id,
         status=Article.Status.PUBLISHED,
     )

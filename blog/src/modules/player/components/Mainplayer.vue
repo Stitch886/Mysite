@@ -20,8 +20,8 @@
 
     <div class="bottom-bar">
       <div class="bb-now">
-        <div class="bb-name">{{ audioStore.currentSong?.name || 'NO SIGNAL' }}</div>
-        <div class="bb-artist">{{ audioStore.currentSong?.artist || 'System Idle' }}</div>
+        <div class="bb-name">{{ audioStore.currentSong?.name || '夏夜风铃' }}</div>
+        <div class="bb-artist">{{ audioStore.currentSong?.artist || '静待一曲' }}</div>
       </div>
 
       <div class="bb-center">
@@ -191,15 +191,15 @@ function onSetVolume(e: MouseEvent) {
   align-items: center;
   gap: 24px;
   padding: 0 28px;
-  background: rgba(14, 14, 20, 0.88);
-  border-top: 1px solid rgba(0, 243, 255, 0.1);
+  background: rgba(14, 15, 21, 0.92);
+  border-top: 1px solid rgba(243, 208, 139, 0.14);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.42);
 }
 
 .bb-now {
-  width: 200px;
+  width: 210px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -207,17 +207,18 @@ function onSetVolume(e: MouseEvent) {
 }
 
 .bb-name {
-  font-size: .8rem;
-  color: #e0e0e8;
-  letter-spacing: 1px;
+  font-size: .85rem;
+  font-weight: 500;
+  color: #f3efe7;
+  letter-spacing: 0.4px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .bb-artist {
-  font-size: .7rem;
-  color: #6b6b8a;
+  font-size: .72rem;
+  color: rgba(226, 224, 218, 0.56);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -230,11 +231,11 @@ function onSetVolume(e: MouseEvent) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .bb-right {
-  width: 200px;
+  width: 210px;
   min-width: 0;
   display: flex;
   justify-content: flex-end;
@@ -251,9 +252,10 @@ function onSetVolume(e: MouseEvent) {
   width: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(0, 243, 255, .35);
-  box-shadow: 0 0 40px rgba(0, 243, 255, .15), inset 0 0 40px rgba(0, 0, 0, .6);
+  border: 2px solid rgba(243, 208, 139, 0.28);
+  box-shadow: 0 0 42px rgba(212, 163, 115, 0.16), inset 0 0 40px rgba(0, 0, 0, 0.6);
   animation: spin 24s linear infinite;
+  animation-play-state: paused;
 }
 
 .disc.spin {
@@ -273,8 +275,8 @@ function onSetVolume(e: MouseEvent) {
   right: -8px;
   bottom: -8px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 243, 255, .08);
-  box-shadow: 0 0 60px rgba(0, 243, 255, .06);
+  border: 1px solid rgba(243, 208, 139, 0.12);
+  box-shadow: 0 0 60px rgba(212, 163, 115, 0.08);
   pointer-events: none;
 }
 
@@ -286,17 +288,18 @@ function onSetVolume(e: MouseEvent) {
 }
 
 .prog .tm {
-  font-size: .7rem;
+  font-size: .72rem;
   min-width: 36px;
   text-align: center;
+  color: rgba(226, 224, 218, 0.72);
   font-variant-numeric: tabular-nums;
 }
 
 .bar-wrap {
   flex: 1;
-  background: rgba(255, 255, 255, .06);
-  height: 4px;
-  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  height: 5px;
+  border-radius: 999px;
   position: relative;
   cursor: pointer;
   touch-action: none; /* 拖动时禁止触摸滚动，保证手指能平滑拖进度条 */
@@ -308,24 +311,24 @@ function onSetVolume(e: MouseEvent) {
 .bar-fill {
   height: 100%;
   width: 0%;
-  border-radius: 2px;
+  border-radius: 999px;
   position: relative;
-  background: linear-gradient(90deg, #00f3ff, #ff00ff);
-  box-shadow: 0 0 8px rgba(0, 243, 255, .35);
+  background: linear-gradient(90deg, #c9925c, #f3d08b);
+  box-shadow: 0 0 10px rgba(243, 208, 139, 0.28);
 }
 
 .bar-fill::after {
   content: '';
   position: absolute;
-  right: -5px;
-  top: -4px;
+  right: -6px;
+  top: -3.5px;
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #00f3ff;
-  box-shadow: 0 0 10px #00f3ff;
+  background: #fbf3df;
+  box-shadow: 0 0 8px rgba(243, 208, 139, 0.75);
   opacity: 0;
-  transition: .2s;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .bar-wrap:hover .bar-fill::after,
@@ -336,62 +339,80 @@ function onSetVolume(e: MouseEvent) {
 .ctrls {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .cbtn {
   background: none;
   border: none;
-  color: #6b6b8a;
+  color: rgba(226, 224, 218, 0.62);
   cursor: pointer;
-  font-size: 1.3rem;
-  width: 44px;
-  height: 44px;
+  font-size: 1.05rem;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  transition: .2s;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
   font-family: inherit;
 }
 
-.cbtn.on {
-  color: #00f3ff;
-  text-shadow: 0 0 8px rgba(0, 243, 255, .5);
+.cbtn:hover {
+  color: #faf7f2;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-/* 底部播放条内：按钮更紧凑 */
+.cbtn.on {
+  color: #f3d08b;
+  text-shadow: 0 0 8px rgba(243, 208, 139, 0.4);
+}
+
+/* 底部播放条内：按钮更紧凑均衡 */
 .bottom-bar .cbtn {
-  width: 42px;
-  height: 42px;
-  font-size: 1.2rem;
-  border-radius: 999px; /* 全圆角：正方形下等价于正圆，改为胶囊形时可直接用此值 */
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  border-radius: 999px;
 }
 
 .bottom-bar .container {
-  --size: 42px;
+  --size: 38px;
 }
 
 .container {
-  --color: white;
-  --size: 45px;
+  --color: #14151c;
+  --size: 38px;
   width: var(--size);
   height: var(--size);
+  border-radius: 50%;
+  background: #f5f0e6;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
   cursor: pointer;
   user-select: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.container:hover {
+  background: #ffffff;
+  transform: scale(1.06);
 }
 
 .container .play,
 .container .pause {
   position: absolute;
-  width: 70%;
-  height: auto;
+  width: 14px;
+  height: 14px;
   fill: var(--color);
-  animation: keyframes-fill 0.3s;
+  animation: keyframes-fill 0.25s;
+}
+
+.container .play {
+  margin-left: 2px;
 }
 
 @keyframes keyframes-fill {
@@ -409,26 +430,26 @@ function onSetVolume(e: MouseEvent) {
   align-items: center;
   gap: 10px;
   width: 100%;
-  max-width: 160px;
+  max-width: 156px;
 }
 
 .vol span {
   font-size: .75rem;
-  color: #6b6b8a;
+  color: rgba(226, 224, 218, 0.56);
 }
 
 .vbar {
   flex: 1;
-  height: 3px;
-  background: rgba(255, 255, 255, .06);
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
 .vfill {
   height: 100%;
   width: 70%;
-  background-color: #00f3ff;
-  border-radius: 2px;
+  background: linear-gradient(90deg, #c9925c, #f3d08b);
+  border-radius: 999px;
 }
 </style>

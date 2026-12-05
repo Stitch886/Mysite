@@ -8,9 +8,15 @@
     <div class="skill-tags">
       <span
         class="skill-tag animate__animated animate__fadeIn"
+        :class="{ 'is-hit': activeSkill === item }"
         v-for="(item, i) in group.items"
         :key="item"
-        :style="{ animationDelay: `${index * 0.2 + (i + 1) * 0.08}s` }"
+        :style="{
+          animationDelay: `${index * 0.2 + (i + 1) * 0.08}s`,
+          '--hit-accent': activeAccent,
+        }"
+        @click="$emit('select-skill', item)"
+        title="点击发射到左侧赛道"
       >
         {{ item }}
       </span>
@@ -22,8 +28,11 @@
 import 'animate.css'
 defineProps({
   group: { type: Object, required: true },
-  index: { type: Number, default: 0 }
+  index: { type: Number, default: 0 },
+  activeSkill: { type: String, default: '' },
+  activeAccent: { type: String, default: '#f3d08b' },
 })
+defineEmits(['select-skill'])
 </script>
 
 <style scoped>
@@ -83,5 +92,15 @@ defineProps({
   border-color: rgba(255, 255, 255, 0.35);
   transform: translateY(-2px) scale(1.06);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.skill-tag.is-hit {
+  background: color-mix(in srgb, var(--hit-accent) 22%, rgba(255, 255, 255, 0.08));
+  color: #ffffff;
+  border-color: var(--hit-accent);
+  transform: translateY(-2px) scale(1.07);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    0 0 16px color-mix(in srgb, var(--hit-accent) 42%, transparent);
 }
 </style>

@@ -645,38 +645,75 @@ ul.messagelist li.error {
   background: #a82824 !important;
 }
 
-/* 日期钻取栏 */
+/* 日期钻取栏（兼容 Django 5.x nav.toplinks 与旧版 ul.toplinks） */
+#changelist nav.toplinks,
+.change-list nav.toplinks,
 .change-list ul.toplinks {
   margin: 0 !important;
   padding: 10px 18px !important;
-  background: #fffdf9 !important;
+  background: #fcfaf5 !important;
+  border: none !important;
   border-bottom: 1px solid rgba(44, 44, 44, 0.06) !important;
   display: flex !important;
-  align-items: center;
-  gap: 8px;
+  align-items: center !important;
+  gap: 8px !important;
   flex-wrap: wrap;
+}
+
+#changelist nav.toplinks::before,
+.change-list nav.toplinks::before {
+  content: "按日期";
+  font-size: 12px;
+  font-weight: 600;
+  color: #8a7e6e;
+  margin-right: 4px;
 }
 
 .change-list ul.toplinks li {
   list-style: none;
 }
 
+#changelist nav.toplinks a,
+.change-list nav.toplinks a,
 .change-list ul.toplinks a {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
-  padding: 3px 10px;
+  height: 28px;
+  padding: 0 12px !important;
+  margin: 0 !important;
   border-radius: 999px;
-  background: #f4efe6;
+  background: #f4efe6 !important;
+  border: 1px solid rgba(44, 44, 44, 0.08);
   color: #4f4941 !important;
-  font-size: 12px !important;
+  font-size: 12.5px !important;
   font-weight: 600;
+  line-height: 1 !important;
   text-decoration: none !important;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
 }
 
+#changelist nav.toplinks a:hover,
+.change-list nav.toplinks a:hover,
 .change-list ul.toplinks a:hover {
-  background: #a82824;
+  background: #a82824 !important;
+  border-color: #a82824;
   color: #faf7f2 !important;
+  transform: translateY(-1px);
+}
+
+#changelist nav.toplinks a.date-back,
+.change-list nav.toplinks a.date-back {
+  background: #ffffff !important;
+  border: 1px solid rgba(44, 44, 44, 0.14);
+  color: #5f584f !important;
+  padding: 0 11px !important;
+}
+
+#changelist nav.toplinks a.date-back:hover,
+.change-list nav.toplinks a.date-back:hover {
+  background: #fdf5f4 !important;
+  border-color: rgba(168, 40, 36, 0.35);
+  color: #a82824 !important;
 }
 
 /* 批量操作条 */
@@ -1109,6 +1146,7 @@ select:not([multiple]) {
   appearance: none;
   height: 38px !important;
   min-height: 38px !important;
+  min-width: 180px;
   line-height: 1.4 !important;
   border-radius: 10px !important;
   border: 1px solid rgba(44, 44, 44, 0.14) !important;
@@ -1118,6 +1156,91 @@ select:not([multiple]) {
   font-size: 13.5px !important;
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.change-form .form-row .vTextField,
+body.change-form .form-row input[type="url"] {
+  width: min(100%, 560px) !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+body.change-form .form-row #id_read_time {
+  width: 180px !important;
+}
+
+body.change-form .form-row .vDateField {
+  width: 160px !important;
+}
+
+body.change-form .form-row input[type="file"] {
+  font-size: 13px !important;
+  color: #5b5349 !important;
+  padding: 4px 0 !important;
+}
+
+body.change-form .form-row input[type="file"]::file-selector-button {
+  height: 34px;
+  padding: 0 14px;
+  margin-right: 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(44, 44, 44, 0.14);
+  background: #f5efe4;
+  color: #2c2c2c;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+body.change-form .form-row input[type="file"]::file-selector-button:hover {
+  background: #ece3d3;
+  border-color: rgba(168, 40, 36, 0.3);
+}
+
+body.change-form .aligned .checkbox-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  body.change-form .aligned .checkbox-row {
+    padding-left: 170px !important;
+  }
+}
+
+body.change-form .aligned .checkbox-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0 !important;
+  accent-color: #a82824;
+  cursor: pointer;
+}
+
+body.change-form .aligned .checkbox-row label.vCheckboxLabel {
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer;
+}
+
+body.change-form .datetimeshortcuts {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px;
+  margin-left: 10px !important;
+  font-size: 12.5px !important;
+}
+
+body.change-form .datetimeshortcuts a {
+  color: #a82824 !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+body.change-form .datetimeshortcuts a:hover {
+  text-decoration: underline !important;
 }
 
 select[multiple],
@@ -1177,9 +1300,19 @@ textarea.vLargeTextField,
 #id_content {
   width: 100% !important;
   max-width: 920px;
-  min-height: 360px;
+  min-height: 380px;
   line-height: 1.7;
   font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "PingFang SC", monospace;
+  box-sizing: border-box;
+}
+
+#id_excerpt {
+  width: min(100%, 680px) !important;
+  min-height: 96px !important;
+  height: 104px !important;
+  line-height: 1.65 !important;
+  font-family: inherit !important;
+  resize: vertical;
 }
 
 input:focus,
@@ -1190,15 +1323,31 @@ select:focus {
   outline: none !important;
 }
 
+.form-row.field-tags .related-widget-wrapper {
+  align-items: flex-start !important;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
 .selector {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 12px;
   align-items: stretch;
+  width: min(100%, 720px) !important;
+  margin: 0 !important;
+  float: none !important;
 }
 
 .selector-available,
 .selector-chosen {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 !important;
+  float: none !important;
   border: 1px solid rgba(44, 44, 44, 0.12) !important;
   border-radius: 12px !important;
   overflow: hidden;
@@ -1211,15 +1360,22 @@ select:focus {
   color: #24201c !important;
   border: none !important;
   border-bottom: 1px solid rgba(44, 44, 44, 0.08) !important;
-  padding: 10px 12px !important;
+  padding: 10px 14px !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
+}
+
+.selector-available-title p,
+.selector-chosen-title p {
+  display: none !important;
 }
 
 .selector-available-title label,
 .selector-chosen-title label {
   color: #24201c !important;
   font-weight: 700 !important;
+  padding: 0 !important;
+  width: auto !important;
 }
 
 .selector-chosen .list-footer-display {
@@ -1232,16 +1388,88 @@ select:focus {
 }
 
 .selector .selector-filter {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px;
   border: none !important;
   border-bottom: 1px solid rgba(44, 44, 44, 0.07) !important;
   background: #fffdf9 !important;
   padding: 8px 10px !important;
+  margin: 0 !important;
+}
+
+.selector .selector-filter label {
+  width: 20px !important;
+  min-width: 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.selector .selector-filter input {
+  flex: 1 !important;
+  width: 100% !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
 }
 
 .selector select[multiple] {
+  width: 100% !important;
+  min-height: 185px !important;
+  max-height: 210px !important;
   border: none !important;
   border-radius: 0 !important;
   padding: 6px !important;
+  flex: 1;
+}
+
+.selector select[multiple] option {
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.selector ul.selector-chooser {
+  align-self: center;
+  margin: 0 !important;
+  width: 32px !important;
+  padding: 6px 4px !important;
+  border-radius: 999px;
+  background: #f5efe4 !important;
+  border: 1px solid rgba(44, 44, 44, 0.08);
+  flex-shrink: 0;
+}
+
+.selector a.selector-chooseall,
+.selector a.selector-clearall {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 8px 10px !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  color: #6f675d !important;
+  background: #faf6ee !important;
+  border-top: 1px solid rgba(44, 44, 44, 0.07);
+  text-decoration: none !important;
+}
+
+.selector a.selector-chooseall:hover,
+.selector a.selector-clearall:hover {
+  color: #a82824 !important;
+  background: #f5efe4 !important;
+}
+
+@media (max-width: 900px) {
+  .form-row.field-tags .related-widget-wrapper,
+  .selector {
+    flex-wrap: wrap;
+  }
 }
 
 .help,

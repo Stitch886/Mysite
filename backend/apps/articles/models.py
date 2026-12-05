@@ -2,6 +2,20 @@ from django.db import models
 from django.utils import timezone
 
 
+class Category(models.Model):
+    name = models.CharField("分类名称", max_length=64, unique=True)
+    sort_order = models.IntegerField("排序权重", default=0, db_index=True, help_text="数字越小越靠前。")
+    is_visible = models.BooleanField("前台展示", default=True, db_index=True)
+
+    class Meta:
+        verbose_name = "文章分类"
+        verbose_name_plural = "文章分类"
+        ordering = ["sort_order", "id"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class Tag(models.Model):
     name = models.CharField("标签名", max_length=64, unique=True)
 
@@ -20,7 +34,14 @@ class Article(models.Model):
         PUBLISHED = "published", "已发布"
 
     title = models.CharField("标题", max_length=200)
-    category = models.CharField("分类", max_length=64, default="杂谈")
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="articles",
+        verbose_name="分类",
+    )
     excerpt = models.TextField("摘要", blank=True, default="")
     content = models.TextField("Markdown 正文", blank=True, default="")
     cover_image = models.ImageField(

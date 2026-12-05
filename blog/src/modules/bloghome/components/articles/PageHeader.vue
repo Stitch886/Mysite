@@ -57,15 +57,18 @@
     </div>
 
     <div :class="['tape-wrapper', playAnimation ? 'animate__animated animate__fadeIn' : '']" style="animation-delay: 1.4s">
-      <div class="category-bar ">
-        <div
+      <div class="category-bar">
+        <button
+          type="button"
           class="category-item"
+          :class="{ 'is-active': (selectedCategory || '') === item.value }"
           v-for="item in categoryStats"
           :key="item.name"
+          @click="handleCategoryClick(item.value)"
         >
           <span class="name">{{ item.name }}</span>
           <span class="count">{{ item.count }} 篇</span>
-        </div>
+        </button>
       </div>
     </div>
   </div>
@@ -80,12 +83,24 @@ export default {
 </script>
 
 <script setup lang="ts">
+import axios from 'axios'
 import { computed, ref, onMounted } from 'vue'
 import { useArticleStore, type Article } from '@/stores/articleStore'
+
+interface RemoteCategory {
+  id: number
+  name: string
+  count: number
+}
 
 const props = defineProps<{
   totalCount?: number
   articles?: Article[]
+  selectedCategory?: string
+}>()
+
+const emit = defineEmits<{
+  (e: 'select-category', category: string): void
 }>()
 
 const articleStore = useArticleStore()
@@ -93,12 +108,25 @@ const sourceArticles = computed(() =>
   props.articles && props.articles.length > 0 ? props.articles : articleStore.articles
 )
 
+const remoteCategories = ref<RemoteCategory[]>([])
 const playAnimation = ref(!headerHasAnimated)
+
+const loadCategories = async () => {
+  try {
+    const res = await axios.get('/api/categories')
+    if (res.data?.success && Array.isArray(res.data.data)) {
+      remoteCategories.value = res.data.data
+    }
+  } catch (err) {
+    console.warn('[Categories] 获取分类失败，回退至文章聚合:', err)
+  }
+}
 
 onMounted(() => {
   if (!articleStore.loaded) {
     articleStore.loadArticles()
   }
+  loadCategories()
   if (!headerHasAnimated) {
     headerHasAnimated = true // 标记已经播过
     setTimeout(() => {
@@ -119,24 +147,44 @@ const latestDate = computed(() => {
   }).date
 })
 
-const order = [
-  '前端',
-  '后端',
-  '算法',
-  '杂谈',
-  '大学',
-  '复盘',
-  '中间件',
-]
-
 const categoryStats = computed(() => {
-  return order.map(type => ({
-    name: type,
-    count: sourceArticles.value.filter(
-      article => article.type === type
-    ).length
-  }))
+  const allItem = {
+    name: '全部',
+    value: '',
+    count: totalArticles.value,
+  }
+
+  if (remoteCategories.value.length > 0) {
+    return [
+      allItem,
+      ...remoteCategories.value.map(cat => ({
+        name: cat.name,
+        value: cat.name,
+        count: cat.count,
+      })),
+    ]
+  }
+
+  const countMap = new Map<string, number>()
+  for (const article of sourceArticles.value) {
+    const name = article.type || '未分类'
+    countMap.set(name, (countMap.get(name) ?? 0) + 1)
+  }
+
+  return [
+    allItem,
+    ...Array.from(countMap.entries()).map(([name, count]) => ({
+      name,
+      value: name,
+      count,
+    })),
+  ]
 })
+
+const handleCategoryClick = (value: string) => {
+  const nextValue = value && props.selectedCategory === value ? '' : value
+  emit('select-category', nextValue)
+}
 </script>
 
 <style scoped>
@@ -351,7 +399,36 @@ body {
     align-items:center;
     position:relative;
     user-select:none;
-    cursor:default;
+    cursor:pointer;
+    background:transparent;
+    border:none;
+    padding:8px 12px;
+    border-radius:12px;
+    transition:transform 0.2s ease, background-color 0.2s ease;
+}
+
+.category-item:hover{
+    transform:translateY(-2px);
+    background:rgba(45, 29, 18, 0.05);
+}
+
+.category-item.is-active .name{
+    color:#a82824;
+}
+
+.category-item.is-active .count{
+    color:#a82824;
+    font-weight:700;
+}
+
+.category-item.is-active::after{
+    content:'';
+    position:absolute;
+    bottom:-2px;
+    width:26px;
+    height:3px;
+    border-radius:999px;
+    background:#a82824;
 }
 
 .name{
@@ -360,6 +437,7 @@ body {
     font-weight:900;
     color:#2d1d12;
     letter-spacing:.03em;
+    transition:color 0.2s ease;
 }
 
 .count{
@@ -367,6 +445,7 @@ body {
     font-size:12px;
     color:#6b5441;
     letter-spacing:.15em;
+    transition:color 0.2s ease;
 }
 
 .category-bar{

@@ -2,7 +2,35 @@ from django.contrib import admin
 from django.utils import timezone
 from django.utils.html import format_html
 
-from apps.articles.models import Article, ArticleImage, ArticleView, Saying, Tag
+from apps.articles.models import Article, ArticleImage, ArticleView, Category, Saying, Tag
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ("name", "article_count", "status_badge", "sort_order")
+    list_display_links = ("name",)
+    list_editable = ("sort_order",)
+    list_filter = ("is_visible",)
+    search_fields = ("name",)
+    actions = ("show_selected", "hide_selected")
+
+    @admin.display(description="关联文章数")
+    def article_count(self, obj: Category) -> int:
+        return obj.articles.count()
+
+    @admin.display(description="前台展示", ordering="is_visible")
+    def status_badge(self, obj: Category):
+        if obj.is_visible:
+            return format_html('<span class="ui-pill ui-pill--sage">显示</span>')
+        return format_html('<span class="ui-pill ui-pill--amber">隐藏</span>')
+
+    @admin.action(description="在前台分类栏显示")
+    def show_selected(self, request, queryset):
+        queryset.update(is_visible=True)
+
+    @admin.action(description="从前台分类栏隐藏")
+    def hide_selected(self, request, queryset):
+        queryset.update(is_visible=False)
 
 
 @admin.register(Tag)
@@ -27,6 +55,7 @@ class ArticleAdmin(admin.ModelAdmin):
         "view_count",
     )
     list_display_links = ("cover_thumb", "title_display")
+    list_select_related = ("category", "view_counter")
     list_filter = ("status", "category", "is_featured", "tags")
     search_fields = ("title", "excerpt", "content")
     filter_horizontal = ("tags",)
@@ -82,11 +111,11 @@ class ArticleAdmin(admin.ModelAdmin):
             )
         return obj.title
 
-    @admin.display(description="分类", ordering="category")
+    @admin.display(description="分类", ordering="category__name")
     def category_badge(self, obj: Article):
         return format_html(
             '<span class="ui-pill ui-pill--neutral">{}</span>',
-            obj.category or "随笔",
+            obj.category.name if obj.category else "未分类",
         )
 
     @admin.display(description="状态", ordering="status")

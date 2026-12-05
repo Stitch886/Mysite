@@ -32,6 +32,7 @@ const scrollRef = ref<HTMLElement | null>(null)
 const articlesContainerRef = ref<HTMLElement | null>(null)
 const contentTopRef = ref<HTMLElement | null>(null)
 const searchKeyword = ref('')
+const selectedCategory = ref('')
 
 // 排序状态
 const sortKey = ref<SortKey>('time')
@@ -97,14 +98,18 @@ const sortedArticles = computed(() => {
 })
 
 const filteredArticles = computed(() => {
+  const category = selectedCategory.value.trim()
   const kw = searchKeyword.value.trim().toLowerCase()
-  if (!kw) return sortedArticles.value
-  return sortedArticles.value.filter(article =>
-    article.title.toLowerCase().includes(kw) ||
-    article.excerpt?.toLowerCase().includes(kw) ||
-    article.tags?.some(tag => tag.toLowerCase().includes(kw)) ||
-    article.type?.toLowerCase().includes(kw)
-  )
+  return sortedArticles.value.filter(article => {
+    if (category && article.type !== category) return false
+    if (!kw) return true
+    return (
+      article.title.toLowerCase().includes(kw) ||
+      article.excerpt?.toLowerCase().includes(kw) ||
+      article.tags?.some(tag => tag.toLowerCase().includes(kw)) ||
+      article.type?.toLowerCase().includes(kw)
+    )
+  })
 })
 
 const paginatedArticles = computed(() => {
@@ -138,11 +143,19 @@ watch(currentPage, (newPage) => {
   globalSavedPage = newPage
 })
 
-const scrollToArticles = async () => {
+const scrollToArticles = async (behavior: ScrollBehavior = 'auto') => {
   await nextTick()
   if (scrollRef.value && contentTopRef.value) {
     const targetTop = contentTopRef.value.offsetTop - 80
-    scrollRef.value.scrollTo({ top: targetTop, behavior: 'auto' })
+    scrollRef.value.scrollTo({ top: targetTop, behavior })
+  }
+}
+
+const onSelectCategory = (category: string) => {
+  selectedCategory.value = category
+  currentPage.value = 1
+  if (category) {
+    scrollToArticles('smooth')
   }
 }
 
@@ -316,7 +329,13 @@ onUnmounted(() => {
     <div class="scrollable-content" ref="scrollRef">
       <div class="main-body">
 
-        <PageHeader v-show="currentPage === 1" :total-count="filteredArticles.length" :articles="allArticles" />
+        <PageHeader
+          v-show="currentPage === 1"
+          :total-count="filteredArticles.length"
+          :articles="allArticles"
+          :selected-category="selectedCategory"
+          @select-category="onSelectCategory"
+        />
 
         <!-- 锚点跳转 -->
         <div class="content-full" ref="contentTopRef">

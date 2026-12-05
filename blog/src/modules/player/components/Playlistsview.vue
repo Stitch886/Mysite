@@ -230,8 +230,8 @@ function openPlaylist(dirId: string) {
 }
 
 .back-btn:hover {
-  background: rgba(0, 243, 255, 0.15);
-  color: #00f3ff;
+  background: rgba(243, 208, 139, 0.14);
+  color: #f3d08b;
   transform: translateX(-2px);
 }
 
@@ -239,33 +239,34 @@ function openPlaylist(dirId: string) {
 .pl-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 }
 
 .pl-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px;
-  border-radius: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: .15s;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .pl-item:hover {
-  background: rgba(0, 243, 255, .04);
-  border-color: rgba(0, 243, 255, .08);
+  background: rgba(243, 208, 139, 0.07);
+  border-color: rgba(243, 208, 139, 0.22);
 }
 
 .pl-cover {
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   flex-shrink: 0;
-  background: rgba(0, 243, 255, .06);
-  border: 1px solid rgba(0, 243, 255, .12);
+  background: rgba(243, 208, 139, 0.08);
+  border: 1px solid rgba(243, 208, 139, 0.18);
 }
 
 .pl-cover-img {
@@ -277,7 +278,7 @@ function openPlaylist(dirId: string) {
 .default-cover-icon {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #14b8a6, #3b82f6);
+  background: linear-gradient(135deg, #c9925c, #8a6a52);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -288,8 +289,8 @@ function openPlaylist(dirId: string) {
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
-  color: #00f3ff;
-  border: 1px dashed rgba(0, 243, 255, .25);
+  color: #f3d08b;
+  border: 1px dashed rgba(243, 208, 139, 0.34);
   background: transparent;
 }
 
@@ -299,17 +300,17 @@ function openPlaylist(dirId: string) {
 }
 
 .pl-name {
-  font-size: .82rem;
-  color: #e0e0e8;
+  font-size: .85rem;
+  color: #f3efe7;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .pl-meta {
-  font-size: .68rem;
-  color: #6b6b8a;
-  margin-top: 2px;
+  font-size: .72rem;
+  color: rgba(226, 224, 218, 0.54);
+  margin-top: 3px;
 }
 
 /* ================= 右侧炫酷操作按钮组 ================= */

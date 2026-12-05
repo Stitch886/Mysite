@@ -17,9 +17,21 @@
     </div>
 
     <div class="content-wrapper">
-      <TechStackCard />
+      <TechStackCard
+        ref="runnerRef"
+        :skills="runnerSkills"
+        @hit-skill="onSkillHit"
+      />
       <div class="skill-sections">
-        <SkillGroup v-for="(group, index) in skillGroups" :key="group.id ?? group.title" :group="group" :index="index" />
+        <SkillGroup
+          v-for="(group, index) in skillGroups"
+          :key="group.id ?? group.title"
+          :group="group"
+          :index="index"
+          :active-skill="activeSkill"
+          :active-accent="activeAccent"
+          @select-skill="(label) => onSelectSkill(label, index)"
+        />
       </div>
     </div>
 
@@ -38,7 +50,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import Navbar from '@/modules/bloghome/components/load.vue'
 import TechStackCard from '@/modules/bloghome/components/about/info.vue'
 import SkillGroup from '@/modules/bloghome/components/about/skills.vue'
@@ -47,16 +59,57 @@ import SpaceCursor from '@/modules/bloghome/components/about/SpaceCursor.vue'
 import CosmicSendModal from '@/modules/bloghome/components/about/CosmicSendModal.vue'
 import { useSkillStore } from '@/stores/skillStore'
 
+const GROUP_ACCENTS = ['#a78bfa', '#38bdf8', '#41b883', '#f3d08b', '#fb7185', '#60a5fa']
+
 const handleMessageClick = () => {
   isSendModalOpen.value = true
 }
 
 const isSendModalOpen = ref(false)
+const runnerRef = ref(null)
+const activeSkill = ref('')
+const activeAccent = ref('#f3d08b')
+let activeResetTimer = null
+
 const skillStore = useSkillStore()
 const skillGroups = computed(() => skillStore.skillGroups)
 
+const runnerSkills = computed(() => {
+  const list = []
+  skillGroups.value.forEach((group, groupIndex) => {
+    const accent = GROUP_ACCENTS[groupIndex % GROUP_ACCENTS.length]
+    ;(group.items || []).forEach((label) => {
+      if (label) {
+        list.push({ label, accent })
+      }
+    })
+  })
+  return list
+})
+
+const onSkillHit = ({ label, accent }) => {
+  activeSkill.value = ''
+  requestAnimationFrame(() => {
+    activeSkill.value = label
+    activeAccent.value = accent || '#f3d08b'
+  })
+  if (activeResetTimer) clearTimeout(activeResetTimer)
+  activeResetTimer = setTimeout(() => {
+    activeSkill.value = ''
+  }, 1900)
+}
+
+const onSelectSkill = (label, groupIndex) => {
+  const accent = GROUP_ACCENTS[groupIndex % GROUP_ACCENTS.length]
+  runnerRef.value?.launchSkill({ label, accent })
+}
+
 onMounted(() => {
   skillStore.loadSkills(true)
+})
+
+onUnmounted(() => {
+  if (activeResetTimer) clearTimeout(activeResetTimer)
 })
 </script>
 
