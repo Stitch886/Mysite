@@ -5,32 +5,16 @@
   }">
     <!-- 左侧 Logo -->
     <div class="navbar__left" @click="$router.push('/')">
-      <svg viewBox="0 0 120 20" class="wave-svg">
+      <svg class="wordmark" viewBox="0 0 110 22" aria-hidden="true">
         <defs>
-          <linearGradient id="gradient" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="5%" stop-color="#FF4500" />
-            <stop offset="95%" stop-color="#FF0000" />
-          </linearGradient>
-          <pattern id="wave" x="0" y="0" width="120" height="20" patternUnits="userSpaceOnUse">
-            <path id="wavePath" d="M-40 9 Q-30 7 -20 9 T0 9 T20 9 T40 9 T60 9 T80 9 T100 9 T120 9 V20 H-40z"
-              fill="url(#gradient)">
-              <animateTransform attributeName="transform" begin="0s" dur="1.5s" type="translate" from="0,0" to="40,0"
-                repeatCount="indefinite" />
-            </path>
-          </pattern>
+          <clipPath :id="waveClip">
+            <path class="wordmark-wave" d="M-40 11 Q-30 6 -20 11 T0 11 T20 11 T40 11 T60 11 T80 11 T100 11 T120 11 V24 H-40Z" />
+          </clipPath>
         </defs>
-        <text text-anchor="middle" x="60" y="15" font-size="17" font-family="'YouSheBiaoTiHei', '优设标题黑', sans-serif"
-          font-weight="bold" fill="green">
-          JawStitch
-        </text>
-        <text text-anchor="middle" x="60" y="15" font-size="17" font-family="'YouSheBiaoTiHei', '优设标题黑', sans-serif"
-          font-weight="bold" fill="url(#wave)" fill-opacity="0.9">
-          JawStitch
-        </text>
-        <text text-anchor="middle" x="60" y="15" font-size="17" font-family="'YouSheBiaoTiHei', '优设标题黑', sans-serif"
-          font-weight="bold" fill="url(#gradient)" fill-opacity="0.1">
-          JawStitch
-        </text>
+        <g text-anchor="middle" font-size="21" font-weight="bold" fill="currentColor">
+          <text x="55" y="18">JawStitch</text>
+          <text x="55" y="18" :clip-path="'url(#' + waveClip + ')'" fill="var(--wave-gold)">JawStitch</text>
+        </g>
       </svg>
       <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32" class="nav-icon">
         <path d="M0 0h32v32H0z" fill="none" />
@@ -99,8 +83,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, useId } from 'vue'
 import ListenTogetherBtn from './ListenTogetherBtn.vue'
+
+const waveClip = useId()
 
 defineProps({
   transparent: Boolean
@@ -180,10 +166,33 @@ onUnmounted(() => {
   flex-shrink: 0;
 }
 
-.wave-svg {
-  height: 40px;
-  width: auto;
+.wordmark {
   display: block;
+  color: #303a46;
+  --wave-gold: #aa7948;
+  width: 5.4em;
+  height: auto;
+  font: 32px/1 'YouSheBiaoTiHei', '优设标题黑', sans-serif;
+}
+
+.wordmark-wave { animation: word-wave 2s linear infinite; }
+@keyframes word-wave {
+  to { transform: translateX(40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-wave { animation: none; }
+}
+
+@media (min-width: 769px) {
+  .wordmark { margin-right: 35px; }
+}
+
+.navbar--transparent .wordmark,
+.page-navbar .wordmark {
+  color: #fff3dd;
+  --wave-gold: #d0a068;
+  text-shadow: 0 1px 5px #302c2bc4;
 }
 
 .nav-icon {
@@ -283,9 +292,13 @@ onUnmounted(() => {
     flex-shrink: 0;
   }
 
-  .wave-svg {
-    height: 22px;
-    width: auto;
+  .page-navbar .wordmark {
+    color: #303a46;
+    text-shadow: none;
+  }
+
+  .wordmark {
+    font-size: 21px;
   }
 
   .nav-icon {
@@ -334,8 +347,8 @@ onUnmounted(() => {
     height: 44px;
   }
 
-  .wave-svg {
-    height: 18px;
+  .wordmark {
+    font-size: 18px;
   }
 
   .navbar__center {
